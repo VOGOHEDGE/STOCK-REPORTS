@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "ruleVersion": "2026-12-14.3",
- "asOf": "2026-12-19",
+ "asOf": "2026-12-20",
  "latestData": "2026-12-18",
  "phase": {
   "state": "반등 초기",
@@ -37,7 +37,7 @@
   "environment": "비우호",
   "environmentReason": "신용 및 기업 자금조달 환경 부정",
   "direction": "악화",
-  "directionReason": "엇갈림(개선 물가·경기 / 악화 유동성·통화정책·신용 및 기업 자금조달) · 악화 중인 원인 통화정책 및 긴축·유동성 부족·신용 및 기업 자금조달 부담",
+  "directionReason": "엇갈림(개선 물가·경기·고용 / 악화 유동성·통화정책·신용 및 기업 자금조달) · 악화 중인 원인 통화정책 및 긴축·유동성 부족·신용 및 기업 자금조달 부담",
   "trend": "반등",
   "trendReason": "1개월 상승 · 50·200일선 중 아래 있음",
   "divergences": [
@@ -55,7 +55,7 @@
    "통화정책": "악화",
    "물가": "개선",
    "경기": "개선",
-   "고용": "유지",
+   "고용": "개선",
    "신용 및 기업 자금조달": "악화",
    "금융시장 위험": "유지"
   }
@@ -183,8 +183,8 @@
     {
      "id": "claims",
      "asOf": "2026-12-05",
-     "environment": "긍정",
-     "direction": "악화"
+     "environment": "미확인",
+     "direction": "미확인"
     }
    ]
   },
@@ -446,16 +446,16 @@
    }
   },
   "고용": {
-   "state": "우호",
+   "state": "중립",
    "conflicted": false,
    "groups": [
     "노동시장"
    ],
-   "environment": "긍정",
+   "environment": "중립",
    "environmentConflict": false,
-   "direction": "유지",
-   "directionConflict": true,
-   "speed": "미확인",
+   "direction": "개선",
+   "directionConflict": false,
+   "speed": "개선 가속",
    "leading": false,
    "used": [
     {
@@ -467,12 +467,12 @@
     {
      "id": "claims",
      "asOf": "2026-12-05",
-     "environment": "긍정",
-     "direction": "악화"
+     "environment": "미확인",
+     "direction": "미확인"
     }
    ],
    "groupStates": {
-    "노동시장": "우호"
+    "노동시장": "중립"
    }
   },
   "신용 및 기업 자금조달": {
@@ -787,7 +787,7 @@
   },
   "노동시장": {
    "area": "고용",
-   "state": "우호",
+   "state": "중립",
    "conflicted": false,
    "representatives": [
     "employment",
@@ -797,12 +797,12 @@
     "payrolls"
    ],
    "note": "고용·실업률과 실업수당 청구는 같은 노동시장이라 한 그룹으로 반영",
-   "environment": "긍정",
+   "environment": "중립",
    "environmentConflict": false,
-   "direction": "유지",
-   "directionConflict": true,
+   "direction": "개선",
+   "directionConflict": false,
    "directionProxy": false,
-   "speed": "미확인",
+   "speed": "개선 가속",
    "leading": false,
    "used": [
     {
@@ -814,8 +814,8 @@
     {
      "id": "claims",
      "asOf": "2026-12-05",
-     "environment": "긍정",
-     "direction": "악화"
+     "environment": "미확인",
+     "direction": "미확인"
     }
    ]
   },
@@ -1082,13 +1082,6 @@
    "asOf": "2026-11-01"
   },
   {
-   "id": "claims",
-   "label": "신규 실업수당 청구(4주 평균·계절조정 전)",
-   "area": "고용",
-   "text": "4주 평균 214,158건 · 전년 같은 4주 대비 −11.9%",
-   "asOf": "2026-12-05"
-  },
-  {
    "id": "fsi",
    "label": "OFR 금융 스트레스 지수",
    "area": "금융시장 위험",
@@ -1340,7 +1333,7 @@
    "id": "inflation-jobs-policy",
    "title": "물가 × 고용 × 통화정책",
    "status": "부분 확인",
-   "text": "물가 중립 · 고용 우호 · 정책 비우호 · 물가 안에서 상충",
+   "text": "물가 중립 · 고용 중립 · 정책 비우호 · 물가 안에서 상충",
    "indicators": [
     "cpi",
     "ismPrices",
@@ -1435,18 +1428,18 @@
  ],
  "coverage": {
   "indicators": 35,
-  "usable": 33,
+  "usable": 32,
   "byStatus": {
-   "정상": 33,
-   "오래됨": 0,
+   "정상": 32,
+   "오래됨": 1,
    "미확인": 0,
    "미연결": 2
   },
-  "ratio": 94,
+  "ratio": 91,
   "representatives": 19,
-  "representativesUsable": 17,
-  "representativeRatio": 89,
-  "directionKnown": 25,
+  "representativesUsable": 16,
+  "representativeRatio": 84,
+  "directionKnown": 24,
   "byOrigin": {
    "자동": {
     "total": 25,
@@ -1458,10 +1451,16 @@
    },
    "계산": {
     "total": 3,
-    "usable": 3
+    "usable": 2
    }
   },
   "missing": [
+   {
+    "id": "claims",
+    "label": "신규 실업수당 청구(4주 평균·계절조정 전)",
+    "status": "오래됨",
+    "reason": "4주 평균 214,158건 · 전년 같은 4주 대비 −11.9% — 4주 평균이 전년 같은 4주 대비 +10% 이상 비우호, −5% 이하 우호 · 마지막 관측 15일 전(기준 14일)이라 판정에 쓰지 않음"
+   },
    {
     "id": "z1NetIssuance",
     "label": "비금융법인 회사채 순발행(Z.1)",
@@ -1539,7 +1538,7 @@
    "move": "상승",
    "pace": "둔화",
    "speedText": "1주 하루 평균 +0.066 vs 1개월 +0.083%",
-   "ageDays": 8,
+   "ageDays": 9,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
@@ -1583,7 +1582,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 3,
+   "ageDays": 4,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -1625,7 +1624,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 10,
+   "ageDays": 11,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
@@ -1667,7 +1666,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 5,
+   "ageDays": 6,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
@@ -1744,7 +1743,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1주 하루 평균 +1.00 vs 1개월 +0.03bp",
-   "ageDays": 1,
+   "ageDays": 2,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "방향",
@@ -1822,7 +1821,7 @@
    "move": "하락",
    "pace": "방향 전환",
    "speedText": "1주 하루 평균 +1.43 vs 1개월 −0.30bp",
-   "ageDays": 1,
+   "ageDays": 2,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "규칙",
@@ -1900,7 +1899,7 @@
    "move": "하락",
    "pace": "방향 전환",
    "speedText": "1주 하루 평균 +0.71 vs 1개월 −0.13bp",
-   "ageDays": 1,
+   "ageDays": 2,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "규칙",
@@ -1978,7 +1977,7 @@
    "move": "하락",
    "pace": "방향 전환",
    "speedText": "1주 하루 평균 +0.71 vs 1개월 −0.17bp",
-   "ageDays": 1,
+   "ageDays": 2,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -2056,7 +2055,7 @@
    "move": "하락",
    "pace": "방향 전환",
    "speedText": "1주 하루 평균 +0.43 vs 1개월 −0.33bp",
-   "ageDays": 1,
+   "ageDays": 2,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -2133,7 +2132,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 −0.100 vs 3개월 −0.033%p",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "혼재",
    "impactBasis": "규칙",
@@ -2211,7 +2210,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 +0.100 vs 3개월 +0.033%p",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "방향",
@@ -2289,7 +2288,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 −0.500 vs 3개월 −0.167%p",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -2367,7 +2366,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 −5.300 vs 3개월 −2.233%p",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -2445,7 +2444,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1주 하루 평균 −1.100 vs 1개월 −0.516%",
-   "ageDays": 4,
+   "ageDays": 5,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
@@ -2523,7 +2522,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1주 하루 평균 −2.541 vs 1개월 −0.415%",
-   "ageDays": 4,
+   "ageDays": 5,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -2601,7 +2600,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 −5.000 vs 3개월 −0.300pt",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "혼재",
    "impactBasis": "규칙",
@@ -2679,7 +2678,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 +1.400 vs 3개월 +1.067pt",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
@@ -2757,7 +2756,7 @@
    "move": "상승",
    "pace": "방향 전환",
    "speedText": "1개월 한 달 평균 −0.100 vs 3개월 +0.267pt",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -2835,7 +2834,7 @@
    "move": "하락",
    "pace": "방향 전환",
    "speedText": "1개월 한 달 평균 +1.000 vs 3개월 −0.067pt",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -2912,7 +2911,7 @@
    "move": "상승",
    "pace": "방향 전환",
    "speedText": "1개월 한 달 평균 −0.400 vs 3개월 +0.133pt",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -2989,7 +2988,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 −0.100 vs 3개월 −0.033%p",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "규칙",
@@ -3067,7 +3066,7 @@
    "move": "상승",
    "pace": "방향 전환",
    "speedText": "1개월 한 달 평균 −6.00 vs 3개월 +47.00천 명",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -3146,19 +3145,19 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1주 하루 평균 +1.020 vs 1개월 +0.632%",
-   "ageDays": 14,
-   "status": "정상",
+   "ageDays": 15,
+   "status": "오래됨",
    "impact": "우호",
    "impactBasis": "규칙",
-   "basis": "4주 평균 214,158건 · 전년 같은 4주 대비 −11.9% — 4주 평균이 전년 같은 4주 대비 +10% 이상 비우호, −5% 이하 우호",
-   "effective": "우호",
-   "environment": "긍정",
-   "environmentReason": "승인 점검표 판정",
-   "directionBasis": "전년 대비 −14.2% → −11.9%(4주 전 → 최근)",
+   "basis": "4주 평균 214,158건 · 전년 같은 4주 대비 −11.9% — 4주 평균이 전년 같은 4주 대비 +10% 이상 비우호, −5% 이하 우호 · 마지막 관측 15일 전(기준 14일)이라 판정에 쓰지 않음",
+   "effective": "미확인",
+   "environment": "미확인",
+   "environmentReason": "자료 오래됨",
+   "directionBasis": null,
    "speed": "미확인",
    "speedReason": "방향이 개선·악화가 아님",
-   "direction": "악화",
-   "directionReason": "계절조정 전이라 기간 변화 대신 '전년 같은 4주 대비 변화율'이 4주 전보다 낮아지면 개선, 높아지면 악화(표시 정밀도 0.1%p)",
+   "direction": "미확인",
+   "directionReason": "자료 오래됨",
    "turn": null,
    "leading": false
   },
@@ -3223,7 +3222,7 @@
    "move": "상승",
    "pace": "둔화",
    "speedText": "1개월 한 달 평균 +6.70 vs 3개월 +6.83bp",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
@@ -3301,7 +3300,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 +18.60 vs 3개월 +5.07bp",
-   "ageDays": 48,
+   "ageDays": 49,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "방향",
@@ -3353,7 +3352,7 @@
    "move": "상승",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 3,
+   "ageDays": 4,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
@@ -3494,7 +3493,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1주 하루 평균 +0.062 vs 1개월 +0.009pt",
-   "ageDays": 3,
+   "ageDays": 4,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
@@ -3538,7 +3537,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 2,
+   "ageDays": 3,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "규칙",
@@ -3600,7 +3599,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 2,
+   "ageDays": 3,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
@@ -3676,7 +3675,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1주 하루 평균 +0.787 vs 1개월 +0.063%",
-   "ageDays": 1,
+   "ageDays": 2,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -3753,7 +3752,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1주 하루 평균 +1.600 vs 1개월 +0.187%",
-   "ageDays": 1,
+   "ageDays": 2,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -3796,7 +3795,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 8,
+   "ageDays": 9,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
@@ -3840,7 +3839,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 8,
+   "ageDays": 9,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -9880,7 +9879,7 @@
   "recessionCheck": {
    "state": "성장·신용 악화 동반",
    "text": "현재 물가 동반 둔화 조합이 아님 · 성장·신용 상태는 참고용",
-   "basis": "경기 환경 긍정·방향 개선 · 고용 환경 긍정·방향 유지 · 신용 및 기업 자금조달 환경 부정·방향 악화 · 산업생산 2026-11 전월비 −0.1%(연준 G.17 · 보조)",
+   "basis": "경기 환경 긍정·방향 개선 · 고용 환경 중립·방향 개선 · 신용 및 기업 자금조달 환경 부정·방향 악화 · 산업생산 2026-11 전월비 −0.1%(연준 G.17 · 보조)",
    "applies": false
   },
   "summary": "2026-11 헤드라인 CPI 전월비 −0.1%·3개월 연율 +3.7%·전년비 +3.7% · 헤드라인·근원 동반 재가속 · 주거비 재가속 · 정제유 혼재 · IT 혼재 · 금리 기대 인상 기대 강화 → 하락 초기 신호 후보"
@@ -10508,7 +10507,7 @@
   {
    "key": "causes",
    "title": "주요 원인",
-   "text": "부담 요인: 통화정책 및 긴축(인상 · 4.00~4.25%·2027-01-27 회의 인상 82.7%·인하 0%(기준 50%)); 유동성 부족(50거래일 평균 대비 +2.13%); 신용 및 기업 자금조달 부담(1.08%p · 3개월 +21bp·3.89%p · 1주 +24bp) · 완충 요인: 경기·고용·금융시장 위험 영역 긍정",
+   "text": "부담 요인: 통화정책 및 긴축(인상 · 4.00~4.25%·2027-01-27 회의 인상 82.7%·인하 0%(기준 50%)); 유동성 부족(50거래일 평균 대비 +2.13%); 신용 및 기업 자금조달 부담(1.08%p · 3개월 +21bp·3.89%p · 1주 +24bp) · 완충 요인: 경기·금융시장 위험 영역 긍정",
    "refs": [
     {
      "id": "fomc",
@@ -10656,7 +10655,7 @@
   },
   "note": "같은 규칙 버전의 저장 판단끼리만 비교"
  },
- "judgedAt": "2026-12-19T02:06:06Z",
+ "judgedAt": "2026-12-20T01:34:00Z",
  "inputs": {
   "credit": {
    "file": "us-credit/data.json",
@@ -10665,8 +10664,8 @@
   },
   "macro": {
    "file": "us-macro/data.json",
-   "sha256": "bd5c0772ab545a82",
-   "collectedAt": "2026-12-19T01:47:49Z"
+   "sha256": "9acc979d8ba862ec",
+   "collectedAt": "2026-12-20T01:33:40Z"
   },
   "equity": {
    "file": "us-equity/data.json",

@@ -5626,7 +5626,7 @@ function pfTable(parent, heads) {
 function pfEmpty(parent, title, text) { const box = pfEl(parent, "div", null, "pf-empty"); pfEl(box, "b", title); pfEl(box, "span", text); return box; }
 function pfOriginTag(parent, origin) {
     const t = pfEl(parent, "span", origin, "pf-tag" + (origin === "사후 재구성" ? " re" : ""));
-    t.title = origin === "사후 재구성" ? "과거 시점 자료로 나중에 다시 쓴 가상 판단 — 실시간 기록과 따로 집계" : origin === "과거 기록 복원" ? "성과 추적 도입 전 저장된 보고서에서 그대로 옮김" : "작성 당일 등록";
+    t.title = origin === "사후 재구성" ? "과거 시점 자료로 나중에 다시 쓴 가상 판단 — 실시간 기록과 따로 집계" : origin === "과거 기록 복원" ? "완료 직후 남긴 원본이 없어 저장된 보고서에서 그대로 옮김" : "분석 완료 직후 원본 저장";
     return t;
 }
 function pfNextDate(d, win) {
@@ -6451,12 +6451,14 @@ function pfRecords(p, d) {
     const uniq = k => [...new Set(log.map(x => x[k]).filter(Boolean))].sort();
     sel("industry", "산업", uniq("industry")); sel("country", "국가", uniq("country")); sel("op", "최근 의견", PF_OPS);
     sel("n", "분석 횟수", [["1", "1회"], ["2", "2회 이상"]]); sel("st", `평가 상태(${win})`, [["done", "평가 완료 있음"], ["wait", "평가 진행 중만"], ["miss", "데이터 부족 있음"]]);
+    sel("origin", "기록 구분", ["실시간 기록", "과거 기록 복원", "사후 재구성"]);
     const l2 = pfEl(box, "label", "평가 기간"), s2 = pfEl(l2, "select"); for (const w of pfWins) pfEl(s2, "option", w).value = w; s2.value = win; s2.onchange = () => { pfState.win = s2.value; renderPerformance(); };
     const reps = c => c.reports.map(id => pfDec(d, id)).filter(Boolean);
     const shown = log.filter(c => {
         const xs = reps(c), last = xs[xs.length - 1], st = xs.map(x => x.eval.windows[win].state);
         if (f.q && !(pfShort(c.company) + " " + c.symbol).toLowerCase().includes(f.q.toLowerCase())) return false;
         if (f.industry && c.industry !== f.industry || f.country && c.country !== f.country || f.op && last.finalOpinion !== f.op) return false;
+        if (f.origin && !xs.some(x => x.origin === f.origin)) return false;
         if (f.n === "1" && xs.length !== 1 || f.n === "2" && xs.length < 2) return false;
         if (f.st === "done" && !st.includes("평가 완료") || f.st === "wait" && st.some(s => s !== "기간 미경과") || f.st === "miss" && !st.includes("데이터 부족")) return false;
         return true;
@@ -6510,6 +6512,7 @@ function pfCompanyDetail(p, d, c, xs, win) {
         b.onclick = () => { pfState.sel = pfState.sel === x.reportId ? null : x.reportId; renderPerformance(); requestAnimationFrame(() => byId("pf-detail")?.scrollIntoView({block: "nearest"})); };
     });
     const sx = xs.find(x => x.reportId === pfState.sel); if (sx) pfDetail(p, d, sx);
+    if (d.journal) { pfEl(p, "h3", "분석 당시 예측과 실제 결과"); for (const x of [...xs].reverse()) pjRecord(p, d, x.reportId); }
     if (xs.length > 1) {
         pfEl(p, "h3", "이전 분석에서 무엇이 달라졌나?");
         for (let k = xs.length - 1; k > 0; k--) {
@@ -6566,6 +6569,75 @@ function pfCompanyDetail(p, d, c, xs, win) {
     const cs = (d.cases.cases || []).filter(x => c.reports.includes(x.reportId));
     if (cs.length) { pfEl(p, "h3", `실패 사례 ${cs.length}건`); for (const x of cs) pfCaseBox(p, d, x); }
 }
+// 판단 기록(outputs/journal): 분석 당시 예측과 실제 결과. 원본 내역은 로컬 자료에만 있고 공개 자료에는 없다
+const PJ_CLS = {"적중": "pf-pos", "실패": "pf-neg"};
+function pjRec(d, id) { return d.journal?.records.find(r => r.reportId === id); }
+function pjRate(x) { return x.rate == null ? "–" : `${pfNum(x.rate, 0)}%`; }
+function pjWon(r, v) { return v == null ? null : `${pfNum(v, v < 1000 ? 2 : 0)}${r.currency === "KRW" ? "원" : " " + r.currency}`; }
+function pjRecord(p, d, id) {
+    const r = pjRec(d, id); if (!r) return;
+    const j = r.judgment, live = r.predictions.filter(x => x.eval.state !== "평가 제외"), done = live.filter(x => x.eval.state in PJ_CLS);
+    pfFold(p, "pj-" + id, `분석 당시 예측 · ${r.completedAt.slice(0, 10)}` + (r.predictions.length ? ` · 예측 ${live.length}개 중 평가 완료 ${done.length}개` : " · 구조화된 예측 없음"), box => {
+        const ul = pfEl(box, "ul", null, "pf-list"), li = (k, v) => v && pfEl(ul, "li", `${k}: ${v}`);
+        li("기록", `${r.recordType} · ${r.recordNote}`);
+        li("분석", [r.analysisType, r.dataAsOf && "자료 기준 " + r.dataAsOf.replace(/\*\*|\[\d+\]/g, "").trim(), r.model !== "미기재" ? r.model : r.engine !== "미기재" ? r.engine + "(모델 미기재)" : "모델 미기재", r.promptVersion].filter(Boolean).join(" · "));
+        li("목표주가", pjWon(r, j.targetPrice) || j.targetHold); li("매수 검토 가격", pjWon(r, j.buyReviewPrice) || j.buyReviewHold);
+        li("핵심 전제", j.premise); li("의견 변경 조건", j.changeCondition); li("다음 확인", [j.nextEvent, j.nextDate].filter(Boolean).join(" · "));
+        if (r.versions > 1) li("수정", `완료 뒤 판단 값이 바뀐 버전 ${r.versions - 1}개가 따로 보관됨. 평가는 최초 원본 기준`);
+        if (r.predictions.length) {
+            const heads = ["예측", "당시 판단", "실제", "평가", "근거"], tb = pfTable(box, heads);
+            for (const x of r.predictions) {
+                const e = x.eval, tr = pfEl(tb, "tr"); pfEl(tr, "td", x.label, "l"); pfEl(tr, "td", x.call);
+                pfEl(tr, "td", e.outcome ? e.outcome + (e.change != null ? ` (${pfPct(e.change, 1, x.item === "영업이익률" ? "%p" : "%")})` : "") : "–"); pfEl(tr, "td", e.state, PJ_CLS[e.state] || "pf-mute");
+                pfEl(tr, "td", e.why || [e.actualSource, e.actualDate].filter(Boolean).join(" · ") || "–", "l w"); pfLabelCells(tr, heads);
+            }
+        }
+        const c = d.journal.comparisons.find(q => q.reportId === id);
+        if (c && (c.theses.length || c.risks.length || c.missed.length || c.new.length || c.previousPredictions.length)) {
+            pfEl(box, "h4", "직전 분석과 비교"); const l = pfEl(box, "ul", null, "pf-list"), text = i => { for (const q of d.journal.records) { const h = q.theses.find(z => z.thesisId === i); if (h) return h.text; } return i; };
+            if (c.opinionReason) pfEl(l, "li", `의견 ${c.opinion.before} → ${c.opinion.after}: ${c.opinionReason}`);
+            for (const x of [...c.theses, ...c.risks]) pfEl(l, "li", `[${x.verdict}] ${text(x.thesisId)}${x.reason ? " — " + x.reason : ""}`);
+            for (const x of c.previousPredictions) pfEl(l, "li", `직전 예측 ${x.label}: ${x.call} → ${x.outcome || x.why || "–"} (${x.state})`);
+            for (const x of c.missed) pfEl(l, "li", "놓친 위험: " + x);
+            for (const x of c.new) pfEl(l, "li", `새 가설(${x.stance || "중립"}): ${x.text}`);
+            for (const x of c.notMentioned) pfEl(l, "li", "새 보고서에 언급 없음(폐기로 보지 않음): " + x.text);
+            pfEl(box, "p", "가설 상태는 이 판정으로 바뀌지 않습니다. 사용자가 확인한 뒤에만 반영합니다.", "pf-note");
+        }
+        const k = d.journal.causes.find(q => q.reportId === id);
+        if (k) {
+            pfEl(box, "h4", `예측 실패 원인 · ${k.state}`); const l = pfEl(box, "ul", null, "pf-list");
+            for (const o of k.objective) pfEl(l, "li", `확인된 사실 — ${o.cause}: ${o.basis}`);
+            for (const o of k.interpretation) pfEl(l, "li", `해석(${o.by || "작성자 미기재"}) — ${o.cause}: ${o.reason || o.basis || ""}`);
+        }
+        if (r.issues.length) pfEl(box, "p", "기록할 때 비워 둔 항목: " + r.issues.join(" / "), "pf-note");
+    });
+}
+function pjProgress(p, d) {
+    const j = d.journal, sm = d.journalSummary; if (!j && !sm) return;
+    const g = j ? j.groups[pfState.pj || "실시간 기록"] : sm.live, im = (j || sm).improvement, cnt = (j || sm).counts, a = g.all;
+    pfEl(p, "h2", "예측 적중률 — 분석 당시 기록과 실제 결과");
+    if (j) pfCtl(pfEl(p, "div", null, "pf-ctls"), "기록 구분", Object.keys(j.groups).map(k => [k, `${k} ${cnt[k]}`]), pfState.pj || "실시간 기록", k => pfState.pj = k);
+    const kp = pfEl(p, "div", null, "pf-kpis");
+    pfKpi(kp, "방향 적중률", pjRate(a), a.n ? `${a.hit}/${a.n}건 · 기업별 동일 가중 ${pfNum(a.equalWeight, 0)}%` : "평가가 끝난 예측 없음");
+    pfKpi(kp, "평가 완료율", a.completion == null ? "–" : `${pfNum(a.completion, 0)}%`, `완료 ${a.n} · 대기 ${a.waiting}`);
+    pfKpi(kp, "판단 보류 비율", a.holdPct == null ? "–" : `${pfNum(a.holdPct, 0)}%`, `보류 ${a.hold}건(적중률 분모에서 제외)`);
+    pfKpi(kp, "반복 분석 개선", im.state, `비교 가능 ${im.comparable}건 / 최소 ${im.minSample}건 · 고침 ${im.fixed} · 나빠짐 ${im.broken}`);
+    if (!g.independent) pfEmpty(p, "검증 데이터 축적 중", cnt["실시간 기록"] ? "예측이 기록된 보고서가 아직 없습니다." : "실시간 기록이 아직 없습니다. 다음 기업 분석부터 자동으로 쌓입니다. 예전 보고서는 당시 예측 항목이 없어 비워 두었습니다.");
+    else {
+        const heads = ["예측 항목", "적중률", "적중/완료", "기업별 동일 가중", "평가 대기", "판단 보류"], tb = pfTable(p, heads);
+        const row = (n, x, sub) => { if (!(x.n + x.waiting + x.hold)) return; const tr = pfEl(tb, "tr"); pfEl(tr, "td", (sub ? "└ " : "") + n, "l"); pfEl(tr, "td", pjRate(x) + (x.n && x.n < im.minSample ? " (표본 부족)" : "")); pfEl(tr, "td", `${x.hit}/${x.n}`); pfEl(tr, "td", x.equalWeight == null ? "–" : `${pfNum(x.equalWeight, 0)}%`); pfEl(tr, "td", x.waiting); pfEl(tr, "td", x.hold); pfLabelCells(tr, heads); };
+        const subs = {"펀더멘털": g.byItem, "시장 기대": g.byExpectation, "주가": g.byPrice};
+        for (const [k, x] of Object.entries(g.bySection)) { row(k, x); for (const [n, y] of Object.entries(subs[k] || {})) row(n, y, true); }
+        for (const [n, y] of Object.entries(g.byVersion)) row("분석 버전 " + n, y);
+    }
+    pfEl(p, "p", `평가 기준 ${(j || sm).rules.version}(${(j || sm).rules.status}). 같은 대상을 여러 번 예측하면 먼저 한 것만, 주가는 평가 기간이 겹치지 않는 것만 셉니다. 기록 구분이 다른 수치는 합치지 않습니다.`, "pf-note");
+    if (!j) return;
+    if (j.integrity.problems.length) pfEmpty(p, "원본 대조에서 문제 발견", j.integrity.problems.join(" / "));
+    if (j.failures.length) pfEmpty(p, "저장하지 못한 판단 기록", j.failures.map(f => `${f.target}: ${f.error} · 다시 시도: stock --record ${f.target}`).join(" / "));
+    if (j.causeCounts.length) { pfEl(p, "h3", "예측 실패 원인"); const ul = pfEl(p, "ul", null, "pf-list"); for (const c of j.causeCounts) pfEl(ul, "li", `${c.cause}: 보고서 ${c.reports}건${c.repeated ? " · 반복" : ""}`); }
+    if (j.proposals.length) { pfEl(p, "h3", "분석 개선 제안"); const ul = pfEl(p, "ul", null, "pf-list"); for (const c of j.proposals) pfEl(ul, "li", `[${c.state}] ${c.text}`); }
+    pfFold(p, "pj-all", `판단 기록 원본 ${j.records.length}건(원본 대조 ${j.integrity.ok ? "이상 없음" : "문제 있음"} · 로컬 화면 전용)`, box => { for (const r of j.records) { const h = pfEl(box, "h4", `${pfShort(r.company)} ${r.completedAt.slice(0, 10)} ${r.judgment.opinion} `); pfOriginTag(h, r.recordType); if (r.visibility !== "public") pfEl(h, "span", "비공개 보고서", "pf-badge"); pjRecord(box, d, r.reportId); } });
+}
 function pfDecomp(p, dc) {
     pfEl(p, "p", `결과·원인 분리 검증 — ${dc.claim}`, "pf-note");
     const tb = pfTable(p, ["구분", "내용", "판정", "근거"]);
@@ -6611,6 +6683,7 @@ function pfProgress(p, d) {
         const vc = r.pairs.filter(q => q.versions[0] !== q.versions[1]).length;
         if (vc) pfEl(box, "p", `재분석 쌍 ${r.pairs.length}개 중 ${vc}개는 방법론 버전도 바뀌어, 반복 분석 효과와 버전 변경 효과를 나눠 봐야 합니다.`, "pf-note");
     }
+    pjProgress(p, d);
     pfEl(p, "h2", "최초 분석과 재분석");
     const heads = ["평가 항목", "최초 분석", "재분석", "변화", "비교 표본"], tb = pfTable(p, heads);
     for (const x of r.firstVsRe) {
@@ -6717,7 +6790,7 @@ function pfStrategy(p, d) {
     const win = pfState.win || d.primary, mode = pfState.mode, sub = pfState.sub;
     pfEl(p, "p", "어떤 산업·시장 국면·투자 유형·방법론에서 판단이 잘 맞았는지 봅니다. 당시 판단 기록만 집계하고(사후 재구성 제외), 표본이 적으면 결론을 내리지 않습니다.", "pf-lead");
     const box = pfEl(p, "div", null, "pf-ctls");
-    pfCtl(box, "영역", PF_SUBS, sub, k => { pfState.sub = k; try { history.replaceState(null, "", "#performance/strategy/" + k); pfState.hashSeen = location.hash; } catch {} });
+    pfCtl(box, "영역", PF_SUBS, sub, k => { pfState.sub = k; try { window.history.replaceState(null, "", "#performance/strategy/" + k); pfState.hashSeen = location.hash; } catch {} });
     pfCtl(box, "평가 기간", pfWins.map(w => [w, w]), win, k => pfState.win = k, "window");
     pfCtl(box, "집계", PF_MODES, mode, k => pfState.mode = k, "modes");
     if (sub === "screen") { pfEmpty(p, "미구현 · 데이터 축적 중", "종목 스크리너와 투자 판단 설정 시스템이 아직 없습니다. 스크리너가 고른 종목이 판단 원장에 전략 이름과 함께 기록되면, 이 자리에서 다른 영역과 같은 기준(평가 기업·횟수·수익률·시장 대비·최대하락률)으로 집계합니다."); return; }
@@ -6760,7 +6833,7 @@ function renderPerformance() {
     const tabs = pfEl(root, "div", null, "pf-tabs"); tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "성과분석 메뉴");
     for (const [k, l] of pfTabs) {
         const b = pfEl(tabs, "button", l); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === pfState.tab)); b.id = "pf-tab-" + k;
-        b.onclick = () => { pfState.tab = k; pfState.drill = null; try { history.replaceState(null, "", "#performance" + (k === "overview" ? "" : "/" + k)); pfState.hashSeen = location.hash; } catch {} renderPerformance(); };
+        b.onclick = () => { pfState.tab = k; pfState.drill = null; try { window.history.replaceState(null, "", "#performance" + (k === "overview" ? "" : "/" + k)); pfState.hashSeen = location.hash; } catch {} renderPerformance(); };
     }
     const panel = pfEl(root, "div", null, "pf-panel"); panel.setAttribute("role", "tabpanel"); panel.setAttribute("aria-labelledby", "pf-tab-" + pfState.tab);
     ({overview: pfOverview, records: pfRecords, progress: pfProgress, strategy: pfStrategy})[pfState.tab](panel, d);

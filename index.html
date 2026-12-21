@@ -1659,27 +1659,8 @@ main:has(#market-view:not([hidden])) { max-width:1440px; padding-block:22px 48px
 <div id="us-heatmap"></div>
 <p class="note">인터넷 연결이 필요하며, 시세가 채워지는 데 20초쯤 걸릴 수 있습니다. 이 화면은 로컬 대시보드에만 표시됩니다.</p>
 </section>
-<section id="macro-view" class="research-page" aria-labelledby="macro-view-title" hidden>
-<h1 id="macro-view-title">한국 매크로</h1>
-<nav class="overseas-markets" aria-label="매크로 시장">
-<a href="#macro" aria-current="page">한국</a><a href="#macro/us">미국</a>
-</nav>
-<p class="research-basis">2026.12.09 확인한 기관 발표 · 지표별 기준 기간 표시</p>
-<div class="research-metrics">
-<section class="research-metric"><h2>실질 GDP</h2><strong>+1.1%</strong><p>2026년 3분기 · 전기 대비 · 잠정</p><p class="note"><a href="https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=201264&amp;nttId=11067596">한국은행 · 12월 9일 발표</a></p></section>
-<section class="research-metric"><h2>소비자물가</h2><strong>+2.7%</strong><p>2026년 11월 · 전년 동월 대비</p><p class="note"><a href="https://m.korea.kr/briefing/policyBriefingView.do?newsId=156791883&amp;gubun=policyBriefing">국가데이터처 · 12월 2일 발표</a></p></section>
-<section class="research-metric"><h2>한국은행 기준금리</h2><strong>3.25%</strong><p>11월 26일 결정 · 3.00% → 3.25%</p><p class="note"><a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&amp;nttId=11067084">한국은행 통화정책방향</a></p></section>
-</div>
-<section aria-labelledby="macro-watch-title">
-<h2 id="macro-watch-title">다음 확인 지표</h2>
-<p class="note">장기금리와 신용스프레드가 정책금리와 같은 방향으로 움직이는지 확인 · <a href="https://ecos.bok.or.kr/">한국은행 경제통계시스템</a></p>
-</section>
-</section>
 <section id="usmacro-view" class="research-page" aria-labelledby="usmacro-view-title" hidden>
 <h1 id="usmacro-view-title">미국 매크로</h1>
-<nav class="overseas-markets" aria-label="매크로 시장">
-<a href="#macro">한국</a><a href="#macro/us" aria-current="page">미국</a>
-</nav>
 <section id="us-overview" class="us-overview" aria-labelledby="us-overview-title">
 <h2 id="us-overview-title">시장 종합 판단</h2>
 <div class="us-verdict">
@@ -6089,8 +6070,7 @@ const researchPages={
     perf:{label:"성과분석",hash:"#performance"},
     market:{label:"시장동향",hash:"#market/kr"},
     usmarket:{hash:"#market/us"},
-    macro:{label:"매크로",hash:"#macro"},
-    usmacro:{hash:"#macro/us"},
+    usmacro:{label:"매크로",hash:"#macro/us"},
     industryview:{hash:null}
 };
 const industryHash="#industry";
@@ -6132,7 +6112,7 @@ function reportCategory(symbol, report) {
 function syncCategoryMenus(isDetail=false) {
     byId("research-home")?.setAttribute("aria-current",activeCategory==="home"?"page":"false");
     const primary=byId("research-categories");
-    const activePage={usmacro:"macro",usmarket:"market"}[activeCategory]||activeCategory;
+    const activePage={usmarket:"market"}[activeCategory]||activeCategory;
     const activeHash=["industry","industryview"].includes(activePage)?industryHash:researchPages[activePage]?.hash;
     if(primary) for(const control of primary.children) {
         if (control.localName==="a") {
@@ -6179,7 +6159,7 @@ function initCategoryMenus(){
         };
     }
     const primary=byId("research-categories");
-    if(primary) for(const {label,hash} of [researchPages.market,researchPages.macro,{label:categoryNames.industry,hash:industryHash}]){
+    if(primary) for(const {label,hash} of [researchPages.market,researchPages.usmacro,{label:categoryNames.industry,hash:industryHash}]){
         element(primary,"a",label).setAttribute("href",hash);
     }
     const sectors=byId("industry-sectors");
@@ -14071,7 +14051,7 @@ function route() {
     }
     if(industryRoute(hash)) return;
     if(hash==="#performance"||hash.startsWith("#performance/")) { showResearchPage("perf"); return; }
-    const aliases={"#market":"market","#macro/us-credit":"usmacro"};
+    const aliases={"#market":"market","#macro":"usmacro","#macro/us-credit":"usmacro"};
     const page=aliases[hash]||Object.keys(researchPages).find(key=>researchPages[key].hash===hash);
     if(page==="usmarket"&&marketIsPublic) { showResearchPage("market"); return; }
     if(page) {

@@ -14603,7 +14603,7 @@ function evaluateBuy(entry, report, decision) {
     const result=!policy ? {state:"hold",label:"판단 보류 · BUY 정책 미연결"}
         : !approved ? {state:"hold",label:"판단 보류 · BUY 기준 미승인"}
         : checks.some(check=>check.state==="missing"||check.state==="unapproved") ? {state:"hold",label:"판단 보류 · 필수 자료 누락 또는 오래됨"}
-        : checks.every(check=>check.state==="met") ? {state:"buy",label:"BUY 조건 충족"} : {state:"fail",label:"BUY 조건 미충족"};
+        : checks.every(check=>check.state==="met") ? (decision.analystOpinion||decision.opinion)==="매수" ? {state:"buy",label:"BUY 조건 충족"} : {state:"hold",label:"수치 조건은 충족 · 분석 의견은 매수 아님"} : {state:"fail",label:"BUY 조건 미충족"};
     return {checks,result,quote,target:hasTarget?target:null,expected,invalidation,policy,analyst:decision.analystOpinion||decision.opinion};
 }
 

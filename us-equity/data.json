@@ -1,84 +1,92 @@
 {
  "schemaVersion": 1,
  "index": "S&P 500",
- "day": "2026-12-17",
- "close": 7196.6,
- "changePct": 3.19,
- "maDay": "2026-12-17",
- "ma50": 7448.25,
- "ma200": 7377.05,
+ "day": "2026-12-18",
+ "close": 7301.33,
+ "changePct": 1.46,
+ "maDay": "2026-12-18",
+ "ma50": 7439.09,
+ "ma200": 7379.43,
  "below50": true,
  "below200": true,
  "sources": [
   {
    "label": "S&P 500 종가",
-   "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
+   "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
   },
   {
-   "label": "12.17 이동평균",
+   "label": "S&P 500 시세(CNBC)",
+   "url": "https://www.cnbc.com/quotes/.SPX"
+  },
+  {
+   "label": "12.18 이동평균",
    "url": "https://streetstats.finance/markets/breadth-momentum/SP500"
   }
  ],
  "method": "수동 입력 · 공개 기사·시세 페이지에서 확인한 종가와 이동평균 위치(지수 시계열은 재배포하지 않음)",
- "updatedAt": "2026-12-17T23:37:09Z",
+ "updatedAt": "2026-12-21T00:11:04Z",
  "market": {
   "fedwatch": {
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-20",
    "meeting": "2027-01-27",
-   "hikeProb": 82.7,
-   "holdProb": 17.3,
+   "hikeProb": 83.8,
+   "holdProb": 16.2,
    "cutProb": 0.0,
-   "prevAsOf": "2026-12-10",
-   "prevHikeProb": 75.8,
+   "prevAsOf": "2026-12-14",
+   "prevHikeProb": 82.7,
    "sources": [
+    {
+     "label": "12.20 FedWatch 1월 인상 확률(Jin10 인용)",
+     "url": "https://longbridge.com/en/news/309302611"
+    },
     {
      "label": "12.14 FedWatch 1월 인상 확률(CME 스냅샷 인용)",
      "url": "https://marketspeaker.com/briefs/dollar-dxy-january-fed-hike-odds-82-percent/"
-    },
-    {
-     "label": "12.10 FedWatch 1월 인상 확률(Reuters 인용)",
-     "url": "https://srnnews.com/factbox-wall-st-brokerages-expect-fed-to-raise-rates-in-2027-as-inflation-persists/"
     }
    ]
   },
   "vix": {
-   "asOf": "2026-12-17",
-   "close": 20.38,
-   "changePct": -14.26,
+   "asOf": "2026-12-18",
+   "close": 17.39,
+   "changePct": -14.67,
    "sources": [
     {
-     "label": "12.17 VIX 종가",
+     "label": "12.18 VIX 종가",
+     "url": "https://www.cnbc.com/quotes/.VIX"
+    },
+    {
+     "label": "12.18 VIX 종가(교차 확인)",
      "url": "https://portfolio-terminal.com/markets/vix"
     }
    ]
   },
   "hyOas": {
-   "asOf": "2026-12-16",
-   "value": 3.89,
-   "weekAgoDate": "2026-12-09",
-   "weekAgo": 3.65,
+   "asOf": "2026-12-17",
+   "value": 3.71,
+   "weekAgoDate": "2026-12-10",
+   "weekAgo": 3.76,
    "sources": [
     {
-     "label": "12.16 ICE BofA 하이일드 OAS(FRED)",
+     "label": "12.17 ICE BofA 하이일드 OAS(FRED)",
      "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
     },
     {
-     "label": "12.09 값",
-     "url": "https://equibles.com/economicdata/bamlh0a0hym2/2026-12-09"
+     "label": "12.10 값",
+     "url": "https://equibles.com/economicdata/bamlh0a0hym2"
     }
    ]
   },
   "valuation": {
-   "asOf": "2026-12-11",
-   "forwardPE": 16.6,
+   "asOf": "2026-12-18",
+   "forwardPE": 16.9,
    "avg5y": 19.7,
    "avg10y": 19.1,
    "nextYear": 2027,
-   "epsGrowthNextYear": 16.3,
+   "epsGrowthNextYear": 16.4,
    "sources": [
     {
-     "label": "FactSet Earnings Insight 12.11",
-     "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf"
+     "label": "FactSet Earnings Insight 12.18",
+     "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf"
     }
    ]
   }
@@ -95,6 +103,13 @@
    "day": "2026-12-17",
    "close": 7196.6,
    "changePct": 3.19,
+   "below50": true,
+   "below200": true
+  },
+  {
+   "day": "2026-12-18",
+   "close": 7301.33,
+   "changePct": 1.46,
    "below50": true,
    "below200": true
   }

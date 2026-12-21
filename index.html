@@ -347,8 +347,75 @@ summary { cursor:pointer; color:var(--link); font-weight:700 }
 .daily-trend p { margin:4px 0 }
 
 .research-brand[aria-current=page] { color:#dfcaff }
-.landing { max-width:970px; margin-inline:auto }
-.landing h1 { margin:3px 0 21px; font-size:clamp(29px,5vw,42px); letter-spacing:-.04em }
+/* 메인 화면 */
+#dashboard:has(> .landing:not([hidden])) { padding-top:26px }
+.landing :is(h1,h2) { margin:0; font-size:1.32rem; letter-spacing:-.03em }
+.home-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0 0 10px }
+.home-head > :last-child { margin-left:auto }
+.home-head time,.home-note { color:var(--muted); font-size:.8rem }
+.home-note { margin:0; padding:9px 18px 11px; border-top:1px solid var(--line); line-height:1.5 }
+.home-more { font-size:.84rem; text-decoration:none }
+.home-more:hover { text-decoration:underline }
+.home-panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden }
+.home-panel ul { list-style:none; margin:0; padding:0 }
+.home-panel li + li { border-top:1px solid var(--line) }
+.home-panel a { color:var(--text); text-decoration:none }
+.home-panel a:hover { background:var(--raised) }
+.home-panel a:focus-visible { outline:2px solid var(--violet); outline-offset:-3px }
+.home-up { color:#ff9b9b } .home-down { color:#9aabff }
+.home-market { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.home-market > a { display:flex; flex-direction:column; gap:9px; min-width:0; padding:14px 18px 15px }
+.home-market > a + a { border-left:1px solid var(--line) }
+.home-market h2 { font-size:.95rem; letter-spacing:0 }
+.home-region { display:flex; align-items:baseline; justify-content:space-between; gap:10px }
+.home-region small { color:var(--muted); font-size:.76rem; text-align:right; font-variant-numeric:tabular-nums }
+.home-figures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0; font-variant-numeric:tabular-nums }
+.home-figures dt { color:var(--muted); font-size:.78rem }
+.home-figures dd { margin:0; font-size:1.2rem; font-weight:750; line-height:1.3; letter-spacing:-.02em; white-space:nowrap }
+.home-figures dd span { margin-left:6px; font-size:.82rem; font-weight:650; letter-spacing:0; white-space:nowrap }
+.home-state { display:grid; gap:1px; margin:0; font-size:.88rem; line-height:1.5 }
+.home-state small { display:inline-block; min-width:62px; color:var(--muted); font-size:.8rem }
+.home-line { margin:0; color:#d4dbea; font-size:.88rem; line-height:1.5; word-break:keep-all }
+.home-split { display:grid; grid-template-columns:minmax(0,65fr) minmax(0,35fr); gap:20px; margin:22px 0 24px; align-items:start }
+.home-company { display:grid; grid-template-columns:112px 58px 60px minmax(0,1fr) 36px; gap:10px; align-items:center; padding:9px 18px; font-size:.88rem; line-height:1.45 }
+.home-company strong { display:block; font-size:.95rem; line-height:1.35 }
+.home-company small,.home-event small { color:var(--muted); font-size:.78rem }
+.home-company time { color:var(--muted); font-size:.8rem; text-align:right; font-variant-numeric:tabular-nums }
+.home-why { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; color:#d4dbea; word-break:keep-all }
+.home-opinion { color:var(--muted); font-size:.8rem; font-weight:650; white-space:nowrap }
+.home-tag { color:#f3d27a; font-size:.8rem; font-weight:700; white-space:nowrap }
+.home-tag[data-tone=up] { color:#9ff0ce } .home-tag[data-tone=down] { color:#ff9b9b } .home-tag[data-tone=event] { color:var(--link) }
+.home-event { display:grid; grid-template-columns:70px minmax(0,1fr) auto; gap:10px; align-items:baseline; padding:7px 16px; font-size:.88rem; line-height:1.4 }
+.home-event time { font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap }
+.home-event strong { display:block; font-weight:600; word-break:keep-all }
+.home-event b { color:var(--violet); font-size:.78rem }
+.home-event[data-day=today] { background:#282451 }
+.home-event[data-day=past] { opacity:.6 }
+.home-sub { margin:0; padding:8px 16px 5px; color:var(--muted); font-size:.78rem; font-weight:600 }
+ul + .home-sub { border-top:1px solid var(--line) }
+.home-past { border-bottom:1px solid var(--line) }
+.home-past summary { padding:8px 16px; font-size:.8rem; font-weight:600 }
+.home-empty { margin:0; padding:16px 18px; color:var(--muted); font-size:.9rem }
+.home-filters { display:flex; flex-wrap:wrap; gap:2px 26px }
+.home-filters div { display:flex; gap:14px }
+.home-filters button { padding:3px 1px 4px; border:0; border-bottom:2px solid transparent; background:none; color:var(--muted); font:inherit; font-size:.86rem; cursor:pointer }
+.home-filters button:hover { color:var(--text) }
+.home-filters button[aria-pressed=true] { border-bottom-color:var(--violet); color:var(--text); font-weight:650 }
+@media(max-width:400px),(min-width:901px) and (max-width:1140px) {
+    .home-region { flex-wrap:wrap; gap:0 10px }
+    .home-figures dd span { display:block; margin-left:0 }
+}
+@media(max-width:900px) {
+    .home-market,.home-split { grid-template-columns:minmax(0,1fr) }
+    .home-market > a + a { border-left:0; border-top:1px solid var(--line) }
+    .home-company { grid-template-columns:auto auto minmax(0,1fr) auto; gap:2px 10px; padding:11px 16px }
+    .home-company > :first-child { grid-column:1 / -2 }
+    .home-company strong { display:inline; margin-right:6px }
+    .home-company time { grid-column:-2; grid-row:1 }
+    .home-why { grid-column:1 / -1; -webkit-line-clamp:3 }
+    .home-filters { gap:2px 20px }
+    .home-head > .home-filters { margin-left:0 }
+}
 .recent-reports { list-style:none; margin:0; padding:5px 0; background:var(--panel); border:1px solid var(--line); border-radius:16px }
 .recent-reports li+li { border-top:1px solid var(--line) }
 .recent-report { display:grid; grid-template-columns:minmax(94px,120px) minmax(0,1fr) auto; gap:clamp(8px,2vw,22px); align-items:center; padding:15px clamp(11px,2.6vw,23px); color:var(--text); text-decoration:none }
@@ -1739,7 +1806,19 @@ button.pf-kpi { cursor:pointer } button.pf-kpi:hover,button.pf-kpi[aria-pressed=
 <header class="research-header"><div class="research-header-inner"><a id="research-home" class="research-brand" href="" aria-label="STOCK REPORTS 홈">STOCK REPORTS</a><nav id="research-categories" class="research-categories" aria-label="리서치 분류"></nav></div></header>
 <main id="dashboard" class="dashboard view-home">
 <section id="landing" class="landing" aria-labelledby="landing-title" hidden>
-<h1 id="landing-title">최근 리포트</h1>
+<header class="home-head"><h1 id="landing-title">오늘의 시장</h1><time id="home-date"></time></header>
+<div id="home-market" class="home-panel home-market"></div>
+<div class="home-split">
+<section aria-labelledby="home-company-title">
+<header class="home-head"><h2 id="home-company-title">오늘 확인할 기업</h2><a class="home-more" href="#monitoring">전체 보기</a></header>
+<div id="home-companies" class="home-panel"></div>
+</section>
+<section aria-labelledby="home-event-title">
+<header class="home-head"><h2 id="home-event-title">이번 주 주요 일정</h2><span class="home-more note">한국시간</span></header>
+<div id="home-events" class="home-panel"></div>
+</section>
+</div>
+<header class="home-head"><h2>최근 리포트</h2><div id="home-filters" class="home-filters"></div></header>
 <ul id="recent-reports" class="recent-reports"></ul>
 </section>
 <section id="broker-view" class="research-page" aria-labelledby="broker-view-title" hidden>
@@ -14939,6 +15018,193 @@ function renderIndustryCards(reports) {
     if(!cards.childElementCount) element(cards,"p","이 섹터에 등록된 산업분석 리포트가 없습니다.").className="note category-empty";
 }
 
+// ───────── 메인 화면. 새 판정이나 저장 자료 없이 시장동향·매크로·모니터링·산업·보고서 자료를 읽어 보여주기만 한다.
+const homeView={country:"전체",opinion:"전체"};
+const homeWeek="일월화수목금토";
+const homeAdd=(day,n)=>new Date(Date.parse(day+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
+const homeDow=day=>homeWeek[new Date(day+"T00:00:00Z").getUTCDay()];
+const homeMd=day=>`${+day.slice(5,7)}/${+day.slice(8,10)}`;
+const homeKst=at=>{ const text=usMacroTime(at,false); return text?{day:text.slice(0,10).replaceAll(".","-"),time:text.slice(11)}:null; };
+const homeNumber=(value,digits=2)=>value.toLocaleString("ko-KR",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const homeSigned=(value,digits,unit)=>(value>0?"+":value<0?"−":"")+homeNumber(Math.abs(value),digits)+unit;
+// 해당 화면을 연 뒤 지정한 위치로 내려간다. 새 탭으로 열면 화면만 열린다.
+function homeLink(parent,href,target,ready) {
+    const link=element(parent,"a");
+    link.href=href;
+    if(target) link.onclick=event=>{
+        if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+        window.addEventListener("hashchange",()=>requestAnimationFrame(()=>byId(target)?.scrollIntoView({block:"start"})),{once:true});
+        ready?.();
+    };
+    return link;
+}
+function homeRegion(box,name,href,target,basis) {
+    const link=homeLink(box,href,target), head=element(link,"div");
+    head.className="home-region";
+    element(head,"h2",name);
+    element(head,"small",basis);
+    return link;
+}
+function homeFigures(link,items) {
+    const list=element(link,"dl");
+    list.className="home-figures";
+    for(const [name,value,change,digits,unit,day] of items){
+        const one=element(list,"div"), label=element(one,"dt",name+(day?` (${homeMd(day)})`:"")), figure=element(one,"dd",value);
+        label.title=day||"";
+        if(Number.isFinite(change)) element(figure,"span",homeSigned(change,digits,unit)).className=change>0?"home-up":change<0?"home-down":"";
+    }
+}
+function homeState(link,pairs) {
+    const line=element(link,"p");
+    line.className="home-state";
+    for(const [label,value] of pairs){ const one=element(line,"span"); element(one,"small",label); element(one,"strong",value); }
+}
+const homeLine=(link,text)=>{ if(text) element(link,"p",text).className="home-line"; };
+const homeBasis=(day,updated)=>[day&&`${homeMd(day)}(${homeDow(day)}) 종가`,updated&&`갱신 ${homeMd(updated.day)} ${updated.time}`].filter(Boolean).join(" · ");
+function renderHomeMarket() {
+    const box=byId("home-market");
+    box.replaceChildren();
+    // 한국: 시장동향 화면과 같은 계산 결과
+    const kr=krPrepare();
+    if(kr){
+        const {books,at,flow,last}=kr, day=books.all.dates[last], hold=books.all.phase(at).key==="hold";
+        const link=homeRegion(box,"한국","#market/kr","",homeBasis(day,homeKst(kr.data.updatedAt)));
+        homeFigures(link,["kospi","kosdaq"].map(key=>{ const m=books[key].metrics(last); return [key.toUpperCase(),homeNumber(m.close),m.r1,2,"%"]; }));
+        const word={"반등 신호 없음":"없음","반등 초기 징후":"초기 징후","반등 확인 신호":"확인"}, state=key=>{ const now=books[key].rebound(at).state; return word[now]||now; };
+        const [a,b]=[state("kospi"),state("kosdaq")];
+        homeState(link,[["국면",krHeadline(books.all,at,flow)[0]],["반등 신호",a===b?a:`코스피 ${a}, 코스닥 ${b}`]]);
+        const change=krChanges(books,kr.rules,at,flow,at===last?kr.sectors:null)[0];   // 시장동향 '오늘 달라진 점'의 첫 항목
+        homeLine(link,(hold?"종합 판단에 필요한 자료 부족":change?`${change.text}: ${change.detail}`:"주요 판단 변화 없음")+(at<last?` (${homeMd(books.all.dates[at])} 수급 기준)`:""));
+    } else homeLine(homeRegion(box,"한국","#market/kr","",""),krBreadth.done?"시장 자료를 읽지 못했습니다.":"시장 자료를 불러오는 중입니다.");
+    // 미국: 지수는 매크로 화면의 입력값, 국면은 통합 매크로 판단 엔진 결과
+    const engine=siteData.usEngine, equity=usEquity(), pick=id=>engine?.indicators?.find(item=>item.id===id)?.current;
+    const missing=siteData.loaded?"매크로 판단 자료를 읽지 못했습니다.":"매크로 판단 자료를 불러오는 중입니다.", judged=engine&&homeKst(engine.judgedAt);
+    const closes=usMacro.data?.prices?.series?.["^IXIC"]?.closes||[], now=closes.at(-1), before=closes.at(-2), live=pick("nasdaq");
+    const nasdaq=live&&(!now||live.date>now[0])?{day:live.date,close:live.value}:now&&{day:now[0],close:now[1],change:before&&(now[1]/before[1]-1)*100};
+    const us=homeRegion(box,"미국","#macro","",homeBasis(equity.day,judged));
+    homeFigures(us,[["S&P 500",homeNumber(equity.close),equity.changePct,2,"%"],...(nasdaq?[["NASDAQ",homeNumber(nasdaq.close),nasdaq.change,2,"%",nasdaq.day!==equity.day?nasdaq.day:""]]:[])]);
+    if(engine){
+        const {phase,separation:sep={}}=engine, moved=phase.previous&&phase.previous!==phase.state;
+        homeState(us,[["국면",phase.state+(phase.rebound?` (${phase.rebound})`:"")]]);
+        homeLine(us,moved?`시장 국면이 ${phase.previous}에서 ${phase.state}(으)로 바뀜`:sep.divergences?.[0]?.text?.split(" · ")[0]||`매크로 환경 ${sep.environment||"미확인"}, 방향 ${sep.direction||"미확인"}`);
+    } else homeLine(us,missing);
+    // 주요 매크로: 확보한 항목만
+    const ten=liveCreditSeries("ust10y")?.points, tenNow=ten?.at(-1)||(pick("ust10y")&&[pick("ust10y").date,pick("ust10y").value]), vix=equity.market?.vix;
+    const days=[tenNow?.[0],vix?.asOf].filter(Boolean), same=new Set(days).size===1, items=[];
+    if(tenNow) items.push(["미국 10년물",homeNumber(tenNow[1])+"%",ten&&Math.round((tenNow[1]-ten.at(-2)[1])*100),0,"bp",same?"":tenNow[0]]);
+    if(vix&&Number.isFinite(vix.close)) items.push(["VIX",homeNumber(vix.close),vix.changePct,2,"%",same?"":vix.asOf]);
+    if(!items.length&&!engine) return;
+    const macro=homeRegion(box,"주요 매크로","#macro","us-factors",homeBasis(same?days[0]:"",judged));
+    if(items.length) homeFigures(macro,items);
+    const turns=engine?.comment?.find(item=>item.key==="turns")?.text.split("(대표 지표")[0].split(" / ").map(part=>part.match(/^(새로 (?:개선|악화)): (.+)$/)).filter(part=>part&&part[2]!=="없음");
+    if(turns?.length) for(const [,label,names] of turns) homeLine(macro,`${label}: ${names.replaceAll("·",", ")}`);
+    else homeLine(macro,engine?"새로 개선되거나 악화된 대표 지표 없음":missing);
+}
+// 모니터링 신호 → 메인 표시. 주가 등락·이동평균처럼 확인 대상이 아닌 보조 신호는 뺀다.
+function homeSignal(s) {
+    if(["thesis_changed","thesis_broken","thesis_candidate","concern_resolved"].includes(s.kind)){
+        if(/^리스크/.test(s.title)) return /해소/.test(s.title)?["리스크 해소","up"]:/악화/.test(s.title)?["가설 약화","down"]:null;
+        return /강화/.test(s.title)?["가설 강화","up"]:/약화|기각/.test(s.title)?["가설 약화","down"]:s.kind==="concern_resolved"?["리스크 해소","up"]:null;
+    }
+    if(s.kind==="condition_buy") return ["매수 검토","up"];
+    if(["condition_change","target_reached","verify_reanalysis","earnings_not_reflected","industry_named","stale"].includes(s.kind)) return ["재분석",""];
+    return ["event_soon","event_due"].includes(s.kind)?["이벤트","event"]:null;
+}
+function homeReason(c,s) {
+    if(s.kind==="industry_named") return s.title.replace(" · ",": ");
+    if(s.kind==="verify_reanalysis"){
+        const entry=bySymbol.get(c.symbol)?.[0], found=entry&&entry.date.slice(0,10)===c.report.day&&vfCompanyRecord(entry);
+        const why=found?.same&&found.rec.roleReanalysis?.needed&&found.rec.roleReanalysis.why;
+        if(why) return reportSentences(why)[0];
+    }
+    return s.note?`${s.title} · ${s.note}`:s.title;
+}
+function homeCompanies(d) {
+    const rank={urgent:0,high:1,watch:2}, rows=[];
+    for(const c of d.companies){
+        const found=c.signals.map(s=>({s,tag:homeSignal(s)})).filter(item=>item.tag);
+        const quote=previousClose(c.symbol), goal=c.report.buyReviewPrice;
+        if(Number.isFinite(goal)&&quote&&quote.price<=goal) found.push({s:{level:"high",on:quote.day},tag:["매수 검토","up"],why:`보고서의 매수 검토 가격 ${moPrice(goal,c.currency)} 도달`});
+        found.sort((a,b)=>(rank[a.s.level]??3)-(rank[b.s.level]??3));   // 같은 중요도면 모니터링이 정한 순서
+        if(found.length) rows.push({c,...found[0]});
+    }
+    return rows.sort((a,b)=>(rank[a.s.level]??3)-(rank[b.s.level]??3)||b.s.on.localeCompare(a.s.on)).slice(0,5);
+}
+function renderHomeCompanies() {
+    const box=byId("home-companies"), d=moData();
+    box.replaceChildren();
+    if(!d){ element(box,"p","모니터링 데이터 연동 대기").className="home-empty"; return; }
+    const rows=homeCompanies(d);
+    if(!rows.length) element(box,"p","새로운 주요 변화 없음").className="home-empty";
+    const list=rows.length?element(box,"ul"):null;
+    for(const {c,s,tag,why} of rows){
+        const link=homeLink(element(list,"li"),"#monitoring/"+encodeURIComponent(c.symbol),"mo-row-"+c.symbol,()=>{ moState.f={}; });
+        link.className="home-company";
+        const name=element(link,"span"), time=element(link,"span",c.report.opinion);
+        element(name,"strong",c.name); element(name,"small",c.symbol);
+        time.className="home-opinion"; time.title=`${c.report.day} 보고서 투자의견`;
+        const badge=element(link,"span",tag[0]);
+        badge.className="home-tag"; badge.dataset.tone=tag[1];
+        element(link,"span",why||homeReason(c,s)).className="home-why";
+        const on=element(link,"time",homeMd(s.on));
+        on.dateTime=s.on; on.title="발생일 "+s.on;
+    }
+    element(box,"p",`${homeKst(d.builtAt)?`갱신 ${homeMd(homeKst(d.builtAt).day)} ${homeKst(d.builtAt).time} · `:""}연동 대기: 스크리너 신규 발굴, 해외 기업 실적발표일`).className="home-note";
+}
+// 날짜가 하루 단위로 정해진 일정만 쓴다. '1월 말', '2027 Q1' 같은 일정은 각 상세 화면에 남긴다.
+function homeEvents() {
+    const rows=[], add=row=>{ if(row.day&&!rows.some(r=>r.day===row.day&&r.title===row.title)) rows.push(row); };
+    let manual=[];
+    try { manual=JSON.parse(byId("us-calendar-manual").textContent).rows; } catch {}
+    const at=(value,row)=>{ const kst=homeKst(value), local=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value)); if(kst) add({...row,day:kst.day,time:kst.time,local:local!==kst.day?homeMd(local):""}); };
+    const macro={who:"미국",href:"#macro",target:"us-calendar"};
+    for(const row of manual) at(row.at,{...macro,title:row.title,sure:false});
+    for(const row of usMacro.data?.upcoming||[]){
+        const base={...macro,title:row.title,sure:row.verified===true};
+        if(row.timeKnown) at(row.at,base);
+        else if(row.end) add({...base,day:row.end,local:row.start!==row.end?`${homeMd(row.start)}~${+row.end.slice(8)}`:homeMd(row.end)});
+    }
+    for(const row of usMacro.data?.releases||[]) if(row.releasedAt) at(row.releasedAt,{...macro,title:`${+row.period.slice(5,7)}월 ${{cpi:"CPI",ism:"ISM 제조업"}[row.kind]||"FOMC"}`.replace(/^\d+월 FOMC/,"FOMC"),sure:true});
+    for(const c of moData()?.companies||[]) for(const e of c.events) if(/^\d{4}-\d\d-\d\d$/.test(e.when||""))
+        add({day:e.when,title:e.title.replace(/[.。]$/,""),who:c.name,sure:e.status==="일정 확정",local:c.country==="미국"?homeMd(e.when):"",href:"#monitoring/"+encodeURIComponent(c.symbol),target:"mo-row-"+c.symbol});
+    for(const [id,data] of Object.entries(industryStore)){
+        const latest=data.updates[0], asOf=latest?.report?.asOf;
+        for(const row of latest?.report?.events?.next||[]){
+            const m=row.date.match(/^(?:(\d{4})년 )?(\d{1,2})월 (\d{1,2})(?:~(\d{1,2}))?일(.*)$/);
+            if(!m) continue;
+            const year=+(m[1]||asOf.slice(0,4))+(!m[1]&&+m[2]<+asOf.slice(5,7)?1:0), iso=d=>`${year}-${m[2].padStart(2,"0")}-${d.padStart(2,"0")}`;
+            add({day:iso(m[3]),end:m[4]&&iso(m[4]),about:/전후/.test(m[5]),title:row.title,who:data.industry.name.replace(/\s*산업$/,"")+" 산업",sure:row.status==="확정",href:industryHref(id,latest.date)+"/events"});
+        }
+    }
+    return rows.sort((a,b)=>a.day.localeCompare(b.day)||(a.time||"99").localeCompare(b.time||"99"));
+}
+function renderHomeEvents() {
+    const box=byId("home-events"), today=zoneToday("Asia/Seoul"), start=homeAdd(today,-((new Date(today+"T00:00:00Z").getUTCDay()+6)%7)), end=homeAdd(start,6), all=homeEvents();
+    box.replaceChildren();
+    const last=row=>row.end||row.day, draw=(parent,rows)=>{
+        const list=element(parent,"ul");
+        for(const row of rows){
+            const link=homeLink(element(list,"li"),row.href,row.target,()=>{ if(/^#monitoring/.test(row.href)) moState.f={}; });
+            link.className="home-event";
+            const state=last(row)<today?"past":row.day<=today?"today":row.day===homeAdd(today,1)?"next":"";
+            link.dataset.day=state;
+            const time=element(link,"time",homeMd(row.day)+(row.end?"~"+ +row.end.slice(8):""));
+            time.dateTime=row.day;
+            time.append(` ${homeDow(row.day)}`);
+            const copy=element(link,"span");
+            element(copy,"strong",row.title);
+            element(copy,"small",[row.who,row.sure?"확정":"예상",row.time,row.about&&"날짜 전후",row.local&&`현지 ${row.local}`].filter(Boolean).join(" · "));
+            if(state==="today"||state==="next") element(link,"b",state==="today"?"오늘":"D-1");
+        }
+    };
+    const past=all.filter(row=>last(row)>=start&&last(row)<today), week=all.filter(row=>last(row)>=today&&row.day<=end), next=all.filter(row=>row.day>end).slice(0,Math.max(0,5-week.length));
+    if(past.length){ const fold=element(box,"details"); fold.className="home-past"; element(fold,"summary",`이번 주 지난 일정 ${past.length}건`); draw(fold,past); }
+    if(week.length) draw(box,week);
+    else element(box,"p","이번 주에 남은 확인된 일정 없음").className="home-empty";
+    if(next.length){ element(box,"p","다음 일정").className="home-sub"; draw(box,next); }
+    element(box,"p","연동 대기: 한국 경제지표, 금통위, 해외 기업 실적발표일").className="home-note";
+}
+const homeOpinion=opinion=>/^(?:매수|BUY|Trading BUY)$/.test(opinion)?"BUY":opinion;
 function showHome() {
     const panel=byId("landing");
     if(!panel){setCategory("overseas");return;}
@@ -14951,17 +15217,36 @@ function showHome() {
     byId("dashboard").classList.add("view-home");
     panel.hidden=false;
     syncCategoryMenus();
-    const feed=byId("recent-reports");
-    feed.replaceChildren();
-    const recent=[...bySymbol.values()].slice(0,10).map(versions=>versions[0]);
-    if(!recent.length) {
-        element(feed,"li","아직 올라온 리포트가 없습니다.").className="note category-empty";
-        return;
+    const today=zoneToday("Asia/Seoul");
+    byId("home-date").textContent=`${today.slice(0,4)}년 ${+today.slice(5,7)}월 ${+today.slice(8)}일 ${homeDow(today)}요일`;
+    byId("home-date").dateTime=today;
+    renderHomeMarket(); renderHomeCompanies(); renderHomeEvents(); renderHomeReports();
+    // 시장·매크로 자료는 화면을 연 뒤 도착하므로 받은 다음 그 영역만 다시 그린다.
+    if(!krBreadth.done){ loadKrBreadth(); krBreadth.loading.then(()=>{ if(activeCategory==="home") renderHomeMarket(); }); }
+    if(usMacro.origin!=="live"&&!usMacro.error) loadUsMacro().then(()=>{ if(activeCategory==="home"){ renderHomeMarket(); renderHomeEvents(); } });
+}
+
+function renderHomeReports() {
+    const bar=byId("home-filters"), feed=byId("recent-reports");
+    bar.replaceChildren();
+    for(const [key,label,items] of [["country","국가",["전체","한국","해외"]],["opinion","투자의견",["전체","BUY","Neutral","NOT BUY"]]]){
+        const group=element(bar,"div");
+        group.setAttribute("role","group"); group.setAttribute("aria-label",label);
+        for(const item of items){
+            const button=element(group,"button",item);
+            button.type="button"; button.setAttribute("aria-pressed",String(homeView[key]===item));
+            button.onclick=()=>{ homeView[key]=item; renderHomeReports(); bar.querySelector(`[aria-label="${label}"] [aria-pressed=true]`).focus({preventScroll:true}); };
+        }
     }
-    for(const entry of recent){
+    feed.replaceChildren();
+    if(!bySymbol.size) { element(feed,"li","아직 올라온 리포트가 없습니다.").className="note category-empty"; return; }
+    const recent=[...bySymbol.values()].map(versions=>versions[0]).sort((a,b)=>b.date.localeCompare(a.date)).map(entry=>{
         const report=parseReport(entry.markdown);
-        const decision=latestSnapshotDecision(entry,report);
-        const section=reportCategory(entry.symbol,report);
+        return {entry,report,decision:latestSnapshotDecision(entry,report),section:reportCategory(entry.symbol,report)};
+    }).filter(({decision,section})=>(homeView.country==="전체"||section!=="industry"&&(section==="korea")===(homeView.country==="한국"))&&
+        (homeView.opinion==="전체"||homeOpinion(decision.opinion)===homeView.opinion)).slice(0,10);
+    if(!recent.length) element(feed,"li","조건에 맞는 리포트 없음").className="note category-empty";
+    for(const {entry,report,decision,section} of recent){
         const label=categoryNames[section] || marketNames[section] || "해외기업";
         const listItem=element(feed,"li");
         const link=element(listItem,"a");
@@ -14986,7 +15271,7 @@ function showHome() {
             : summaryCopy(entry,decision).headline;
         if(headline) element(copy,"span",headline);
         if(decision.opinion) {
-            const badge=element(link,"span",decision.opinion);
+            const badge=element(link,"span",homeOpinion(decision.opinion));
             badge.className="card-verdict";
             if(decision.opinion==="매수") badge.setAttribute("data-tone","buy");
         }

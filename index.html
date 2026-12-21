@@ -1954,9 +1954,9 @@ button.pf-kpi { cursor:pointer } button.pf-kpi:hover,button.pf-kpi[aria-pressed=
 <p id="us-shift" class="us-shift"></p>
 <p id="us-trend-basis" class="note">통합 매크로 판단 엔진 결과 확인 중</p>
 <details class="us-more">
-<summary>판단 근거 전문 · S&amp;P 500 수기 값 · 출처</summary>
+<summary>판단 근거 전문 · S&amp;P 500 값 · 출처</summary>
 <ul id="us-trend-comments" class="us-engine-comment"></ul>
-<p id="us-trend-price" class="note">S&amp;P 500 수기 입력 확인 중</p>
+<p id="us-trend-price" class="note">S&amp;P 500 값 확인 중</p>
 <p class="note">근거 문장은 통합 매크로 판단 엔진(us-engine)이 자동 작성합니다. 영역별 세부의 수기 해설은 국면 판단에 쓰지 않습니다. 점도표는 연준 전망 · 선물은 시장 기대 · CPI 발표 전후 동일 기준 선물 비교 미확인 · <a href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html">CME FedWatch</a> · S&amp;P 500 <span id="us-trend-sources"></span> · <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">연준 점도표</a></p>
 </details>
 </section>
@@ -2178,14 +2178,14 @@ button.pf-kpi { cursor:pointer } button.pf-kpi:hover,button.pf-kpi[aria-pressed=
 <details class="usmacro-auto us-area" id="us-area-equity" data-area="주식시장 추세 및 밸류에이션">
 <summary><strong>주식시장 추세 및 밸류에이션</strong> <span class="us-area-badge"></span></summary>
 <div class="us-area-indicators"></div>
-<p class="note">S&amp;P 500 종가·이동평균·선행 P/E는 웹 확인 수기 하루 값입니다. 지수 시계열은 재배포 권한이 확인되지 않아 차트로 누적하지 않습니다. 가격 모멘텀은 S&amp;P 500 기록이 1개월치 미만이면 나스닥 종합(이용 조건 확인 필요)으로 대리합니다.</p>
+<p class="note">S&amp;P 500 종가·이동평균은 자동 수집한 하루 값(Yahoo Finance · 이용 조건 확인 필요), 선행 P/E는 웹 확인 수기 하루 값입니다. 지수 시계열은 재배포 권한이 확인되지 않아 차트로 누적하지 않습니다. 가격 모멘텀은 S&amp;P 500 기록이 1개월치 미만이면 나스닥 종합(이용 조건 확인 필요)으로 대리합니다.</p>
 </details>
 <details class="usmacro-auto" id="us-rules">
 <summary id="us-engine-detail-summary">판정 규칙 · 자료 출처 · 데이터 충족률</summary>
 <p id="us-engine-coverage" class="note"></p>
 <p class="note">통합 매크로 판단 엔진(us-engine) · 미국 매크로 화면의 유일한 판정 규칙입니다. 지표 판정은 2026-12-14 승인 임계값(10년 명목·실질금리 20거래일 ±15bp · GZ 3개월 ±10bp · 하이일드 1주 ±10bp · 유가 50거래일 평균 대비 ±5% · 달러 ±1.5% · 고용 3개월 평균 +5만 명 이상·당월 증가·실업률 비상승이면 우호, 실업률 3개월 저점 대비 +0.3%p면 비우호 · 실업수당 청구 전년 대비 +10%/−5% · OFR 스트레스 0 기준 · VIX 20/25 · 선행 P/E 10년 평균 ±1 · 금리선물 인상·인하 확률 50% · 근원·주거비 전월비 방향 · ISM 50 기준). 같은 성격 지표는 한 그룹으로 묶어 대표 지표만 영역 판단에 한 번 반영하고, 보조 지표는 방향과 교차 검증에만 씁니다. 각 지표·그룹·영역은 현재 환경·최근 방향·변화 속도를 따로 판정하며 승인 임계값보다 작은 변화는 '유지'입니다. 국면은 매크로 환경(A)·매크로 방향(B)·주가 추세(C)와 직전 국면으로 정하고, S&amp;P 500 50·200일선은 주가 추세의 상승·반등 구분에만 씁니다(필수 아님). 가중치·점수·확률을 쓰지 않으며 매수·매도 신호가 아닙니다. 규칙 버전과 이전 규칙과의 차이는 저장소 us-engine/rules.json의 changelog.</p>
 <p class="note">자동 수집(공공 자료) · <a href="https://www.bls.gov/news.release/empsit.toc.htm">BLS 고용</a> · <a href="https://oui.doleta.gov/unemploy/claims.asp">노동부 실업수당 청구</a> · <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">재무부 명목</a>·<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve">실질금리</a> · <a href="https://www.financialresearch.gov/financial-stress-index/">OFR 금융 스트레스</a> · <a href="https://www.federalreserve.gov/releases/h10/">연준 H.10 달러</a> · <a href="https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm">EIA 현물유가</a> · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html">연준 GZ·EBP</a> · BLS·ISM·FOMC 원문 · 공공 자료는 수집 때마다 과거 관측치를 지우지 않고 누적합니다.</p>
-<p class="note">웹 확인 수기(라이선스 자료 · 하루 값만 출처와 함께 표시) · S&amp;P 500 종가·이동평균, 금리선물 확률, VIX, 하이일드 스프레드, 선행 P/E · 확인 출처 <span id="us-lens-manual-sources"></span></p>
+<p class="note">웹 확인 수기(라이선스 자료 · 하루 값만 출처와 함께 표시) · 금리선물 확률, 하이일드 스프레드, 선행 P/E · 자동 수집(Yahoo Finance · 하루 값) · S&amp;P 500 종가·이동평균, VIX · 확인 출처 <span id="us-lens-manual-sources"></span></p>
 </details>
 <script id="us-macro-data" type="application/json">
 {
@@ -12532,8 +12532,8 @@ function renderUsCreditSpreads() {
         (Number.isFinite(lastEbp) ? ` · 초과 채권 프리미엄 ${lastEbp < 0 ? "−" : ""}${Math.abs(lastEbp).toFixed(2)}%p${lastEbp < 0 ? "로 장기 평균(0) 아래" : lastEbp > 0 ? "로 장기 평균(0) 위" : ""}` : "");
 }
 
-// S&P 500은 지수사 저작물이라 시계열을 자동 수집하지 않는다. us-equity/data.json(공개 기사·시세 페이지에서
-// 확인해 출처와 함께 수기 입력한 하루 종가·이동평균 위치)을 읽고, 없으면 아래 내장값을 쓴다.
+// S&P 500은 지수사 저작물이라 시계열을 저장하지 않는다. us-equity/data.json(자동 수집한 하루 종가·이동평균 위치 ·
+// us-equity/collect.py)을 읽고, 없으면 아래 내장값(수기)을 쓴다.
 const usEquityManual = {close:7046.57, changePct:-2.91, day:"2026-12-10", below50:true, below200:true, maDay:"2026-12-09",
     sources:[{label:"S&P 500 종가", url:"https://apnews.com/article/e236400c210bfe20ab0fd642a35c89a8"},
              {label:"12.09 이동평균", url:"https://streetstats.finance/markets/breadth-momentum/SP500"}]};
@@ -12599,7 +12599,7 @@ function usPriorEntry(data, days) {
     return [...entries].reverse().find(entry => entry.ruleVersion === data.ruleVersion && usDateMs(entry.date) <= limit) || null;
 }
 
-// S&P 500 하루 값(웹 확인 수기) · 이동평균 위치는 참고 표시이며 국면의 필수 조건이 아니다.
+// S&P 500 하루 값 · 이동평균 위치는 참고 표시이며 국면의 필수 조건이 아니다.
 function renderUsPrice() {
     const eq = usEquity();
     const priceNode = byId("us-trend-price");
@@ -12612,7 +12612,7 @@ function renderUsPrice() {
     change.className = eq.changePct > 0 ? "research-positive" : eq.changePct < 0 ? "research-negative" : "";
     const position = eq.below50 && eq.below200 ? "50일·200일선 아래" : !eq.below50 && !eq.below200 ? "50일·200일선 위"
         : eq.below50 ? "50일선 아래 · 200일선 위" : "50일선 위 · 200일선 아래";
-    priceNode.append(` · ${mmdd(eq.day)} 종가 · 이동평균(${mmdd(eq.maDay || eq.day)} 기준) ${position} · 웹 확인 수기 · 이평은 참고 확인 항목`);
+    priceNode.append(` · ${mmdd(eq.day)} 종가 · 이동평균(${mmdd(eq.maDay || eq.day)} 기준) ${position} · ${String(eq.method || "").startsWith("자동") ? "자동 수집(Yahoo Finance)" : "웹 확인 수기"} · 이평은 참고 확인 항목`);
     const sources = byId("us-trend-sources");
     sources.replaceChildren();
     (eq.sources || []).forEach((source, index) => {
@@ -13025,7 +13025,7 @@ function renderUsAreaDetails(data) {
 }
 
 // 5. 시장 국면 변화 차트 · 실제 저장 판단(timeline.judged)만 기본 표시, 참고 재판정 계열은 선택 시 아래 줄에 따로
-// 가격 줄은 S&P 500 웹 확인 수기 기록(us-equity history)만 쓴다. 지수 시계열은 재배포 권한 미확인이라 수집·생성하지 않는다.
+// 가격 줄은 S&P 500 하루 값 기록(us-equity history)만 쓴다. 지수 시계열은 재배포 권한 미확인이라 따로 저장·생성하지 않는다.
 const usHistoryCache = {};
 async function usJudgmentDetail(date, data) {
     if (data?.asOf === date) return data;
@@ -13082,7 +13082,7 @@ function renderUsPhaseChart(data) {
     draw("rect", {width:6, height:6, fill:"#1a2236"}, hatch);
     draw("line", {x1:0, y1:0, x2:0, y2:6, stroke:"#3a4660", "stroke-width":2}, hatch);
 
-    // 가격 줄 · S&P 500 수기 기록
+    // 가격 줄 · S&P 500 하루 값 기록
     draw("rect", {x:left, y:priceTop, width:W - left - right, height:priceH, fill:"#111929", stroke:"#33425e", rx:6});
     draw("text", {x:left - 8, y:priceTop + 16, "text-anchor":"end"}).textContent = "S&P 500";
     const inRange = prices.filter(row => usDateMs(row.day) >= start && usDateMs(row.day) <= end);
@@ -13098,7 +13098,7 @@ function renderUsPhaseChart(data) {
             draw("text", {x:x(usDateMs(row.day)) - 8, y:priceTop + priceH / 2 + 4, "text-anchor":"end"}).textContent = `${usDay(row.day).slice(5)} ${row.close.toLocaleString("en-US", {maximumFractionDigits:2})}`;
         }
         const msg = draw("text", {x:left + 12, y:priceTop + 22});
-        msg.textContent = `S&P 500 시계열 미수집 · 웹 확인 수기 기록 ${prices.length}건 · 지수 재배포 권한 확인 전까지 가격선을 그리지 않음`;
+        msg.textContent = `S&P 500 시계열 미수집 · 하루 값 기록 ${prices.length}건 · 지수 재배포 권한 확인 전까지 가격선을 그리지 않음`;
     }
 
     // 국면 줄 · 같은 국면이 이어지는 구간을 한 띠로, 기록이 없는 구간은 빗금

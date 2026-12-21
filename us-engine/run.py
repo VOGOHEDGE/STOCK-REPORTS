@@ -194,7 +194,7 @@ def build_timeline(root, rules, index, asof):
         "purpose": "S&P 500 차트 위 날짜별 시장 국면 표시용 · 판정 가중치·점수·확률 없음",
         "states": rules["phase"]["states"],
         "dateBasis": "date = 판단 기준일(KST) · priceDate = 그 판단이 쓴 가격 모멘텀의 마지막 거래일(미국) · 차트는 priceDate로 맞춘다",
-        "price": {"preferred": "S&P 500(us-equity/data.json history · 웹 확인 수기)",
+        "price": {"preferred": "S&P 500(us-equity/data.json history)",
                   "fallback": "나스닥 종합(us-macro/data.json prices · 이용 조건 확인 필요)",
                   "note": "가격 시계열은 이 파일에 담지 않는다(지수 자료 재배포 권한 미확인) · 화면에서 가격 자료와 날짜로 결합"},
         "judged": {"note": "그날 저장한 실제 판단 · 규칙 버전이 바뀌면 같은 국면이라도 구간을 나눈다",

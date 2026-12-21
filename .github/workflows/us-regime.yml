@@ -11,7 +11,7 @@ on:
   workflow_run:
     workflows: ["Site prices and filings", "US macro tracker"]
     types: [completed]
-  # 수기 갱신(us-equity 예약 작업)과 규칙 변경 푸시
+  # 수기 갱신(us-equity 예약 작업 · 금리선물·하이일드·P/E)과 규칙 변경 푸시
   push:
     branches: [main]
     paths:

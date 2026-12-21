@@ -61,9 +61,9 @@
   {"id": "mortgage", "label": "30년 고정 주택대출 금리(PMMS)", "group": "주택금융", "role": "대표", "origin": "수동", "input": {"kind": "unconnected", "reason": "화면 내장 수동값만 존재 · Freddie Mac 약관상 자동 수집 보류"}, "frequency": "weekly", "unit": "%", "staleDays": 14},
 
   {"id": "fsi", "label": "OFR 금융 스트레스 지수", "group": "위험 지표", "role": "대표", "origin": "자동", "input": {"kind": "credit", "key": "fsi"}, "frequency": "daily", "unit": "지수(0=평균)", "change": "pt", "good": "down", "rule": "fsi", "staleDays": 7},
-  {"id": "vix", "label": "VIX", "group": "위험 지표", "role": "대표", "origin": "수동", "input": {"kind": "market", "key": "vix"}, "frequency": "snapshot", "unit": "지수", "good": "down", "rule": "vix", "staleDays": 6},
+  {"id": "vix", "label": "VIX", "group": "위험 지표", "role": "대표", "origin": "자동", "input": {"kind": "market", "key": "vix"}, "frequency": "snapshot", "unit": "지수", "good": "down", "rule": "vix", "staleDays": 6},
 
-  {"id": "sp500", "label": "S&P 500 이평 위치", "group": "가격 추세", "role": "대표", "origin": "수동", "input": {"kind": "sp500"}, "frequency": "daily", "unit": "지수", "change": "pct", "good": "up", "rule": "sp500", "staleDays": 6, "caveat": "종가·이평 위치는 웹 확인 수기값 · 시계열은 수기 기록이 쌓인 만큼만"},
+  {"id": "sp500", "label": "S&P 500 이평 위치", "group": "가격 추세", "role": "대표", "origin": "자동", "input": {"kind": "sp500"}, "frequency": "daily", "unit": "지수", "change": "pct", "good": "up", "rule": "sp500", "staleDays": 6, "caveat": "Yahoo 차트 응답 · 이용 조건 확인 필요 · 시계열은 하루 값 기록이 쌓인 만큼만"},
   {"id": "nasdaq", "label": "나스닥 종합", "group": "가격 추세", "role": "보조", "origin": "자동", "input": {"kind": "price", "key": "^IXIC"}, "frequency": "daily", "unit": "지수", "change": "pct", "good": "up", "staleDays": 7, "caveat": "Yahoo 차트 응답 · 이용 조건 확인 필요"},
   {"id": "sox", "label": "필라델피아 반도체(SOX)", "group": "가격 추세", "role": "보조", "origin": "자동", "input": {"kind": "price", "key": "^SOX"}, "frequency": "daily", "unit": "지수", "change": "pct", "good": "up", "staleDays": 7, "caveat": "Yahoo 차트 응답 · 이용 조건 확인 필요"},
   {"id": "valuation", "label": "S&P 500 선행 P/E", "group": "밸류에이션", "role": "대표", "origin": "수동", "input": {"kind": "market", "key": "valuation"}, "frequency": "snapshot", "unit": "배", "good": "down", "rule": "pe", "staleDays": 10},
@@ -151,7 +151,7 @@
   "states": ["상승 가속", "상승 둔화", "하락 초기", "하락 심화", "하락 둔화", "바닥 탐색", "반등 초기", "상승 추세 전환", "판단 유보"],
   "required": ["주가 추세(가격 모멘텀 1주·1개월)", "매크로 환경(신용·위험·경기·고용 영역)"],
   "momentum": {
-   "source": "S&P 500 수기 기록으로 1주·1개월 비교가 가능하면 그것을, 아니면 나스닥 종합(자동 · 이용 조건 확인 필요)으로 대리",
+   "source": "S&P 500 기록으로 1주·1개월 비교가 가능하면 그것을, 아니면 나스닥 종합(자동 · 이용 조건 확인 필요)으로 대리",
    "labels": "1개월 상승: 1주 하락 또는 속도 둔화면 상승 둔화, 1주 상승·속도 가속이면 상승 가속, 그 밖 상승 유지 / 1개월 하락: 1주 상승 또는 속도 둔화면 하락 둔화, 1주 하락·속도 가속이면 하락 가속, 그 밖 하락 유지 / 보합",
    "speed": "짧은 구간과 긴 구간의 하루 평균 변화 크기 비교 · 별도 배수·임계값 없음"
   },

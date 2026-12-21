@@ -85,6 +85,11 @@ def current_release(macro, kind):
     return None
 
 
+def equity_auto(equity):
+    """S&P 500 값이 자동 수집분인지(us-equity/collect.py가 method에 남긴다). 표시 문구에만 쓴다."""
+    return str((equity or {}).get("method") or "").startswith("자동")
+
+
 def equity_valid(equity):
     """화면 usEquity와 같음 · 내장 대체값은 쓰지 않는다(없으면 가격 자료 미확인)."""
     if equity and equity.get("schemaVersion") == 1 and finite(equity.get("close")) and valid_day(equity.get("day")):
@@ -135,7 +140,8 @@ def observe(ind, inputs):
     if kind == "sp500":
         valid = equity_valid(equity)
         sources = (equity or {}).get("sources") or []
-        source = {"label": "S&P 500 수기 입력(공개 기사·시세 페이지 확인)", "url": sources[0].get("url") if sources else None}
+        label = sources[0].get("label") if equity_auto(equity) and sources else "S&P 500 수기 입력(공개 기사·시세 페이지 확인)"
+        source = {"label": label, "url": sources[0].get("url") if sources else None}
         if not valid:
             return {"points": [], "source": source}
         history = clean([[h.get("day"), h.get("close")] for h in valid.get("history") or [] if isinstance(h, dict)])
@@ -203,7 +209,7 @@ def window_changes(ind, points, rules):
                  "change": change_of(snap["change"], points[-1][1], base), "unit": CHANGE_UNIT[snap["change"]]}], snap["note"]
     cfg = rules["windows"].get(freq)
     if not cfg or not kind:
-        note = {"snapshot": "하루 값(수기·스냅숏) · 기간 변화를 만들지 않음", "event": "회의별 결정 · 기간 변화 대신 직전 결정과 비교",
+        note = {"snapshot": "하루 값(스냅숏) · 기간 변화를 만들지 않음", "event": "회의별 결정 · 기간 변화 대신 직전 결정과 비교",
                 "quarterly": "분기 자료"}.get(freq, "변화 계산 대상 아님")
         return [], note
     if not points:
@@ -467,7 +473,7 @@ def rule_impact(name, inputs, p):
         b50, b200 = equity["below50"], equity["below200"]
         impact = "비우호" if b50 and b200 else "우호" if not b50 and not b200 else "혼재"
         side = lambda below: "아래" if below else "위"
-        return impact, f"{equity.get('maDay') or equity['day']} 기준 50일선 {side(b50)}·200일선 {side(b200)}(수기)"
+        return impact, f"{equity.get('maDay') or equity['day']} 기준 50일선 {side(b50)}·200일선 {side(b200)}{'' if equity_auto(equity) else '(수기)'}"
     raise ValueError(f"알 수 없는 규칙: {name}")
 
 
@@ -895,17 +901,17 @@ def momentum(I):
         return {"label": label, "source": ind["id"], "week": week, "month": month, "asOf": ind["asOf"], "speedText": ind.get("speedText", "")}
     found = from_indicator(I["sp500"])
     if found:
-        found["note"] = "S&P 500 수기 기록 기준"
+        found["note"] = "S&P 500 기록 기준"
         return found
     found = from_indicator(I["nasdaq"])
     if found:
-        found["note"] = "S&P 500 수기 기록이 1개월치 미만이라 나스닥 종합으로 대리(자동 · 이용 조건 확인 필요)"
+        found["note"] = "S&P 500 기록이 1개월치 미만이라 나스닥 종합으로 대리(자동 · 이용 조건 확인 필요)"
         return found
     return {"label": "미확인", "source": None, "note": "S&P 500 기록·나스닥 모두 1주·1개월 비교 불가"}
 
 
 def ma_position(I):
-    """S&P 500 50·200일선 위치(수기). 주가 추세 확인에만 쓴다."""
+    """S&P 500 50·200일선 위치. 주가 추세 확인에만 쓴다."""
     sp = I["sp500"]
     extra = sp.get("_position") or {}
     if sp["status"] != "정상" or not isinstance(extra.get("below50"), bool) or not isinstance(extra.get("below200"), bool):

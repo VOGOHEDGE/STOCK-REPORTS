@@ -15330,7 +15330,7 @@ function renderHomeReports() {
         const report=parseReport(entry.markdown);
         return {entry,report,decision:latestSnapshotDecision(entry,report),section:reportCategory(entry.symbol,report)};
     }).filter(({decision,section})=>(homeView.country==="전체"||section!=="industry"&&(section==="korea")===(homeView.country==="한국"))&&
-        (homeView.opinion==="전체"||homeOpinion(decision.opinion)===homeView.opinion)).slice(0,10);
+        (homeView.opinion==="전체"||homeOpinion(decision.opinion)===homeView.opinion)).slice(0,5);
     if(!recent.length) element(feed,"li","조건에 맞는 리포트 없음").className="note category-empty";
     for(const {entry,report,decision,section} of recent){
         const label=categoryNames[section] || marketNames[section] || "해외기업";

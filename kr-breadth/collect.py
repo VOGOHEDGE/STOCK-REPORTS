@@ -7,7 +7,8 @@
 - 대상: 시가총액 상위 코스피 300개·코스닥 200개(LARGEST). 날짜마다 그날의 시가총액으로 다시 고른다(나중 정보를 쓰지 않음).
   종목정보는 현재 상장 종목만 있어 그 뒤 상장폐지된 종목은 과거 날짜에서 빠진다.
 - 업종 등락률: 시가총액 가중. 최근 시가총액을 기간 시작일 값으로 되돌려 합계끼리 비교한다. 배당은 반영하지 않는다.
-- 저장: 집계한 종목 수·업종 등락률·날짜별 시장 집계(history)와 최근일 해당 종목 이름만. 종목별 시세 원본은 저장하지 않는다.
+- 저장: 집계한 종목 수·업종 등락률·날짜별 시장 집계(history)와 최근일 해당 종목 이름, 종목별 새 신호(signals: 종류·방향·발생일)만. 종목별 시세 원본은 저장하지 않는다.
+- 종목 신호 기준값(이동평균 기간·거래량 배수 등)은 rules.json의 stockSignals에서 읽는다.
 - 실패하면 저장된 마지막 자료를 그대로 둔다. 표준 라이브러리만 사용한다.
 """
 
@@ -28,6 +29,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 DATA = Path(__file__).resolve().parent / "data.json"
+RULES = DATA.with_name("rules.json")
 WINDOW, SHOWN = 20, 5
 PERIODS = (5, 20, 60)                    # 업종 등락률 기간(거래일)
 CROSSES = {"5-20": (5, 20), "20-60": (20, 60)}   # 종가 단순 이동평균
@@ -138,7 +140,8 @@ def parse_day(listed, market, day):
         if traded and not low <= close <= high:
             raise SourceError(f"{NAMES[market]} {day} 고가·저가·종가 순서 오류")
         rows[code] = {"close": close, "high": high if traded else close, "low": low if traded else close,
-                      "base": close - number(item["CMPPREVDD_PRC"]), "rate": number(item["FLUC_RT"]), "cap": number(item["MKTCAP"]), "traded": traded}
+                      "base": close - number(item["CMPPREVDD_PRC"]), "rate": number(item["FLUC_RT"]), "cap": number(item["MKTCAP"]), "traded": traded,
+                      "volume": number(item["ACC_TRDVOL"])}
     if rows and len(rows) < FEWEST[market]:
         raise SourceError(f"{NAMES[market]} {day} 종목 수 {len(rows)}개 · 일부만 수신")
     return rows
@@ -195,7 +198,8 @@ def series(days, market, code):
         row = days[at][1][market].get(code)
         if not row:
             break
-        result[at] = {"close": row["close"] * factor, "high": row["high"] * factor, "low": row["low"] * factor, "traded": row["traded"]}
+        result[at] = {"close": row["close"] * factor, "high": row["high"] * factor, "low": row["low"] * factor, "traded": row["traded"],
+                      "volume": row.get("volume", 0) / factor}
         before = days[at - 1][1][market].get(code) if at else None
         if before and row["base"] > 0:
             factor *= row["base"] / before["close"]
@@ -236,6 +240,62 @@ def turns(places):
     """위치가 -1→1로 바뀐 날은 golden, 1→-1로 바뀐 날은 dead."""
     kinds = {(-1, 1): "golden", (1, -1): "dead"}
     return [kinds.get(pair) for pair in zip([None, *places], places)]
+
+
+def turned(states, first, quiet):
+    """마지막으로 방향이 바뀐 (위치, 방향). first 이후의 일이고 직전 quiet거래일 안에 같은 방향 전환이 없었을 때만."""
+    changes = [(at, states[at]) for at in range(1, len(states)) if states[at] and states[at - 1] and states[at] != states[at - 1]]
+    if not changes or changes[-1][0] < first or any(side == changes[-1][1] and changes[-1][0] - at <= quiet for at, side in changes[:-1]):
+        return None
+    return changes[-1]
+
+
+def started(marks, first, quiet):
+    """표시(1·-1)가 켜진 날 중 first 이후 가장 최근의 새 시작. 직전 quiet거래일에 같은 표시가 있었으면 이어진 것으로 본다."""
+    for at in range(len(marks) - 1, first - 1, -1):
+        if marks[at] and marks[at] not in marks[max(0, at - quiet):at]:
+            return at, marks[at]
+    return None
+
+
+def stock_signals(values, places, bench, rules):
+    """최근 SHOWN거래일에 새로 생겨 마지막 날까지 유효한 신호 [[종류, 방향, 위치, 값]]. 자료가 모자란 항목은 만들지 않는다."""
+    last, quiet, found = len(values) - 1, rules["quietDays"], []
+    first = last - SHOWN + 1
+    if None in values[-SHOWN:] or not values[-1]["traded"]:
+        return found
+
+    def add(kind, hit, value=None):
+        if hit:
+            found.append([kind, "up" if hit[1] > 0 else "down", hit[0], *([value] if value is not None else [])])
+
+    def moved(days, at=last):
+        return values[at]["close"] / values[at - days]["close"] - 1 if at >= days and values[at - days] and values[at] else None
+    for pair in CROSSES:
+        add("cross" + pair, turned(places[pair], first, quiet))
+    for window in rules["maWindows"]:
+        hit = turned(positions(values, 1, window), first, quiet)
+        add(f"ma{window}", hit)
+        before, now = moved(rules["reboundAfterDays"]), moved(rules["reboundDays"])
+        if window == rules["maWindows"][0] and hit and hit[1] > 0 and None not in (before, now) and before < 0 < now:
+            add("rebound", hit)
+    kinds = [{"high": 1, "low": -1}.get(extreme(values, at)) for at in range(len(values))]
+    add("extreme", started(kinds, first, quiet))
+    span, surge, ratios = rules["volumeWindow"], [0] * len(values), {}
+    for at in range(max(span, first - quiet), len(values)):
+        past = [item["volume"] if item else 0 for item in values[at - span:at]]
+        if all(past) and values[at] and values[at]["volume"] >= rules["volumeMultiple"] * sum(past) / span:
+            surge[at], ratios[at] = 1 if values[at]["close"] >= values[at - 1]["close"] else -1, round(values[at]["volume"] * span / sum(past), 1)
+    hit = started(surge, first, quiet)
+    add("volume", hit, ratios[hit[0]] if hit else None)
+    days, gaps = rules["relativeDays"], [0] * len(values)
+    for at in range(days, len(values)):
+        own = moved(days, at)
+        if own is not None and bench[at] and bench[at - days]:
+            gap = own - (bench[at] / bench[at - days] - 1)
+            gaps[at] = 1 if gap > 0 else -1 if gap < 0 else gaps[at - 1]
+    add("relative", turned(gaps, first, quiet))
+    return found
 
 
 def moves(members, back=0):
@@ -296,12 +356,13 @@ def shown_counts(table):
                              "above": [share(day["above" + pair], day["known" + pair]) for day in recent]} for pair in CROSSES}}
 
 
-def build(days, masters, now, basis=BASIS, index=None, saved=None):
+def build(days, masters, now, basis=BASIS, index=None, saved=None, rules=None):
     """index = {날짜: {시장: {"close","turnover"}}}, saved = 직전 저장본의 history(오래된 날짜를 이어 붙임)."""
     last = len(days) - 1
     if last < LONGEST:
         raise ValueError("거래일 수 부족")
-    daily, sectors, groups = {}, {}, {}
+    rules = rules or read(RULES)["stockSignals"]
+    daily, sectors, groups, tracked = {}, {}, {}, []
     stocks, crossed = {"high": [], "low": []}, {name: {"golden": [], "dead": []} for name in CROSSES}
     for market, master in masters.items():
         chosen = []
@@ -322,7 +383,8 @@ def build(days, masters, now, basis=BASIS, index=None, saved=None):
                 sectors.setdefault(sector, [[] for _ in range(KEPT)])[slot].append(tally(days, at, codes, lines, basis))
         today = days[-1][1][market]
         for code in chosen[-1]:
-            info, (values, _, kinds) = master[code], lines[code]
+            info, (values, places, kinds) = master[code], lines[code]
+            tracked.append((market, code, info, values, places))
             item = {"name": info["name"], "market": market, "sector": info["sector"], "change": round(today[code]["rate"], 2)}
             for name in ("", market, info["sector"]):
                 groups.setdefault(name, []).append((today[code]["cap"], values))
@@ -340,13 +402,22 @@ def build(days, masters, now, basis=BASIS, index=None, saved=None):
     for group in (stocks, *crossed.values()):
         for kind in group:
             group[kind].sort(key=lambda item: (item["sector"], item["name"]))
+    history = join_history(days, daily, index or {}, saved)
+    dates, signals = [day for day, _ in days], []
+    closes = {market: dict(zip(history["dates"], history["markets"][market]["close"])) for market in masters}
+    for market, code, info, values, places in tracked:
+        found = stock_signals(values, places, [closes[market].get(day) for day in dates], rules)
+        if found:
+            signals.append({"code": code, "name": info["name"], "market": market, "sector": info["sector"],
+                            "on": [[kind, side, dates[at], *value] for kind, side, at, *value in found]})
+    signals.sort(key=lambda item: (item["sector"], item["name"]))
     return {"schemaVersion": 1, "asOf": days[-1][0], "updatedAt": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "source": "한국거래소 통계정보(KRX OPEN API)", "window": WINDOW, "basis": basis, "largest": LARGEST, "periods": list(PERIODS),
             "total": {**moves(groups[""]), "prior": moves(groups[""], 1), "cross": shown_counts(whole)["cross"]}, "days": [day for day, _ in days[-SHOWN:]],
             "markets": {market: {"name": NAMES[market], **shown_counts(rows), **moves(groups.get(market, []))} for market, rows in daily.items()},
             "sectors": [{"name": name, **shown_counts(rows), **moves(groups.get(name, [])), "prior": moves(groups.get(name, []), 1),
                          "recent": {key: [day[key] for day in rows] for key in COUNTS}} for name, rows in sorted(table.items())],
-            "stocks": stocks, "crossStocks": crossed, "history": join_history(days, daily, index or {}, saved)}
+            "stocks": stocks, "crossStocks": crossed, "signals": signals, "history": history}
 
 
 def join_history(days, daily, index, saved):
@@ -391,6 +462,10 @@ def validate(data, before=None, today=None):
                 raise ValueError("크로스 종목 목록과 종목 수 불일치")
         if None in whole["above"]:
             raise ValueError("이동평균 자료 없음")
+    if len({item["code"] for item in data["signals"]}) != len(data["signals"]):
+        raise ValueError("신호 종목 중복")
+    if any(side not in ("up", "down") or day not in data["days"] for item in data["signals"] for _, side, day, *_ in item["on"]):
+        raise ValueError("종목 신호 날짜 또는 방향 오류")
     history = data["history"]
     if history["dates"] != sorted(set(history["dates"])) or history["dates"][-SHOWN:] != data["days"]:
         raise ValueError("시계열 날짜 오류")

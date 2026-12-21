@@ -54,6 +54,10 @@
     "about": "오늘 달라진 점에 올리는 최소 변화. countChange 전일 대비 배율, countShare 대상 종목 대비 %, upChange %p, easeDays·midDays 연속 거래일, crossChange 개, relative %p, flowFlip 유의 기준의 배수",
     "limit": 5, "countChange": 0.4, "countShare": 2, "upChange": 8, "easeDays": 3, "midDays": 3, "crossChange": 5, "relative": 1, "flowFlip": 2
   },
+  "stockSignals": {
+    "about": "종목별 새 신호(data.json의 signals). 투자 모니터링 감지 기준(monitoring/signals.yaml v4)과 같은 값. maWindows 종가가 넘나든 이동평균선, volumeMultiple 직전 volumeWindow거래일 평균 대비 거래량 배수, relativeDays 소속 시장 지수와 견주는 기간(차이의 부호가 바뀐 날), quietDays 같은 방향 신호를 다시 새것으로 보지 않는 거래일 수. rebound 반등 초기 = reboundAfterDays 등락률이 마이너스이고 reboundDays 등락률이 플러스이면서 첫 이동평균선을 되찾음. 매수·매도 신호가 아님",
+    "maWindows": [20, 60], "volumeWindow": 20, "volumeMultiple": 2, "relativeDays": 20, "quietDays": 5, "reboundAfterDays": 60, "reboundDays": 5
+  },
   "sectors": {
     "minListed": 5,
     "limit": 3,

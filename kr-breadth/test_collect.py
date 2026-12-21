@@ -90,6 +90,30 @@ class Breadth(unittest.TestCase):
         self.assertNotIn("dead", marks(touch + [flat["close"]] + [100] * 5)[0])
         self.assertEqual(C.NEEDED, 71)
 
+    def test_stock_signals(self):
+        rules = C.read(C.RULES)["stockSignals"]
+        def found(closes, volumes=None, bench=None):
+            values = [None if close is None else {"close": close, "high": close, "low": close, "traded": True, "volume": (volumes or {}).get(at, 100)} for at, close in enumerate(closes)]
+            return {kind: (side, at - len(values), *value) for kind, side, at, *value in C.stock_signals(values, {pair: C.positions(values, *spans) for pair, spans in C.CROSSES.items()}, bench or [100] * len(values), rules)}
+        down = [200 - at for at in range(70)]
+        got = found(down + [150, 152, 154], {71: 250})
+        self.assertEqual((got["ma20"], got["rebound"], got["extreme"], got["volume"]), (("up", -3), ("up", -3), ("up", -3), ("up", -2, 2.5)))
+        self.assertNotIn("ma60", got)                                            # 60일선은 아직 아래
+        self.assertNotIn("ma20", found(down + [150, 152, 100]).keys() & {"up"})
+        self.assertEqual(found(down + [150, 152, 100])["ma20"][0], "down")        # 되돌리면 돌파로 남기지 않음
+        self.assertEqual(found([100] * 75), {})
+        self.assertNotIn("ma20", found(down + [150, 152, 154, 156, 158, 160, 162, 164]))   # 5거래일이 지난 신호는 뺌
+        weak = [100] * 40 + [90] * 33 + [120, 121]
+        self.assertEqual(found(weak)["relative"], ("up", -2))
+        self.assertNotIn("relative", found(weak, bench=[None] * 75))    # 지수가 없으면 판단하지 않음
+        self.assertEqual(found([100] * 70 + [None] * 5), {})
+
+    def test_signals_are_published_without_prices(self):
+        data = self.sample()
+        self.assertEqual({item["code"] for item in data["signals"]} & {"P", "Z"}, set())
+        self.assertEqual(set(data["signals"][0]), {"code", "name", "market", "sector", "on"})
+        self.assertEqual(next(item for item in data["signals"] if item["code"] == "A")["on"][-1][:2], ["extreme", "up"])
+
     def test_only_largest_stocks_count(self):
         prices = {f"S{n:03}": [row(100, cap=n)] * (C.NEEDED - 1) + [row(101, 100, cap=n)] for n in range(1, 311)}
         data = C.build(market_days(prices, count=C.NEEDED), {"kospi": {code: {"name": code, "sector": "화학"} for code in prices}}, NOW)
@@ -117,6 +141,7 @@ class Breadth(unittest.TestCase):
         for change in (lambda d: d["sectors"][0]["high"].__setitem__(0, 9), lambda d: d["stocks"]["high"].pop(),
                        lambda d: d["crossStocks"]["5-20"]["golden"].append({}), lambda d: d["sectors"][0]["cross"]["20-60"]["dead"].__setitem__(1, 3),
                        lambda d: d["history"]["markets"]["kospi"]["high"].__setitem__(-1, 2), lambda d: d["history"]["dates"].pop(),
+                       lambda d: d["signals"][0]["on"][0].__setitem__(2, "2026-01-01"), lambda d: d["signals"].append(d["signals"][0]),
                        lambda d: d.update(asOf="2026-12-30"), lambda d: d.update(days=d["days"][::-1])):
             data = self.sample()
             change(data)

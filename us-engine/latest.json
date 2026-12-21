@@ -21,7 +21,7 @@
    "month": 1.88,
    "asOf": "2026-12-18",
    "speedText": "1주 하루 평균 +0.787 vs 1개월 +0.063%",
-   "note": "S&P 500 수기 기록이 1개월치 미만이라 나스닥 종합으로 대리(자동 · 이용 조건 확인 필요)"
+   "note": "S&P 500 기록이 1개월치 미만이라 나스닥 종합으로 대리(자동 · 이용 조건 확인 필요)"
   },
   "movingAverages": {
    "above50": false,
@@ -1461,12 +1461,12 @@
   "directionKnown": 24,
   "byOrigin": {
    "자동": {
-    "total": 25,
-    "usable": 24
+    "total": 27,
+    "usable": 26
    },
    "수동": {
-    "total": 7,
-    "usable": 6
+    "total": 5,
+    "usable": 4
    },
    "계산": {
     "total": 3,
@@ -1597,7 +1597,7 @@
     "n": 1
    },
    "changes": [],
-   "changeNote": "하루 값(수기·스냅숏) · 기간 변화를 만들지 않음",
+   "changeNote": "하루 값(스냅숏) · 기간 변화를 만들지 않음",
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
@@ -1681,7 +1681,7 @@
     "text": "직전 확인값 2026-12-14 82.7% (발표 주기가 일정하지 않아 변화율로 계산하지 않음)"
    },
    "changes": [],
-   "changeNote": "하루 값(수기·스냅숏) · 기간 변화를 만들지 않음",
+   "changeNote": "하루 값(스냅숏) · 기간 변화를 만들지 않음",
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
@@ -3534,7 +3534,7 @@
    "label": "VIX",
    "group": "위험 지표",
    "role": "대표",
-   "origin": "수동",
+   "origin": "자동",
    "frequency": "snapshot",
    "unit": "지수",
    "area": "금융시장 위험",
@@ -3552,7 +3552,7 @@
     "n": 1
    },
    "changes": [],
-   "changeNote": "하루 값(수기·스냅숏) · 기간 변화를 만들지 않음",
+   "changeNote": "하루 값(스냅숏) · 기간 변화를 만들지 않음",
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
@@ -3577,11 +3577,11 @@
    "label": "S&P 500 이평 위치",
    "group": "가격 추세",
    "role": "대표",
-   "origin": "수동",
+   "origin": "자동",
    "frequency": "daily",
    "unit": "지수",
    "area": "주식시장 추세 및 밸류에이션",
-   "caveat": "종가·이평 위치는 웹 확인 수기값 · 시계열은 수기 기록이 쌓인 만큼만",
+   "caveat": "Yahoo 차트 응답 · 이용 조건 확인 필요 · 시계열은 하루 값 기록이 쌓인 만큼만",
    "source": {
     "label": "S&P 500 수기 입력(공개 기사·시세 페이지 확인)",
     "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
@@ -3822,7 +3822,7 @@
     "text": "5년 평균 19.7배·10년 평균 19.1배 대비 −2.2배(10년)"
    },
    "changes": [],
-   "changeNote": "하루 값(수기·스냅숏) · 기간 변화를 만들지 않음",
+   "changeNote": "하루 값(스냅숏) · 기간 변화를 만들지 않음",
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
@@ -3866,7 +3866,7 @@
     "n": 1
    },
    "changes": [],
-   "changeNote": "하루 값(수기·스냅숏) · 기간 변화를 만들지 않음",
+   "changeNote": "하루 값(스냅숏) · 기간 변화를 만들지 않음",
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
@@ -10692,17 +10692,17 @@
   },
   "note": "같은 규칙 버전의 저장 판단끼리만 비교"
  },
- "judgedAt": "2026-12-21T00:11:22Z",
+ "judgedAt": "2026-12-21T02:10:31Z",
  "inputs": {
   "credit": {
    "file": "us-credit/data.json",
-   "sha256": "6cc5cbae8520c709",
-   "collectedAt": "2026-12-20T01:53:01Z"
+   "sha256": "721edea90dc021e0",
+   "collectedAt": "2026-12-21T02:00:19Z"
   },
   "macro": {
    "file": "us-macro/data.json",
-   "sha256": "9acc979d8ba862ec",
-   "collectedAt": "2026-12-20T01:33:40Z"
+   "sha256": "121280e951f04806",
+   "collectedAt": "2026-12-21T01:42:57Z"
   },
   "equity": {
    "file": "us-equity/data.json",

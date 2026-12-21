@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "ruleVersion": "2026-12-14.3",
- "asOf": "2026-12-20",
- "latestData": "2026-12-18",
+ "asOf": "2026-12-21",
+ "latestData": "2026-12-20",
  "phase": {
   "state": "반등 초기",
   "reasons": [
@@ -26,8 +26,8 @@
   "movingAverages": {
    "above50": false,
    "above200": false,
-   "maDay": "2026-12-17",
-   "asOf": "2026-12-17"
+   "maDay": "2026-12-18",
+   "asOf": "2026-12-18"
   },
   "stressSources": [
    "신용 및 기업 자금조달 환경 부정"
@@ -113,9 +113,9 @@
      "label": "금리선물 다음 회의 인상 확률(FedWatch)",
      "environment": "부정",
      "direction": "악화",
-     "directionBasis": "2026-12-10 75.8 → 82.7",
-     "basis": "2027-01-27 회의 인상 82.7%·인하 0%(기준 50%)",
-     "asOf": "2026-12-14"
+     "directionBasis": "2026-12-14 82.7 → 83.8",
+     "basis": "2027-01-27 회의 인상 83.8%·인하 0%(기준 50%)",
+     "asOf": "2026-12-20"
     }
    ],
    "checks": [],
@@ -128,7 +128,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-14",
+     "asOf": "2026-12-20",
      "environment": "부정",
      "direction": "악화"
     },
@@ -232,15 +232,6 @@
      "directionBasis": "3개월 +20bp",
      "basis": "1.08%p · 3개월 +21bp",
      "asOf": "2026-11-01"
-    },
-    {
-     "id": "hyOas",
-     "label": "하이일드 스프레드(ICE BofA OAS)",
-     "environment": "부정",
-     "direction": "악화",
-     "directionBasis": "1주 +24bp",
-     "basis": "3.89%p · 1주 +24bp",
-     "asOf": "2026-12-16"
     }
    ],
    "checks": [],
@@ -253,9 +244,9 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-16",
-     "environment": "부정",
-     "direction": "악화"
+     "asOf": "2026-12-17",
+     "environment": "중립",
+     "direction": "유지"
     },
     {
      "id": "z1NetIssuance",
@@ -289,8 +280,8 @@
     },
     {
      "id": "vix",
-     "asOf": "2026-12-17",
-     "environment": "중립",
+     "asOf": "2026-12-18",
+     "environment": "긍정",
      "direction": "미확인"
     }
    ]
@@ -307,7 +298,7 @@
    "indicators": [
     {
      "id": "valuation",
-     "asOf": "2026-12-11",
+     "asOf": "2026-12-18",
      "environment": "긍정",
      "direction": "미확인"
     }
@@ -361,7 +352,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-14",
+     "asOf": "2026-12-20",
      "environment": "부정",
      "direction": "악화"
     },
@@ -498,9 +489,9 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-16",
-     "environment": "부정",
-     "direction": "악화"
+     "asOf": "2026-12-17",
+     "environment": "중립",
+     "direction": "유지"
     },
     {
      "id": "z1NetIssuance",
@@ -542,8 +533,8 @@
     },
     {
      "id": "vix",
-     "asOf": "2026-12-17",
-     "environment": "중립",
+     "asOf": "2026-12-18",
+     "environment": "긍정",
      "direction": "미확인"
     }
    ],
@@ -567,7 +558,7 @@
    "used": [
     {
      "id": "sp500",
-     "asOf": "2026-12-17",
+     "asOf": "2026-12-18",
      "environment": "부정",
      "direction": "미확인"
     },
@@ -585,7 +576,7 @@
     },
     {
      "id": "valuation",
-     "asOf": "2026-12-11",
+     "asOf": "2026-12-18",
      "environment": "긍정",
      "direction": "미확인"
     }
@@ -652,7 +643,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-14",
+     "asOf": "2026-12-20",
      "environment": "부정",
      "direction": "악화"
     }
@@ -847,9 +838,9 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-16",
-     "environment": "부정",
-     "direction": "악화"
+     "asOf": "2026-12-17",
+     "environment": "중립",
+     "direction": "유지"
     }
    ]
   },
@@ -929,8 +920,8 @@
     },
     {
      "id": "vix",
-     "asOf": "2026-12-17",
-     "environment": "중립",
+     "asOf": "2026-12-18",
+     "environment": "긍정",
      "direction": "미확인"
     }
    ]
@@ -957,7 +948,7 @@
    "used": [
     {
      "id": "sp500",
-     "asOf": "2026-12-17",
+     "asOf": "2026-12-18",
      "environment": "부정",
      "direction": "미확인"
     },
@@ -996,7 +987,7 @@
    "used": [
     {
      "id": "valuation",
-     "asOf": "2026-12-11",
+     "asOf": "2026-12-18",
      "environment": "긍정",
      "direction": "미확인"
     }
@@ -1008,7 +999,35 @@
   "areas": []
  },
  "turns": {
-  "improved": [],
+  "improved": [
+   {
+    "id": "brent",
+    "label": "브렌트 현물",
+    "area": "물가",
+    "asOf": "2026-12-15",
+    "role": "보조",
+    "basis": "2026-12-14 판단 유지 → 개선",
+    "source": "저장 판단 비교"
+   },
+   {
+    "id": "nasdaq",
+    "label": "나스닥 종합",
+    "area": "주식시장 추세 및 밸류에이션",
+    "asOf": "2026-12-18",
+    "role": "보조",
+    "basis": "2026-12-14 판단 악화 → 개선",
+    "source": "저장 판단 비교"
+   },
+   {
+    "id": "sox",
+    "label": "필라델피아 반도체(SOX)",
+    "area": "주식시장 추세 및 밸류에이션",
+    "asOf": "2026-12-18",
+    "role": "보조",
+    "basis": "2026-12-14 판단 악화 → 개선",
+    "source": "저장 판단 비교"
+   }
+  ],
   "worsened": [
    {
     "id": "ust10y",
@@ -1089,11 +1108,18 @@
    "asOf": "2026-12-16"
   },
   {
+   "id": "vix",
+   "label": "VIX",
+   "area": "금융시장 위험",
+   "text": "VIX 17.39(기준 20·25)",
+   "asOf": "2026-12-18"
+  },
+  {
    "id": "valuation",
    "label": "S&P 500 선행 P/E",
    "area": "주식시장 추세 및 밸류에이션",
-   "text": "선행 P/E 16.6배 · 10년 평균 대비 −2.5배",
-   "asOf": "2026-12-11"
+   "text": "선행 P/E 16.9배 · 10년 평균 대비 −2.2배",
+   "asOf": "2026-12-18"
   },
   {
    "id": "ism-inventory",
@@ -1105,7 +1131,7 @@
    "id": "valuation-rates-earnings",
    "label": "밸류에이션 × 금리 × 기업 이익추정치",
    "area": "교차 검증",
-   "text": "P/E 평균 아래 · 실질금리 보합 · 이익 증가 전망 +16.3%"
+   "text": "P/E 평균 아래 · 실질금리 보합 · 이익 증가 전망 +16.4%"
   },
   {
    "id": "oil-demand",
@@ -1133,8 +1159,8 @@
    "id": "fedwatch",
    "label": "금리선물 다음 회의 인상 확률(FedWatch)",
    "area": "통화정책",
-   "text": "2027-01-27 회의 인상 82.7%·인하 0%(기준 50%)",
-   "asOf": "2026-12-14"
+   "text": "2027-01-27 회의 인상 83.8%·인하 0%(기준 50%)",
+   "asOf": "2026-12-20"
   },
   {
    "id": "gz",
@@ -1144,18 +1170,11 @@
    "asOf": "2026-11-01"
   },
   {
-   "id": "hyOas",
-   "label": "하이일드 스프레드(ICE BofA OAS)",
-   "area": "신용 및 기업 자금조달",
-   "text": "3.89%p · 1주 +24bp",
-   "asOf": "2026-12-16"
-  },
-  {
    "id": "sp500",
    "label": "S&P 500 이평 위치",
    "area": "주식시장 추세 및 밸류에이션",
-   "text": "2026-12-17 기준 50일선 아래·200일선 아래(수기)",
-   "asOf": "2026-12-17"
+   "text": "2026-12-18 기준 50일선 아래·200일선 아래(수기)",
+   "asOf": "2026-12-18"
   }
  ],
  "conflicts": [
@@ -1400,7 +1419,7 @@
    "id": "valuation-rates-earnings",
    "title": "밸류에이션 × 금리 × 기업 이익추정치",
    "status": "동반 개선",
-   "text": "P/E 평균 아래 · 실질금리 보합 · 이익 증가 전망 +16.3%",
+   "text": "P/E 평균 아래 · 실질금리 보합 · 이익 증가 전망 +16.4%",
    "indicators": [
     "valuation",
     "real10y",
@@ -1459,7 +1478,7 @@
     "id": "claims",
     "label": "신규 실업수당 청구(4주 평균·계절조정 전)",
     "status": "오래됨",
-    "reason": "4주 평균 214,158건 · 전년 같은 4주 대비 −11.9% — 4주 평균이 전년 같은 4주 대비 +10% 이상 비우호, −5% 이하 우호 · 마지막 관측 15일 전(기준 14일)이라 판정에 쓰지 않음"
+    "reason": "4주 평균 214,158건 · 전년 같은 4주 대비 −11.9% — 4주 평균이 전년 같은 4주 대비 +10% 이상 비우호, −5% 이하 우호 · 마지막 관측 16일 전(기준 14일)이라 판정에 쓰지 않음"
    },
    {
     "id": "z1NetIssuance",
@@ -1538,7 +1557,7 @@
    "move": "상승",
    "pace": "둔화",
    "speedText": "1주 하루 평균 +0.066 vs 1개월 +0.083%",
-   "ageDays": 9,
+   "ageDays": 10,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
@@ -1582,7 +1601,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 4,
+   "ageDays": 5,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -1624,7 +1643,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 11,
+   "ageDays": 12,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
@@ -1650,31 +1669,31 @@
    "unit": "%",
    "area": "통화정책",
    "source": {
-    "label": "12.14 FedWatch 1월 인상 확률(CME 스냅샷 인용) · 12.10 FedWatch 1월 인상 확률(Reuters 인용)",
-    "url": "https://marketspeaker.com/briefs/dollar-dxy-january-fed-hike-odds-82-percent/"
+    "label": "12.20 FedWatch 1월 인상 확률(Jin10 인용) · 12.14 FedWatch 1월 인상 확률(CME 스냅샷 인용)",
+    "url": "https://longbridge.com/en/news/309302611"
    },
    "current": {
-    "date": "2026-12-14",
-    "value": 82.7
+    "date": "2026-12-20",
+    "value": 83.8
    },
-   "asOf": "2026-12-14",
+   "asOf": "2026-12-20",
    "level": {
-    "text": "직전 확인값 2026-12-10 75.8% (발표 주기가 일정하지 않아 변화율로 계산하지 않음)"
+    "text": "직전 확인값 2026-12-14 82.7% (발표 주기가 일정하지 않아 변화율로 계산하지 않음)"
    },
    "changes": [],
    "changeNote": "하루 값(수기·스냅숏) · 기간 변화를 만들지 않음",
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 6,
+   "ageDays": 1,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
-   "basis": "2027-01-27 회의 인상 82.7%·인하 0%(기준 50%) — 다음 회의 인상 확률 50% 이상 비우호, 인하 확률 50% 이상 우호",
+   "basis": "2027-01-27 회의 인상 83.8%·인하 0%(기준 50%) — 다음 회의 인상 확률 50% 이상 비우호, 인하 확률 50% 이상 우호",
    "effective": "비우호",
    "environment": "부정",
    "environmentReason": "승인 점검표 판정",
-   "directionBasis": "2026-12-10 75.8 → 82.7",
+   "directionBasis": "2026-12-14 82.7 → 83.8",
    "speed": "미확인",
    "speedReason": "방향이 개선·악화가 아님",
    "direction": "악화",
@@ -1743,7 +1762,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1주 하루 평균 +1.00 vs 1개월 +0.03bp",
-   "ageDays": 2,
+   "ageDays": 3,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "방향",
@@ -1821,7 +1840,7 @@
    "move": "하락",
    "pace": "방향 전환",
    "speedText": "1주 하루 평균 +1.43 vs 1개월 −0.30bp",
-   "ageDays": 2,
+   "ageDays": 3,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "규칙",
@@ -1899,7 +1918,7 @@
    "move": "하락",
    "pace": "방향 전환",
    "speedText": "1주 하루 평균 +0.71 vs 1개월 −0.13bp",
-   "ageDays": 2,
+   "ageDays": 3,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "규칙",
@@ -1977,7 +1996,7 @@
    "move": "하락",
    "pace": "방향 전환",
    "speedText": "1주 하루 평균 +0.71 vs 1개월 −0.17bp",
-   "ageDays": 2,
+   "ageDays": 3,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -2055,7 +2074,7 @@
    "move": "하락",
    "pace": "방향 전환",
    "speedText": "1주 하루 평균 +0.43 vs 1개월 −0.33bp",
-   "ageDays": 2,
+   "ageDays": 3,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -2132,7 +2151,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 −0.100 vs 3개월 −0.033%p",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "혼재",
    "impactBasis": "규칙",
@@ -2210,7 +2229,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 +0.100 vs 3개월 +0.033%p",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "방향",
@@ -2288,7 +2307,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 −0.500 vs 3개월 −0.167%p",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -2366,7 +2385,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 −5.300 vs 3개월 −2.233%p",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -2444,7 +2463,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1주 하루 평균 −1.100 vs 1개월 −0.516%",
-   "ageDays": 5,
+   "ageDays": 6,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
@@ -2522,7 +2541,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1주 하루 평균 −2.541 vs 1개월 −0.415%",
-   "ageDays": 5,
+   "ageDays": 6,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -2600,7 +2619,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 −5.000 vs 3개월 −0.300pt",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "혼재",
    "impactBasis": "규칙",
@@ -2678,7 +2697,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 +1.400 vs 3개월 +1.067pt",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
@@ -2756,7 +2775,7 @@
    "move": "상승",
    "pace": "방향 전환",
    "speedText": "1개월 한 달 평균 −0.100 vs 3개월 +0.267pt",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -2834,7 +2853,7 @@
    "move": "하락",
    "pace": "방향 전환",
    "speedText": "1개월 한 달 평균 +1.000 vs 3개월 −0.067pt",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -2911,7 +2930,7 @@
    "move": "상승",
    "pace": "방향 전환",
    "speedText": "1개월 한 달 평균 −0.400 vs 3개월 +0.133pt",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -2988,7 +3007,7 @@
    "move": "하락",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 −0.100 vs 3개월 −0.033%p",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "규칙",
@@ -3066,7 +3085,7 @@
    "move": "상승",
    "pace": "방향 전환",
    "speedText": "1개월 한 달 평균 −6.00 vs 3개월 +47.00천 명",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -3145,11 +3164,11 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1주 하루 평균 +1.020 vs 1개월 +0.632%",
-   "ageDays": 15,
+   "ageDays": 16,
    "status": "오래됨",
    "impact": "우호",
    "impactBasis": "규칙",
-   "basis": "4주 평균 214,158건 · 전년 같은 4주 대비 −11.9% — 4주 평균이 전년 같은 4주 대비 +10% 이상 비우호, −5% 이하 우호 · 마지막 관측 15일 전(기준 14일)이라 판정에 쓰지 않음",
+   "basis": "4주 평균 214,158건 · 전년 같은 4주 대비 −11.9% — 4주 평균이 전년 같은 4주 대비 +10% 이상 비우호, −5% 이하 우호 · 마지막 관측 16일 전(기준 14일)이라 판정에 쓰지 않음",
    "effective": "미확인",
    "environment": "미확인",
    "environmentReason": "자료 오래됨",
@@ -3222,7 +3241,7 @@
    "move": "상승",
    "pace": "둔화",
    "speedText": "1개월 한 달 평균 +6.70 vs 3개월 +6.83bp",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
@@ -3300,7 +3319,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1개월 한 달 평균 +18.60 vs 3개월 +5.07bp",
-   "ageDays": 49,
+   "ageDays": 50,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "방향",
@@ -3327,14 +3346,14 @@
    "unit": "%p",
    "area": "신용 및 기업 자금조달",
    "source": {
-    "label": "12.16 ICE BofA 하이일드 OAS(FRED) · 12.09 값",
+    "label": "12.17 ICE BofA 하이일드 OAS(FRED) · 12.10 값",
     "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
    },
    "current": {
-    "date": "2026-12-16",
-    "value": 3.89
+    "date": "2026-12-17",
+    "value": 3.71
    },
-   "asOf": "2026-12-16",
+   "asOf": "2026-12-17",
    "level": {
     "text": "비교 가능한 과거 자료 부족(보관 3개 미만)",
     "n": 1
@@ -3343,27 +3362,27 @@
     {
      "window": "1주",
      "baseDate": null,
-     "baseValue": 3.65,
-     "change": 24.0,
+     "baseValue": 3.76,
+     "change": -5.0,
      "unit": "bp"
     }
    ],
    "changeNote": "수기 입력의 1주 전 값과 비교",
-   "move": "상승",
+   "move": "하락",
    "pace": "미확인",
    "speedText": "",
    "ageDays": 4,
    "status": "정상",
-   "impact": "비우호",
+   "impact": "중립",
    "impactBasis": "규칙",
-   "basis": "3.89%p · 1주 +24bp — 1주 변화 −10bp 이하 우호, +10bp 이상 비우호",
-   "effective": "비우호",
-   "environment": "부정",
+   "basis": "3.71%p · 1주 −5bp — 1주 변화 −10bp 이하 우호, +10bp 이상 비우호",
+   "effective": "중립",
+   "environment": "중립",
    "environmentReason": "승인 점검표 판정",
-   "directionBasis": "1주 +24bp",
+   "directionBasis": "1주 −5bp",
    "speed": "미확인",
    "speedReason": "방향이 개선·악화가 아님",
-   "direction": "악화",
+   "direction": "유지",
    "directionReason": "승인 임계값 하이일드 1주 ±10bp",
    "turn": null,
    "leading": false
@@ -3493,7 +3512,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1주 하루 평균 +0.062 vs 1개월 +0.009pt",
-   "ageDays": 4,
+   "ageDays": 5,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
@@ -3520,14 +3539,14 @@
    "unit": "지수",
    "area": "금융시장 위험",
    "source": {
-    "label": "12.17 VIX 종가",
-    "url": "https://portfolio-terminal.com/markets/vix"
+    "label": "12.18 VIX 종가 · 12.18 VIX 종가(교차 확인)",
+    "url": "https://www.cnbc.com/quotes/.VIX"
    },
    "current": {
-    "date": "2026-12-17",
-    "value": 20.38
+    "date": "2026-12-18",
+    "value": 17.39
    },
-   "asOf": "2026-12-17",
+   "asOf": "2026-12-18",
    "level": {
     "text": "비교 가능한 과거 자료 부족(보관 3개 미만)",
     "n": 1
@@ -3539,11 +3558,11 @@
    "speedText": "",
    "ageDays": 3,
    "status": "정상",
-   "impact": "중립",
+   "impact": "우호",
    "impactBasis": "규칙",
-   "basis": "VIX 20.38(기준 20·25) — 20 미만 우호, 25 초과 비우호",
-   "effective": "중립",
-   "environment": "중립",
+   "basis": "VIX 17.39(기준 20·25) — 20 미만 우호, 25 초과 비우호",
+   "effective": "우호",
+   "environment": "긍정",
    "environmentReason": "승인 점검표 판정",
    "directionBasis": null,
    "speed": "미확인",
@@ -3565,23 +3584,35 @@
    "caveat": "종가·이평 위치는 웹 확인 수기값 · 시계열은 수기 기록이 쌓인 만큼만",
    "source": {
     "label": "S&P 500 수기 입력(공개 기사·시세 페이지 확인)",
-    "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
+    "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
    },
    "current": {
-    "date": "2026-12-17",
-    "value": 7196.6
+    "date": "2026-12-18",
+    "value": 7301.33
    },
-   "asOf": "2026-12-17",
+   "asOf": "2026-12-18",
    "level": {
-    "text": "비교 가능한 과거 자료 부족(보관 3개 미만)",
-    "n": 2
+    "n": 3,
+    "from": "2026-12-10",
+    "to": "2026-12-18",
+    "percentile": 83,
+    "high": {
+     "date": "2026-12-18",
+     "value": 7301.33
+    },
+    "low": {
+     "date": "2026-12-10",
+     "value": 7046.57
+    },
+    "mean": 7181.5,
+    "text": "보관 3개(2026-12-10~2026-12-18) 중 하위 83% 위치 · 고점 7301.33(2026-12-18) · 저점 7046.57(2026-12-10)"
    },
    "changes": [
     {
      "window": "1주",
      "baseDate": "2026-12-10",
      "baseValue": 7046.57,
-     "change": 2.13,
+     "change": 3.62,
      "unit": "%"
     },
     {
@@ -3603,7 +3634,7 @@
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
-   "basis": "2026-12-17 기준 50일선 아래·200일선 아래(수기) — 50일·200일선 모두 위 우호, 모두 아래 비우호, 그 밖 혼재",
+   "basis": "2026-12-18 기준 50일선 아래·200일선 아래(수기) — 50일·200일선 모두 위 우호, 모두 아래 비우호, 그 밖 혼재",
    "effective": "비우호",
    "environment": "부정",
    "environmentReason": "승인 점검표 판정",
@@ -3675,7 +3706,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1주 하루 평균 +0.787 vs 1개월 +0.063%",
-   "ageDays": 2,
+   "ageDays": 3,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -3752,7 +3783,7 @@
    "move": "상승",
    "pace": "가속",
    "speedText": "1주 하루 평균 +1.600 vs 1개월 +0.187%",
-   "ageDays": 2,
+   "ageDays": 3,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -3779,27 +3810,27 @@
    "unit": "배",
    "area": "주식시장 추세 및 밸류에이션",
    "source": {
-    "label": "FactSet Earnings Insight 12.11",
-    "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf"
+    "label": "FactSet Earnings Insight 12.18",
+    "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf"
    },
    "current": {
-    "date": "2026-12-11",
-    "value": 16.6
+    "date": "2026-12-18",
+    "value": 16.9
    },
-   "asOf": "2026-12-11",
+   "asOf": "2026-12-18",
    "level": {
-    "text": "5년 평균 19.7배·10년 평균 19.1배 대비 −2.5배(10년)"
+    "text": "5년 평균 19.7배·10년 평균 19.1배 대비 −2.2배(10년)"
    },
    "changes": [],
    "changeNote": "하루 값(수기·스냅숏) · 기간 변화를 만들지 않음",
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 9,
+   "ageDays": 3,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
-   "basis": "선행 P/E 16.6배 · 10년 평균 대비 −2.5배 — 10년 평균 대비 −1배 이하 우호(하락 완충), +1배 이상 비우호",
+   "basis": "선행 P/E 16.9배 · 10년 평균 대비 −2.2배 — 10년 평균 대비 −1배 이하 우호(하락 완충), +1배 이상 비우호",
    "effective": "우호",
    "environment": "긍정",
    "environmentReason": "승인 점검표 판정",
@@ -3822,14 +3853,14 @@
    "area": "주식시장 추세 및 밸류에이션",
    "caveat": "하루 값 · 추정치 변화(상·하향) 추세는 미확보",
    "source": {
-    "label": "FactSet Earnings Insight 12.11",
-    "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf"
+    "label": "FactSet Earnings Insight 12.18",
+    "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf"
    },
    "current": {
-    "date": "2026-12-11",
-    "value": 16.3
+    "date": "2026-12-18",
+    "value": 16.4
    },
-   "asOf": "2026-12-11",
+   "asOf": "2026-12-18",
    "level": {
     "text": "비교 가능한 과거 자료 부족(보관 3개 미만)",
     "n": 1
@@ -3839,7 +3870,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 9,
+   "ageDays": 3,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -9831,7 +9862,7 @@
   },
   "policy": {
    "state": "인상 기대 강화",
-   "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-10 75.8% → 2026-12-14 82.7%(수기 확인값)",
+   "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-14 82.7% → 2026-12-20 83.8%(수기 확인값)",
    "supplement": "보조: 미 국채 2년 1개월 +1bp(판정 미사용)"
   },
   "conditions": [
@@ -9863,13 +9894,13 @@
     "id": "hikeEasing",
     "text": "물가 둔화에 따른 금리 인상 기대 약화",
     "met": false,
-    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-10 75.8% → 2026-12-14 82.7%(수기 확인값)"
+    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-14 82.7% → 2026-12-20 83.8%(수기 확인값)"
    },
    {
     "id": "hikeRising",
     "text": "물가 재가속에 따른 금리 인상 기대 강화",
     "met": true,
-    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-10 75.8% → 2026-12-14 82.7%(수기 확인값)"
+    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-14 82.7% → 2026-12-20 83.8%(수기 확인값)"
    }
   ],
   "candidate": {
@@ -10507,7 +10538,7 @@
   {
    "key": "causes",
    "title": "주요 원인",
-   "text": "부담 요인: 통화정책 및 긴축(인상 · 4.00~4.25%·2027-01-27 회의 인상 82.7%·인하 0%(기준 50%)); 유동성 부족(50거래일 평균 대비 +2.13%); 신용 및 기업 자금조달 부담(1.08%p · 3개월 +21bp·3.89%p · 1주 +24bp) · 완충 요인: 경기·금융시장 위험 영역 긍정",
+   "text": "부담 요인: 통화정책 및 긴축(인상 · 4.00~4.25%·2027-01-27 회의 인상 83.8%·인하 0%(기준 50%)); 유동성 부족(50거래일 평균 대비 +2.13%); 신용 및 기업 자금조달 부담(1.08%p · 3개월 +21bp) · 완충 요인: 경기·금융시장 위험 영역 긍정",
    "refs": [
     {
      "id": "fomc",
@@ -10515,7 +10546,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-14"
+     "asOf": "2026-12-20"
     },
     {
      "id": "dollar",
@@ -10524,10 +10555,6 @@
     {
      "id": "gz",
      "asOf": "2026-11-01"
-    },
-    {
-     "id": "hyOas",
-     "asOf": "2026-12-16"
     }
    ]
   },
@@ -10542,7 +10569,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-14"
+     "asOf": "2026-12-20"
     },
     {
      "id": "ust10y",
@@ -10562,7 +10589,7 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-16"
+     "asOf": "2026-12-17"
     },
     {
      "id": "z1NetIssuance",
@@ -10645,8 +10672,18 @@
  "changes": {
   "week": {
    "window": "전주",
-   "date": null,
-   "text": "비교할 과거 판정 기록 없음"
+   "date": "2026-12-14",
+   "phase": {
+    "before": "하락 심화",
+    "after": "반등 초기"
+   },
+   "areasChanged": [
+    "주가 추세 하락 → 반등",
+    "통화정책 중립 → 부정",
+    "고용 긍정 → 중립",
+    "금융시장 위험 중립 → 긍정"
+   ],
+   "text": "국면 하락 심화 → 반등 초기 · 주가 추세 하락 → 반등 · 통화정책 중립 → 부정 · 고용 긍정 → 중립 · 금융시장 위험 중립 → 긍정"
   },
   "month": {
    "window": "전월",
@@ -10655,12 +10692,12 @@
   },
   "note": "같은 규칙 버전의 저장 판단끼리만 비교"
  },
- "judgedAt": "2026-12-20T01:34:00Z",
+ "judgedAt": "2026-12-21T00:11:22Z",
  "inputs": {
   "credit": {
    "file": "us-credit/data.json",
-   "sha256": "aebebe4aa99ecd09",
-   "collectedAt": "2026-12-19T02:05:46Z"
+   "sha256": "6cc5cbae8520c709",
+   "collectedAt": "2026-12-20T01:53:01Z"
   },
   "macro": {
    "file": "us-macro/data.json",
@@ -10669,8 +10706,8 @@
   },
   "equity": {
    "file": "us-equity/data.json",
-   "sha256": "7f80115eea6779bf",
-   "collectedAt": "2026-12-17T23:37:09Z"
+   "sha256": "8eda5b98bcd1bb55",
+   "collectedAt": "2026-12-21T00:11:04Z"
   }
  }
 }

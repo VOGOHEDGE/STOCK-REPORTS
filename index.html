@@ -7461,7 +7461,8 @@ function krLead({books,at,flow}) {
 }
 function krHead(state) {
     const {rules,books,at,flow,last}=state, box=byId("krm-verdict"), dates=books.all.dates, date=byId("krm-date"), age=Math.floor((Date.now()-Date.parse(dates[last]+"T00:00:00+09:00"))/864e5);
-    date.textContent=`${dates[at].replaceAll("-",".")} 종가`;
+    date.textContent=`${dates[last].replaceAll("-",".")} 종가`;
+    if(at<last) flowText(date,"span",` · 수급·종합 판단은 ${krDay(dates[at])} 기준`,"krm-warn");
     if(!flow) flowText(date,"span"," · 투자자별 수급 미반영","krm-warn");
     if(age>rules.staleDays) flowText(date,"span",` · ${age}일 지난 자료, 갱신 확인 필요`,"krm-warn");
     box.replaceChildren();
@@ -7479,7 +7480,7 @@ function krHead(state) {
 }
 function krSourceText({data,rules,books,at,flow,lag,last}) {
     const dates=books.all.dates, parts=[`판단 기준일 ${dates[at]}`];
-    if(flow&&lag) parts.push(`지수·시장 내부 자료는 ${krDay(dates[last])}까지 있으나 수급이 있는 날에 맞춤`);
+    if(flow&&lag) parts.push(`지수·시장 내부 자료는 ${krDay(dates[last])}까지 · 지수 종가는 최신일, 판단은 수급이 있는 날 기준`);
     if(!flow) parts.push(books.all.lastFlow<0?"투자자별 수급 미확보 · 판단에서 제외":`투자자별 수급은 ${krDay(dates[books.all.lastFlow])}까지 · 판단에서 제외`);
     parts.push(`${data.source}를 이용해 작성`,`시장 내부 지표는 ${breadthScope(data)}`);
     return parts.join(" · ");
@@ -7534,11 +7535,12 @@ function krWhy(state) {
 }
 
 // ── 02 지수 비교
-function krIndexes({books,rules,at}) {
+// 지수 종가·수익률은 수급이 늦어도 항상 최신 거래일. 반등 신호는 수급을 쓰므로 판단 기준일을 따른다.
+function krIndexes({books,rules,at,last}) {
     const box=byId("krm-index");
     box.replaceChildren();
     for(const [key,name] of [["kospi","KOSPI"],["kosdaq","KOSDAQ"]]){
-        const book=books[key], m=book.metrics(at), r=book.rebound(at), side=krBlock(box,"div","krm-index-side");
+        const book=books[key], m=book.metrics(last), r=book.rebound(at), side=krBlock(box,"div","krm-index-side");
         element(side,"h2",name);
         const price=krBlock(side,"p","krm-price");
         element(price,"strong",flowNumber(m.close,2,"",false));
@@ -7548,7 +7550,7 @@ function krIndexes({books,rules,at}) {
         element(five,"span","5일 수익률");
         flowText(five,"b",flowNumber(m.r5,1,"%"),flowTone(m.r5));
         const host=element(side,"div"), button=krBlock(host,"button","krm-index-row"), tone={"반등 확인 신호":"buy","반등 초기 징후":"warn","반등 신호 없음":"sell"}[r.state]||"lack";
-        element(button,"span","반등 신호");
+        element(button,"span",at<last?`반등 신호 (${krDay(book.dates[at])})`:"반등 신호");
         const bar=krBlock(button,"span","krm-bar");
         bar.dataset.tone=tone;
         bar.setAttribute("aria-hidden","true");
@@ -7576,10 +7578,11 @@ function krSpark(parent,values,label) {
     parent.append(svg);
 }
 function krCards(state) {
-    const {books,rules,at,flow}=state, box=byId("krm-cards"), book=books[krView.scope], m=book.metrics(at), n=rules.internal;
+    const {books,rules,at,flow,last}=state, box=byId("krm-cards"), book=books[krView.scope], m=book.metrics(at), n=rules.internal;
     box.replaceChildren();
     const head=element(box,"header");
-    element(head,"h2","시장 내부 변화");
+    const heading=element(head,"h2","시장 내부 변화");
+    if(at<last) krBlock(heading,"small","krm-small",` · ${krDay(book.dates[at])} 기준`);
     krSeg(box,head,"시장 내부 변화 시장 선택",Object.entries(krScopes),krView.scope,key=>{ krView.scope=key; krCards(state); });
     const grid=krBlock(box,"div","krm-stats"), span=Math.min(40,at+1), recent=read=>Array.from({length:span},(_,k)=>read(at-span+1+k));
     const card=(name,value,tone,trend,brief,lines,values,meaning)=>{
@@ -7630,9 +7633,9 @@ function krChangeList({books,rules,at,flow,last,sectors}) {
         element(line,"small",item.detail);
     }
 }
-function krCompareTable({books,rules,at}) {
+function krCompareTable({books,rules,at,last}) {
     byId("krm-compare").replaceChildren();
-    const box=krFold("krm-compare","코스피 · 코스닥 상세 비교"), result=krCompare(books,rules,at), pair=[books.kospi,books.kosdaq], metrics=pair.map(book=>book.metrics(at));
+    const box=krFold("krm-compare",`코스피 · 코스닥 상세 비교${at<last?` · ${krDay(books.all.dates[at])} 기준`:""}`), result=krCompare(books,rules,at), pair=[books.kospi,books.kosdaq], metrics=pair.map(book=>book.metrics(at));
     const lead=element(box,"p");
     element(lead,"strong",result.title+". ");
     lead.append(result.text);

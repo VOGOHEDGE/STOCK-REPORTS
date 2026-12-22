@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "ruleVersion": "2026-12-14.3",
  "asOf": "2026-12-23",
- "latestData": "2026-12-21",
+ "latestData": "2026-12-22",
  "phase": {
   "state": "반등 초기",
   "reasons": [
@@ -109,9 +109,9 @@
      "label": "금리선물 다음 회의 인상 확률(FedWatch)",
      "environment": "부정",
      "direction": "악화",
-     "directionBasis": "2026-12-14 82.7 → 83.8",
-     "basis": "2027-01-27 회의 인상 83.8%·인하 0%(기준 50%)",
-     "asOf": "2026-12-20"
+     "directionBasis": "2026-12-20 83.8 → 85",
+     "basis": "2027-01-27 회의 인상 85.0%·인하 0%(기준 50%)",
+     "asOf": "2026-12-22"
     }
    ],
    "checks": [],
@@ -124,7 +124,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-20",
+     "asOf": "2026-12-22",
      "environment": "부정",
      "direction": "악화"
     },
@@ -240,7 +240,7 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-18",
+     "asOf": "2026-12-21",
      "environment": "긍정",
      "direction": "개선"
     },
@@ -348,7 +348,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-20",
+     "asOf": "2026-12-22",
      "environment": "부정",
      "direction": "악화"
     },
@@ -485,7 +485,7 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-18",
+     "asOf": "2026-12-21",
      "environment": "긍정",
      "direction": "개선"
     },
@@ -639,7 +639,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-20",
+     "asOf": "2026-12-22",
      "environment": "부정",
      "direction": "악화"
     }
@@ -834,7 +834,7 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-18",
+     "asOf": "2026-12-21",
      "environment": "긍정",
      "direction": "개선"
     }
@@ -1009,7 +1009,7 @@
     "id": "hyOas",
     "label": "하이일드 스프레드(ICE BofA OAS)",
     "area": "신용 및 기업 자금조달",
-    "asOf": "2026-12-18",
+    "asOf": "2026-12-21",
     "role": "대표",
     "basis": "2026-12-16 판단 미확인 → 개선",
     "source": "저장 판단 비교"
@@ -1118,8 +1118,8 @@
    "id": "hyOas",
    "label": "하이일드 스프레드(ICE BofA OAS)",
    "area": "신용 및 기업 자금조달",
-   "text": "3.65%p · 1주 −15bp",
-   "asOf": "2026-12-18"
+   "text": "3.57%p · 1주 −28bp",
+   "asOf": "2026-12-21"
   },
   {
    "id": "fsi",
@@ -1180,8 +1180,8 @@
    "id": "fedwatch",
    "label": "금리선물 다음 회의 인상 확률(FedWatch)",
    "area": "통화정책",
-   "text": "2027-01-27 회의 인상 83.8%·인하 0%(기준 50%)",
-   "asOf": "2026-12-20"
+   "text": "2027-01-27 회의 인상 85.0%·인하 0%(기준 50%)",
+   "asOf": "2026-12-22"
   },
   {
    "id": "gz",
@@ -1702,31 +1702,31 @@
    "unit": "%",
    "area": "통화정책",
    "source": {
-    "label": "12.20 FedWatch 1월 인상 확률(Jin10 인용) · 12.14 FedWatch 1월 인상 확률(CME 스냅샷 인용)",
-    "url": "https://longbridge.com/en/news/309302611"
+    "label": "12.22 FedWatch 1월 인상 확률(Yahoo Finance) · 12.22 FedWatch 1월 인상·동결 확률(신랑재경) · 12.20 FedWatch 1월 인상 확률(Jin10 인용)",
+    "url": "https://finance.yahoo.com/economy/policy/articles/wall-street-betting-january-fed-142826297.html"
    },
    "current": {
-    "date": "2026-12-20",
-    "value": 83.8
+    "date": "2026-12-22",
+    "value": 85.0
    },
-   "asOf": "2026-12-20",
+   "asOf": "2026-12-22",
    "level": {
-    "text": "직전 확인값 2026-12-14 82.7% (발표 주기가 일정하지 않아 변화율로 계산하지 않음)"
+    "text": "직전 확인값 2026-12-20 83.8% (발표 주기가 일정하지 않아 변화율로 계산하지 않음)"
    },
    "changes": [],
    "changeNote": "하루 값(스냅숏) · 기간 변화를 만들지 않음",
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 3,
+   "ageDays": 1,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
-   "basis": "2027-01-27 회의 인상 83.8%·인하 0%(기준 50%) — 다음 회의 인상 확률 50% 이상 비우호, 인하 확률 50% 이상 우호",
+   "basis": "2027-01-27 회의 인상 85.0%·인하 0%(기준 50%) — 다음 회의 인상 확률 50% 이상 비우호, 인하 확률 50% 이상 우호",
    "effective": "비우호",
    "environment": "부정",
    "environmentReason": "승인 점검표 판정",
-   "directionBasis": "2026-12-14 82.7 → 83.8",
+   "directionBasis": "2026-12-20 83.8 → 85",
    "speed": "미확인",
    "speedReason": "방향이 개선·악화가 아님",
    "direction": "악화",
@@ -3379,14 +3379,14 @@
    "unit": "%p",
    "area": "신용 및 기업 자금조달",
    "source": {
-    "label": "12.18 ICE BofA 하이일드 OAS(FRED) · 12.11 값(FRED CSV)",
+    "label": "12.21 ICE BofA 하이일드 OAS(FRED) · 12.14 값(FRED CSV)",
     "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
    },
    "current": {
-    "date": "2026-12-18",
-    "value": 3.65
+    "date": "2026-12-21",
+    "value": 3.57
    },
-   "asOf": "2026-12-18",
+   "asOf": "2026-12-21",
    "level": {
     "text": "비교 가능한 과거 자료 부족(보관 3개 미만)",
     "n": 1
@@ -3395,8 +3395,8 @@
     {
      "window": "1주",
      "baseDate": null,
-     "baseValue": 3.8,
-     "change": -15.0,
+     "baseValue": 3.85,
+     "change": -28.0,
      "unit": "bp"
     }
    ],
@@ -3404,15 +3404,15 @@
    "move": "하락",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 5,
+   "ageDays": 2,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
-   "basis": "3.65%p · 1주 −15bp — 1주 변화 −10bp 이하 우호, +10bp 이상 비우호",
+   "basis": "3.57%p · 1주 −28bp — 1주 변화 −10bp 이하 우호, +10bp 이상 비우호",
    "effective": "우호",
    "environment": "긍정",
    "environmentReason": "승인 점검표 판정",
-   "directionBasis": "1주 −15bp",
+   "directionBasis": "1주 −28bp",
    "speed": "미확인",
    "speedReason": "방향이 개선·악화가 아님",
    "direction": "개선",
@@ -9895,7 +9895,7 @@
   },
   "policy": {
    "state": "인상 기대 강화",
-   "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-14 82.7% → 2026-12-20 83.8%(수기 확인값)",
+   "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-20 83.8% → 2026-12-22 85%(수기 확인값)",
    "supplement": "보조: 미 국채 2년 1개월 +23bp(판정 미사용)"
   },
   "conditions": [
@@ -9927,13 +9927,13 @@
     "id": "hikeEasing",
     "text": "물가 둔화에 따른 금리 인상 기대 약화",
     "met": false,
-    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-14 82.7% → 2026-12-20 83.8%(수기 확인값)"
+    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-20 83.8% → 2026-12-22 85%(수기 확인값)"
    },
    {
     "id": "hikeRising",
     "text": "물가 재가속에 따른 금리 인상 기대 강화",
     "met": true,
-    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-14 82.7% → 2026-12-20 83.8%(수기 확인값)"
+    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-20 83.8% → 2026-12-22 85%(수기 확인값)"
    }
   ],
   "candidate": {
@@ -10571,7 +10571,7 @@
   {
    "key": "causes",
    "title": "주요 원인",
-   "text": "부담 요인: 통화정책 및 긴축(인상 · 4.00~4.25%·2027-01-27 회의 인상 83.8%·인하 0%(기준 50%)); 유동성 부족(50거래일 평균 대비 +2.34%); 신용 및 기업 자금조달 부담(1.08%p · 3개월 +21bp) · 완충 요인: 경기·금융시장 위험 영역 긍정",
+   "text": "부담 요인: 통화정책 및 긴축(인상 · 4.00~4.25%·2027-01-27 회의 인상 85.0%·인하 0%(기준 50%)); 유동성 부족(50거래일 평균 대비 +2.34%); 신용 및 기업 자금조달 부담(1.08%p · 3개월 +21bp) · 완충 요인: 경기·금융시장 위험 영역 긍정",
    "refs": [
     {
      "id": "fomc",
@@ -10579,7 +10579,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-20"
+     "asOf": "2026-12-22"
     },
     {
      "id": "dollar",
@@ -10602,7 +10602,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-20"
+     "asOf": "2026-12-22"
     },
     {
      "id": "ust10y",
@@ -10622,7 +10622,7 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-18"
+     "asOf": "2026-12-21"
     },
     {
      "id": "z1NetIssuance",
@@ -10641,7 +10641,7 @@
    "refs": [
     {
      "id": "hyOas",
-     "asOf": "2026-12-18"
+     "asOf": "2026-12-21"
     },
     {
      "id": "fsi",
@@ -10732,12 +10732,12 @@
   },
   "note": "같은 규칙 버전의 저장 판단끼리만 비교"
  },
- "judgedAt": "2026-12-22T19:38:36Z",
+ "judgedAt": "2026-12-22T23:50:41Z",
  "inputs": {
   "credit": {
    "file": "us-credit/data.json",
-   "sha256": "c59988cf7252a2a6",
-   "collectedAt": "2026-12-22T19:38:15Z"
+   "sha256": "3ad0d562432abaa0",
+   "collectedAt": "2026-12-22T20:26:54Z"
   },
   "macro": {
    "file": "us-macro/data.json",
@@ -10746,8 +10746,8 @@
   },
   "equity": {
    "file": "us-equity/data.json",
-   "sha256": "5a872bc89bfb5df1",
-   "collectedAt": "2026-12-22T02:11:46Z"
+   "sha256": "ec141cdf9a1f0abd",
+   "collectedAt": "2026-12-22T23:50:06Z"
   }
  }
 }

@@ -274,6 +274,36 @@
    "inflationSignal": "하락 초기 신호 후보",
    "manufacturingCycle": "낮은 재고+신규 주문 회복",
    "diagnosticsVersion": "2026-12-14.1"
+  },
+  {
+   "date": "2026-12-23",
+   "phase": "반등 초기",
+   "rebound": "단기 기술적 반등",
+   "environment": "우호",
+   "direction": "악화",
+   "trend": "반등",
+   "momentum": "상승 가속",
+   "priceDate": "2026-12-21",
+   "areas": {
+    "유동성": "부정",
+    "통화정책": "부정",
+    "물가": "중립",
+    "경기": "긍정",
+    "고용": "중립",
+    "신용 및 기업 자금조달": "중립",
+    "금융시장 위험": "긍정",
+    "주식시장 추세 및 밸류에이션": "중립"
+   },
+   "causes": {
+    "policy": "악화",
+    "liquidity": "악화",
+    "credit": "악화"
+   },
+   "coverage": 91,
+   "ruleVersion": "2026-12-14.3",
+   "inflationSignal": "하락 초기 신호 후보",
+   "manufacturingCycle": "낮은 재고+신규 주문 회복",
+   "diagnosticsVersion": "2026-12-14.1"
   }
  ]
 }

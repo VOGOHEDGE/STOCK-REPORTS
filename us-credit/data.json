@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "run": {
-  "at": "2026-12-21T22:05:31Z",
+  "at": "2026-12-22T03:53:46Z",
   "succeeded": 11,
   "failed": 5
  },
@@ -14,9 +14,9 @@
    "unit": "%",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-21T21:17:06Z",
-   "lastSuccessAt": "2026-12-21T22:05:31Z",
+   "lastSuccessAt": "2026-12-22T03:53:46Z",
    "asOf": "2026-12-21",
    "points": [
     [
@@ -314,9 +314,9 @@
    "unit": "%",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-21T21:17:06Z",
-   "lastSuccessAt": "2026-12-21T22:05:31Z",
+   "lastSuccessAt": "2026-12-22T03:53:46Z",
    "asOf": "2026-12-21",
    "points": [
     [
@@ -614,9 +614,9 @@
    "unit": "%p",
    "license": "연준 공개 연구자료",
    "status": "no-new",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-12T12:19:17Z",
-   "lastSuccessAt": "2026-12-21T22:05:31Z",
+   "lastSuccessAt": "2026-12-22T03:53:46Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -753,9 +753,9 @@
    "unit": "%p",
    "license": "연준 공개 연구자료",
    "status": "no-new",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-12T12:19:17Z",
-   "lastSuccessAt": "2026-12-21T22:05:31Z",
+   "lastSuccessAt": "2026-12-22T03:53:46Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -892,7 +892,7 @@
    "unit": "달러/배럴",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-16T21:23:20Z",
    "lastSuccessAt": "2026-12-18T18:56:32Z",
    "asOf": "2026-12-15",
@@ -1188,7 +1188,7 @@
    "unit": "달러/배럴",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-16T21:23:20Z",
    "lastSuccessAt": "2026-12-18T18:56:32Z",
    "asOf": "2026-12-15",
@@ -1484,9 +1484,9 @@
    "unit": "천 명",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-11T07:10:06Z",
-   "lastSuccessAt": "2026-12-21T22:05:31Z",
+   "lastSuccessAt": "2026-12-22T03:53:46Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -1623,9 +1623,9 @@
    "unit": "%",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-11T07:10:06Z",
-   "lastSuccessAt": "2026-12-21T22:05:31Z",
+   "lastSuccessAt": "2026-12-22T03:53:46Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -1762,7 +1762,7 @@
    "unit": "건",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-12T12:19:17Z",
    "lastSuccessAt": "2026-12-16T21:23:20Z",
    "asOf": "2026-12-05",
@@ -2018,9 +2018,9 @@
    "unit": "%",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-21T21:17:06Z",
-   "lastSuccessAt": "2026-12-21T22:05:31Z",
+   "lastSuccessAt": "2026-12-22T03:53:46Z",
    "asOf": "2026-12-21",
    "points": [
     [
@@ -2318,9 +2318,9 @@
    "unit": "지수(0=평균)",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-21T21:17:06Z",
-   "lastSuccessAt": "2026-12-21T22:05:31Z",
+   "lastSuccessAt": "2026-12-22T03:53:46Z",
    "asOf": "2026-12-17",
    "points": [
     [
@@ -2618,9 +2618,9 @@
    "unit": "지수(2006.1=100)",
    "license": "연준 공개 통계",
    "status": "no-new",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-21T21:17:06Z",
-   "lastSuccessAt": "2026-12-21T22:05:31Z",
+   "lastSuccessAt": "2026-12-22T03:53:46Z",
    "asOf": "2026-12-18",
    "points": [
     [
@@ -2934,9 +2934,9 @@
    "unit": "지수(2009.11=100)",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-15T16:45:52Z",
-   "lastSuccessAt": "2026-12-21T22:05:31Z",
+   "lastSuccessAt": "2026-12-22T03:53:46Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -3248,9 +3248,9 @@
    "unit": "지수(2010.8=100)",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-15T16:45:52Z",
-   "lastSuccessAt": "2026-12-21T22:05:31Z",
+   "lastSuccessAt": "2026-12-22T03:53:46Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -3562,7 +3562,7 @@
    "unit": "달러/갤런",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-16T21:23:20Z",
    "lastSuccessAt": "2026-12-18T18:56:32Z",
    "asOf": "2026-12-15",
@@ -6798,7 +6798,7 @@
    "unit": "달러/갤런",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2026-12-21T22:05:31Z",
+   "checkedAt": "2026-12-22T03:53:46Z",
    "collectedAt": "2026-12-16T21:23:20Z",
    "lastSuccessAt": "2026-12-18T18:56:32Z",
    "asOf": "2026-12-15",
@@ -15201,8 +15201,8 @@
    }
   ],
   "status": "updated",
-  "checkedAt": "2026-12-21T22:05:31Z",
-  "lastSuccessAt": "2026-12-21T22:05:31Z",
+  "checkedAt": "2026-12-22T03:53:46Z",
+  "lastSuccessAt": "2026-12-22T03:53:46Z",
   "error": null
  },
  "ismHistory": {
@@ -15576,8 +15576,8 @@
    }
   },
   "status": "updated",
-  "checkedAt": "2026-12-21T22:05:31Z",
-  "lastSuccessAt": "2026-12-21T22:05:31Z",
+  "checkedAt": "2026-12-22T03:53:46Z",
+  "lastSuccessAt": "2026-12-22T03:53:46Z",
   "error": null
  },
  "industrialProduction": {
@@ -15601,8 +15601,8 @@
    }
   },
   "status": "updated",
-  "checkedAt": "2026-12-21T22:05:31Z",
-  "lastSuccessAt": "2026-12-21T22:05:31Z",
+  "checkedAt": "2026-12-22T03:53:46Z",
+  "lastSuccessAt": "2026-12-22T03:53:46Z",
   "error": null
  },
  "mortgage": {

@@ -6,7 +6,7 @@
  "phase": {
   "state": "반등 초기",
   "reasons": [
-   "매크로 환경 비우호",
+   "매크로 환경 우호",
    "매크로 방향 악화",
    "주가 추세 반등(모멘텀 상승 가속)",
    "참고 이평 50일선 아래·200일선 아래",
@@ -29,34 +29,30 @@
    "maDay": "2026-12-18",
    "asOf": "2026-12-18"
   },
-  "stressSources": [
-   "신용 및 기업 자금조달 환경 부정"
-  ]
+  "stressSources": []
  },
  "separation": {
-  "environment": "비우호",
-  "environmentReason": "신용 및 기업 자금조달 환경 부정",
+  "environment": "우호",
+  "environmentReason": "신용 중립 · 경기 긍정 · 고용 중립 · 스트레스 없음",
   "direction": "악화",
-  "directionReason": "엇갈림(개선 물가·경기·고용·금융시장 위험 / 악화 유동성·통화정책·신용 및 기업 자금조달) · 악화 중인 원인 통화정책 및 긴축·유동성 부족·신용 및 기업 자금조달 부담",
+  "directionReason": "엇갈림(개선 물가·경기·고용·금융시장 위험 / 악화 유동성·통화정책) · 악화 중인 원인 통화정책 및 긴축·유동성 부족·신용 및 기업 자금조달 부담",
   "trend": "반등",
   "trendReason": "1개월 상승 · 50·200일선 중 아래 있음",
   "divergences": [
    {
     "id": "macro-down-price-up",
     "label": "매크로 악화·주가 상승",
-    "text": "매크로 환경 비우호·방향 악화인데 주가 추세 반등 · 매크로 확인 없는 가격 반등"
+    "text": "매크로 환경 우호·방향 악화인데 주가 추세 반등 · 매크로 확인 없는 가격 반등"
    }
   ],
-  "stressSources": [
-   "신용 및 기업 자금조달 환경 부정"
-  ],
+  "stressSources": [],
   "areaDirections": {
    "유동성": "악화",
    "통화정책": "악화",
    "물가": "개선",
    "경기": "개선",
    "고용": "개선",
-   "신용 및 기업 자금조달": "악화",
+   "신용 및 기업 자금조달": "유지",
    "금융시장 위험": "개선"
   }
  },
@@ -244,9 +240,9 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-17",
-     "environment": "중립",
-     "direction": "유지"
+     "asOf": "2026-12-18",
+     "environment": "긍정",
+     "direction": "개선"
     },
     {
      "id": "z1NetIssuance",
@@ -467,18 +463,18 @@
    }
   },
   "신용 및 기업 자금조달": {
-   "state": "비우호",
-   "conflicted": false,
+   "state": "중립",
+   "conflicted": true,
    "groups": [
     "신용스프레드",
     "기업 자금조달",
     "주택금융"
    ],
-   "environment": "부정",
-   "environmentConflict": false,
-   "direction": "악화",
-   "directionConflict": false,
-   "speed": "악화 둔화",
+   "environment": "중립",
+   "environmentConflict": true,
+   "direction": "유지",
+   "directionConflict": true,
+   "speed": "미확인",
    "leading": false,
    "used": [
     {
@@ -489,9 +485,9 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-17",
-     "environment": "중립",
-     "direction": "유지"
+     "asOf": "2026-12-18",
+     "environment": "긍정",
+     "direction": "개선"
     },
     {
      "id": "z1NetIssuance",
@@ -507,7 +503,7 @@
     }
    ],
    "groupStates": {
-    "신용스프레드": "비우호",
+    "신용스프레드": "중립",
     "기업 자금조달": "판단 유보",
     "주택금융": "판단 유보"
    }
@@ -812,8 +808,8 @@
   },
   "신용스프레드": {
    "area": "신용 및 기업 자금조달",
-   "state": "비우호",
-   "conflicted": false,
+   "state": "중립",
+   "conflicted": true,
    "representatives": [
     "gz",
     "hyOas"
@@ -822,12 +818,12 @@
     "ebp"
    ],
    "note": "GZ·EBP·하이일드는 같은 신용 위험 가격",
-   "environment": "부정",
-   "environmentConflict": false,
-   "direction": "악화",
-   "directionConflict": false,
+   "environment": "중립",
+   "environmentConflict": true,
+   "direction": "유지",
+   "directionConflict": true,
    "directionProxy": false,
-   "speed": "악화 둔화",
+   "speed": "미확인",
    "leading": false,
    "used": [
     {
@@ -838,9 +834,9 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-17",
-     "environment": "중립",
-     "direction": "유지"
+     "asOf": "2026-12-18",
+     "environment": "긍정",
+     "direction": "개선"
     }
    ]
   },
@@ -1010,6 +1006,15 @@
     "source": "저장 판단 비교"
    },
    {
+    "id": "hyOas",
+    "label": "하이일드 스프레드(ICE BofA OAS)",
+    "area": "신용 및 기업 자금조달",
+    "asOf": "2026-12-18",
+    "role": "대표",
+    "basis": "2026-12-15 판단 악화 → 개선",
+    "source": "저장 판단 비교"
+   },
+   {
     "id": "fsi",
     "label": "OFR 금융 스트레스 지수",
     "area": "금융시장 위험",
@@ -1110,6 +1115,13 @@
    "asOf": "2026-11-01"
   },
   {
+   "id": "hyOas",
+   "label": "하이일드 스프레드(ICE BofA OAS)",
+   "area": "신용 및 기업 자금조달",
+   "text": "3.65%p · 1주 −15bp",
+   "asOf": "2026-12-18"
+  },
+  {
    "id": "fsi",
    "label": "OFR 금융 스트레스 지수",
    "area": "금융시장 위험",
@@ -1188,6 +1200,12 @@
  ],
  "conflicts": [
   {
+   "kind": "교차 검증",
+   "id": "treasury-corporate",
+   "title": "국채금리 × 회사채 스프레드 × 회사채 유통수익률",
+   "text": "스프레드 방향 엇갈림(GZ 상승·하이일드 하락)"
+  },
+  {
    "kind": "같은 그룹 안 상충",
    "id": "소비자물가",
    "title": "물가 · 소비자물가",
@@ -1198,6 +1216,12 @@
    "id": "에너지·원가",
    "title": "물가 · 에너지·원가",
    "text": "국제유가(WTI·브렌트) 우호 / ISM 가격지수 혼재"
+  },
+  {
+   "kind": "같은 그룹 안 상충",
+   "id": "신용스프레드",
+   "title": "신용 및 기업 자금조달 · 신용스프레드",
+   "text": "회사채 스프레드(GZ) 비우호 / 하이일드 스프레드(ICE BofA OAS) 우호"
   },
   {
    "kind": "지표 내부 혼재",
@@ -1215,7 +1239,7 @@
    "kind": "매크로·주가 괴리",
    "id": "macro-down-price-up",
    "title": "매크로 악화·주가 상승",
-   "text": "매크로 환경 비우호·방향 악화인데 주가 추세 반등 · 매크로 확인 없는 가격 반등"
+   "text": "매크로 환경 우호·방향 악화인데 주가 추세 반등 · 매크로 확인 없는 가격 반등"
   }
  ],
  "conditions": {
@@ -1250,7 +1274,7 @@
    },
    {
     "text": "신용 및 기업 자금조달 환경 부정 아님",
-    "met": false,
+    "met": true,
     "flags": [
      "creditNotBad"
     ]
@@ -1273,7 +1297,7 @@
    },
    {
     "text": "매크로 환경 비우호 아님",
-    "met": false,
+    "met": true,
     "flags": [
      "macroNotBad"
     ]
@@ -1329,13 +1353,13 @@
   "above200": false,
   "below50": true,
   "below200": true,
-  "macroGood": false,
-  "macroBad": true,
-  "macroNotBad": false,
+  "macroGood": true,
+  "macroBad": false,
+  "macroNotBad": true,
   "macroImproving": false,
   "macroWorsening": true,
   "macroNotWorsening": false,
-  "creditNotBad": false,
+  "creditNotBad": true,
   "riskNotBad": true,
   "noWorseningCause": false,
   "prevRecovery": true
@@ -1345,7 +1369,7 @@
    "id": "rates-growth-credit",
    "title": "금리 × 경기 × 신용스프레드",
    "status": "부분 확인",
-   "text": "10년물 보합 · 경기 우호 · 신용스프레드 비우호",
+   "text": "10년물 보합 · 경기 우호 · 신용스프레드 중립",
    "indicators": [
     "ust10y",
     "ism",
@@ -1394,8 +1418,8 @@
   {
    "id": "treasury-corporate",
    "title": "국채금리 × 회사채 스프레드 × 회사채 유통수익률",
-   "status": "부분 확인",
-   "text": "10년물 보합 · 스프레드 상승",
+   "status": "상충",
+   "text": "스프레드 방향 엇갈림(GZ 상승·하이일드 하락)",
    "indicators": [
     "ust10y",
     "gz",
@@ -3355,14 +3379,14 @@
    "unit": "%p",
    "area": "신용 및 기업 자금조달",
    "source": {
-    "label": "12.17 ICE BofA 하이일드 OAS(FRED) · 12.10 값",
+    "label": "12.18 ICE BofA 하이일드 OAS(FRED) · 12.11 값(FRED CSV)",
     "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
    },
    "current": {
-    "date": "2026-12-17",
-    "value": 3.71
+    "date": "2026-12-18",
+    "value": 3.65
    },
-   "asOf": "2026-12-17",
+   "asOf": "2026-12-18",
    "level": {
     "text": "비교 가능한 과거 자료 부족(보관 3개 미만)",
     "n": 1
@@ -3371,8 +3395,8 @@
     {
      "window": "1주",
      "baseDate": null,
-     "baseValue": 3.76,
-     "change": -5.0,
+     "baseValue": 3.8,
+     "change": -15.0,
      "unit": "bp"
     }
    ],
@@ -3380,18 +3404,18 @@
    "move": "하락",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 5,
+   "ageDays": 4,
    "status": "정상",
-   "impact": "중립",
+   "impact": "우호",
    "impactBasis": "규칙",
-   "basis": "3.71%p · 1주 −5bp — 1주 변화 −10bp 이하 우호, +10bp 이상 비우호",
-   "effective": "중립",
-   "environment": "중립",
+   "basis": "3.65%p · 1주 −15bp — 1주 변화 −10bp 이하 우호, +10bp 이상 비우호",
+   "effective": "우호",
+   "environment": "긍정",
    "environmentReason": "승인 점검표 판정",
-   "directionBasis": "1주 −5bp",
+   "directionBasis": "1주 −15bp",
    "speed": "미확인",
    "speedReason": "방향이 개선·악화가 아님",
-   "direction": "유지",
+   "direction": "개선",
    "directionReason": "승인 임계값 하이일드 1주 ±10bp",
    "turn": null,
    "leading": false
@@ -9917,9 +9941,9 @@
    "text": "헤드라인·근원 CPI 동반 재가속과 금리 인상 기대 강화가 함께 나타남 · 후보일 뿐 국면 판정·하락 확정 아님"
   },
   "recessionCheck": {
-   "state": "성장·신용 악화 동반",
+   "state": "성장·신용 악화 동반 없음",
    "text": "현재 물가 동반 둔화 조합이 아님 · 성장·신용 상태는 참고용",
-   "basis": "경기 환경 긍정·방향 개선 · 고용 환경 중립·방향 개선 · 신용 및 기업 자금조달 환경 부정·방향 악화 · 산업생산 2026-11 전월비 −0.1%(연준 G.17 · 보조)",
+   "basis": "경기 환경 긍정·방향 개선 · 고용 환경 중립·방향 개선 · 신용 및 기업 자금조달 환경 중립·방향 유지 · 산업생산 2026-11 전월비 −0.1%(연준 G.17 · 보조)",
    "applies": false
   },
   "summary": "2026-11 헤드라인 CPI 전월비 −0.1%·3개월 연율 +3.7%·전년비 +3.7% · 헤드라인·근원 동반 재가속 · 주거비 재가속 · 정제유 혼재 · IT 혼재 · 금리 기대 인상 기대 강화 → 하락 초기 신호 후보"
@@ -10536,7 +10560,7 @@
   {
    "key": "phase",
    "title": "현재 시장 국면",
-   "text": "반등 초기(단기 기술적 반등) · 매크로 환경 비우호 · 매크로 방향 악화 · 주가 추세 반등(나스닥(대리) 1주 +5.5%·1개월 +1.9%, 상승 가속) · 괴리: 매크로 악화·주가 상승",
+   "text": "반등 초기(단기 기술적 반등) · 매크로 환경 우호 · 매크로 방향 악화 · 주가 추세 반등(나스닥(대리) 1주 +5.5%·1개월 +1.9%, 상승 가속) · 괴리: 매크로 악화·주가 상승",
    "refs": [
     {
      "id": "nasdaq",
@@ -10598,7 +10622,7 @@
     },
     {
      "id": "hyOas",
-     "asOf": "2026-12-17"
+     "asOf": "2026-12-18"
     },
     {
      "id": "z1NetIssuance",
@@ -10613,8 +10637,12 @@
   {
    "key": "turns",
    "title": "새롭게 개선·악화된 지표",
-   "text": "새로 개선: OFR 금융 스트레스 지수 / 새로 악화: 미 국채 10년·10년 실질금리(TIPS)(대표 지표 · 보조 지표는 지표별 분석 참고) · 반등 선행 신호 후보 없음",
+   "text": "새로 개선: 하이일드 스프레드(ICE BofA OAS)·OFR 금융 스트레스 지수 / 새로 악화: 미 국채 10년·10년 실질금리(TIPS)(대표 지표 · 보조 지표는 지표별 분석 참고) · 반등 선행 신호 후보 없음",
    "refs": [
+    {
+     "id": "hyOas",
+     "asOf": "2026-12-18"
+    },
     {
      "id": "fsi",
      "asOf": "2026-12-17"
@@ -10632,13 +10660,13 @@
   {
    "key": "rebound",
    "title": "반등 확인 조건",
-   "text": "미충족 3개: 매크로 방향 악화 아님; 악화 중인 하락 원인 없음; 신용 및 기업 자금조달 환경 부정 아님 · 충족: 가격 모멘텀이 하락 가속·하락 유지에서 벗어남; 주가 반등 확인(1개월 상승 또는 50·200일선 회복); 금융시장 위험 환경 부정 아님",
+   "text": "미충족 2개: 매크로 방향 악화 아님; 악화 중인 하락 원인 없음 · 충족: 가격 모멘텀이 하락 가속·하락 유지에서 벗어남; 주가 반등 확인(1개월 상승 또는 50·200일선 회복); 신용 및 기업 자금조달 환경 부정 아님; 금융시장 위험 환경 부정 아님",
    "refs": []
   },
   {
    "key": "trend",
    "title": "추세 전환 확인 조건",
-   "text": "미충족 4개: 주가 추세 상승(50·200일선 위 · 1개월 상승); 매크로 환경 비우호 아님; 매크로 방향 개선; 악화 중인 하락 원인 없음 · 충족: 직전 국면이 반등 초기·바닥 탐색·하락 둔화(반등 뒤 확인)",
+   "text": "미충족 3개: 주가 추세 상승(50·200일선 위 · 1개월 상승); 매크로 방향 개선; 악화 중인 하락 원인 없음 · 충족: 매크로 환경 비우호 아님; 직전 국면이 반등 초기·바닥 탐색·하락 둔화(반등 뒤 확인)",
    "refs": []
   },
   {
@@ -10688,12 +10716,14 @@
    },
    "areasChanged": [
     "주가 추세 하락 → 반등",
+    "매크로 환경 비우호 → 우호",
     "통화정책 중립 → 부정",
     "고용 긍정 → 중립",
+    "신용 및 기업 자금조달 부정 → 중립",
     "금융시장 위험 중립 → 긍정",
     "주식시장 추세 및 밸류에이션 부정 → 중립"
    ],
-   "text": "국면 하락 심화 → 반등 초기 · 주가 추세 하락 → 반등 · 통화정책 중립 → 부정 · 고용 긍정 → 중립 · 금융시장 위험 중립 → 긍정 · 주식시장 추세 및 밸류에이션 부정 → 중립"
+   "text": "국면 하락 심화 → 반등 초기 · 주가 추세 하락 → 반등 · 매크로 환경 비우호 → 우호 · 통화정책 중립 → 부정 · 고용 긍정 → 중립 · 신용 및 기업 자금조달 부정 → 중립 · 금융시장 위험 중립 → 긍정 · 주식시장 추세 및 밸류에이션 부정 → 중립"
   },
   "month": {
    "window": "전월",
@@ -10702,12 +10732,12 @@
   },
   "note": "같은 규칙 버전의 저장 판단끼리만 비교"
  },
- "judgedAt": "2026-12-21T21:17:31Z",
+ "judgedAt": "2026-12-22T00:09:36Z",
  "inputs": {
   "credit": {
    "file": "us-credit/data.json",
-   "sha256": "36bf29333ce50f29",
-   "collectedAt": "2026-12-21T21:17:06Z"
+   "sha256": "554f56cef2d5f2b6",
+   "collectedAt": "2026-12-21T22:05:31Z"
   },
   "macro": {
    "file": "us-macro/data.json",
@@ -10716,8 +10746,8 @@
   },
   "equity": {
    "file": "us-equity/data.json",
-   "sha256": "8eda5b98bcd1bb55",
-   "collectedAt": "2026-12-21T00:11:04Z"
+   "sha256": "a7ed89a6664e8c7e",
+   "collectedAt": "2026-12-22T00:09:10Z"
   }
  }
 }

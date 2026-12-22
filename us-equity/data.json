@@ -24,7 +24,7 @@
   }
  ],
  "method": "수동 입력 · 공개 기사·시세 페이지에서 확인한 종가와 이동평균 위치(지수 시계열은 재배포하지 않음)",
- "updatedAt": "2026-12-21T00:11:04Z",
+ "updatedAt": "2026-12-22T00:09:10Z",
  "market": {
   "fedwatch": {
    "asOf": "2026-12-20",
@@ -61,18 +61,18 @@
    ]
   },
   "hyOas": {
-   "asOf": "2026-12-17",
-   "value": 3.71,
-   "weekAgoDate": "2026-12-10",
-   "weekAgo": 3.76,
+   "asOf": "2026-12-18",
+   "value": 3.65,
+   "weekAgoDate": "2026-12-11",
+   "weekAgo": 3.8,
    "sources": [
     {
-     "label": "12.17 ICE BofA 하이일드 OAS(FRED)",
+     "label": "12.18 ICE BofA 하이일드 OAS(FRED)",
      "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
     },
     {
-     "label": "12.10 값",
-     "url": "https://equibles.com/economicdata/bamlh0a0hym2"
+     "label": "12.11 값(FRED CSV)",
+     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2026-12-01"
     }
    ]
   },

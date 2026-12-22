@@ -26,8 +26,8 @@
   "movingAverages": {
    "above50": false,
    "above200": false,
-   "maDay": "2026-12-18",
-   "asOf": "2026-12-18"
+   "maDay": "2026-12-21",
+   "asOf": "2026-12-21"
   },
   "stressSources": []
  },
@@ -276,7 +276,7 @@
     },
     {
      "id": "vix",
-     "asOf": "2026-12-18",
+     "asOf": "2026-12-21",
      "environment": "긍정",
      "direction": "미확인"
     }
@@ -529,7 +529,7 @@
     },
     {
      "id": "vix",
-     "asOf": "2026-12-18",
+     "asOf": "2026-12-21",
      "environment": "긍정",
      "direction": "미확인"
     }
@@ -554,7 +554,7 @@
    "used": [
     {
      "id": "sp500",
-     "asOf": "2026-12-18",
+     "asOf": "2026-12-21",
      "environment": "부정",
      "direction": "미확인"
     },
@@ -916,7 +916,7 @@
     },
     {
      "id": "vix",
-     "asOf": "2026-12-18",
+     "asOf": "2026-12-21",
      "environment": "긍정",
      "direction": "미확인"
     }
@@ -944,7 +944,7 @@
    "used": [
     {
      "id": "sp500",
-     "asOf": "2026-12-18",
+     "asOf": "2026-12-21",
      "environment": "부정",
      "direction": "미확인"
     },
@@ -1132,8 +1132,8 @@
    "id": "vix",
    "label": "VIX",
    "area": "금융시장 위험",
-   "text": "VIX 17.39(기준 20·25)",
-   "asOf": "2026-12-18"
+   "text": "VIX 17.00(기준 20·25)",
+   "asOf": "2026-12-21"
   },
   {
    "id": "valuation",
@@ -1194,8 +1194,8 @@
    "id": "sp500",
    "label": "S&P 500 이평 위치",
    "area": "주식시장 추세 및 밸류에이션",
-   "text": "2026-12-18 기준 50일선 아래·200일선 아래(수기)",
-   "asOf": "2026-12-18"
+   "text": "2026-12-21 기준 50일선 아래·200일선 아래",
+   "asOf": "2026-12-21"
   }
  ],
  "conflicts": [
@@ -3572,14 +3572,14 @@
    "unit": "지수",
    "area": "금융시장 위험",
    "source": {
-    "label": "12.18 VIX 종가 · 12.18 VIX 종가(교차 확인)",
-    "url": "https://www.cnbc.com/quotes/.VIX"
+    "label": "VIX 종가(Yahoo Finance)",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/history/"
    },
    "current": {
-    "date": "2026-12-18",
-    "value": 17.39
+    "date": "2026-12-21",
+    "value": 17.0
    },
-   "asOf": "2026-12-18",
+   "asOf": "2026-12-21",
    "level": {
     "text": "비교 가능한 과거 자료 부족(보관 3개 미만)",
     "n": 1
@@ -3589,11 +3589,11 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 4,
+   "ageDays": 1,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
-   "basis": "VIX 17.39(기준 20·25) — 20 미만 우호, 25 초과 비우호",
+   "basis": "VIX 17.00(기준 20·25) — 20 미만 우호, 25 초과 비우호",
    "effective": "우호",
    "environment": "긍정",
    "environmentReason": "승인 점검표 판정",
@@ -3616,36 +3616,36 @@
    "area": "주식시장 추세 및 밸류에이션",
    "caveat": "Yahoo 차트 응답 · 이용 조건 확인 필요 · 시계열은 하루 값 기록이 쌓인 만큼만",
    "source": {
-    "label": "S&P 500 수기 입력(공개 기사·시세 페이지 확인)",
-    "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
+    "label": "S&P 500 종가·이동평균 계산(Yahoo Finance)",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/history/"
    },
    "current": {
-    "date": "2026-12-18",
-    "value": 7301.33
+    "date": "2026-12-21",
+    "value": 7349.16
    },
-   "asOf": "2026-12-18",
+   "asOf": "2026-12-21",
    "level": {
-    "n": 3,
+    "n": 4,
     "from": "2026-12-10",
-    "to": "2026-12-18",
-    "percentile": 83,
+    "to": "2026-12-21",
+    "percentile": 88,
     "high": {
-     "date": "2026-12-18",
-     "value": 7301.33
+     "date": "2026-12-21",
+     "value": 7349.16
     },
     "low": {
      "date": "2026-12-10",
      "value": 7046.57
     },
-    "mean": 7181.5,
-    "text": "보관 3개(2026-12-10~2026-12-18) 중 하위 83% 위치 · 고점 7301.33(2026-12-18) · 저점 7046.57(2026-12-10)"
+    "mean": 7223.415,
+    "text": "보관 4개(2026-12-10~2026-12-21) 중 하위 88% 위치 · 고점 7349.16(2026-12-21) · 저점 7046.57(2026-12-10)"
    },
    "changes": [
     {
      "window": "1주",
      "baseDate": "2026-12-10",
      "baseValue": 7046.57,
-     "change": 3.62,
+     "change": 4.29,
      "unit": "%"
     },
     {
@@ -3663,11 +3663,11 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 4,
+   "ageDays": 1,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
-   "basis": "2026-12-18 기준 50일선 아래·200일선 아래(수기) — 50일·200일선 모두 위 우호, 모두 아래 비우호, 그 밖 혼재",
+   "basis": "2026-12-21 기준 50일선 아래·200일선 아래 — 50일·200일선 모두 위 우호, 모두 아래 비우호, 그 밖 혼재",
    "effective": "비우호",
    "environment": "부정",
    "environmentReason": "승인 점검표 판정",
@@ -10732,7 +10732,7 @@
   },
   "note": "같은 규칙 버전의 저장 판단끼리만 비교"
  },
- "judgedAt": "2026-12-22T00:09:36Z",
+ "judgedAt": "2026-12-22T02:12:22Z",
  "inputs": {
   "credit": {
    "file": "us-credit/data.json",
@@ -10746,8 +10746,8 @@
   },
   "equity": {
    "file": "us-equity/data.json",
-   "sha256": "a7ed89a6664e8c7e",
-   "collectedAt": "2026-12-22T00:09:10Z"
+   "sha256": "5a872bc89bfb5df1",
+   "collectedAt": "2026-12-22T02:11:46Z"
   }
  }
 }

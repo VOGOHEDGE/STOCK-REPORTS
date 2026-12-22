@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "index": "S&P 500",
-  "day": "2026-12-21",
-  "close": 7349.16,
-  "changePct": 0.66,
-  "maDay": "2026-12-21",
-  "ma50": 7429.77,
-  "ma200": 7382.46,
+  "day": "2026-12-22",
+  "close": 7318.07,
+  "changePct": -0.42,
+  "maDay": "2026-12-22",
+  "ma50": 7419.99,
+  "ma200": 7385.07,
   "below50": true,
   "below200": true,
   "sources": [
@@ -16,7 +16,7 @@
     }
   ],
   "method": "자동 수집 · Yahoo Finance 차트 응답의 정규장 종가와 그 종가로 계산한 50일·200일 이동평균(지수 시계열은 저장하지 않음)",
-  "updatedAt": "2026-12-22T23:50:06Z",
+  "updatedAt": "2026-12-22T23:54:45Z",
   "market": {
     "fedwatch": {
       "asOf": "2026-12-22",
@@ -42,9 +42,9 @@
       ]
     },
     "vix": {
-      "asOf": "2026-12-21",
-      "close": 17.0,
-      "changePct": -2.24,
+      "asOf": "2026-12-22",
+      "close": 17.35,
+      "changePct": 2.06,
       "auto": true,
       "sources": [
         {
@@ -110,6 +110,13 @@
       "day": "2026-12-21",
       "close": 7349.16,
       "changePct": 0.66,
+      "below50": true,
+      "below200": true
+    },
+    {
+      "day": "2026-12-22",
+      "close": 7318.07,
+      "changePct": -0.42,
       "below50": true,
       "below200": true
     }

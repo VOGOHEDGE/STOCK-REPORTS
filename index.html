@@ -356,9 +356,8 @@ summary { cursor:pointer; color:var(--link); font-weight:700 }
 html { scroll-padding-top:var(--header-h) }
 .research-header { position:sticky; top:0; z-index:50; border-bottom:1px solid var(--line); background:#161b2a }
 @media print { .research-header { position:static } }
-/* 가로 스크롤 틀 없이 화면에 바로 붙는 표 머리글 */
-:is(.krm-table,.sector-heat,.flow-mini,.kr-cross-card table) > thead { top:var(--header-h) }
-.research-table-wrap table > thead { top:0 }
+/* 가로 스크롤 틀 없이 화면에 바로 붙는 표 머리글. 배경이 투명한 표(krm-table·sector-heat·flow-mini)는 행과 겹쳐 보이므로 top:0인 채 상단 메뉴 뒤로 숨긴다. */
+.kr-cross-card table > thead { top:var(--header-h) }
 .research-header-inner { max-width:1190px; margin:auto; padding:10px clamp(16px,4vw,48px); display:flex; align-items:center; gap:clamp(12px,3vw,32px); flex-wrap:wrap }
 .research-brand { color:var(--text); font-weight:800; font-size:.94rem; letter-spacing:.08em; white-space:nowrap; text-decoration:none; border-radius:4px }
 .research-brand:hover { color:var(--link) }

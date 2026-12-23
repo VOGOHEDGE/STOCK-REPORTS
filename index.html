@@ -118,11 +118,12 @@ summary { cursor:pointer; color:var(--link); font-weight:700 }
 .report-price-label { color:var(--muted); font-size:.88rem; font-weight:600 }
 .report-reasons { margin:0; padding-inline-start:1.25rem }
 .report-reasons li::marker,.report-bullets li::marker { color:var(--violet) }
-.report-outline { position:sticky; top:0; z-index:6; display:flex; flex-wrap:nowrap; gap:7px; overflow-x:auto; padding:10px 0; margin:10px 0 16px; background:var(--panel); border-block:1px solid var(--line) }
+.report-outline { position:sticky; top:var(--header-h); z-index:6; display:flex; flex-wrap:nowrap; gap:7px; overflow-x:auto; padding:10px 0; margin:10px 0 16px; background:var(--panel); border-block:1px solid var(--line) }
 .report-outline button { flex:0 0 auto; border:1px solid var(--line); border-radius:999px; background:var(--raised); color:var(--text); font:inherit; font-size:.84rem; cursor:pointer }
 .report-outline button:hover { border-color:var(--violet); color:var(--violet) }
 .report-bullets { display:grid; gap:8px; margin:8px 0 20px; padding-inline-start:1.4rem }
-#report > :is(h2,h3,h4) { scroll-margin-top:4.6rem; margin-top:30px }
+#report :is(h2,h3,h4,summary) { scroll-margin-top:4.8rem }
+#report > :is(h2,h3,h4) { margin-top:30px }
 #report > :is(h2,h3) { padding-bottom:8px; border-bottom:1px solid var(--line) }
 
 .quarter-chart { margin:16px 0; padding:clamp(12px,2vw,18px); border:1px solid var(--line); border-radius:15px; background:var(--raised) }
@@ -250,7 +251,7 @@ summary { cursor:pointer; color:var(--link); font-weight:700 }
 .fcf-example { max-width:440px; font-size:.85em }
 .chart-guide,.chart-tooltip { position:fixed; pointer-events:none; z-index:20 }
 .chart-guide { border-left:1px dashed #cbd5e1 }
-.chart-tooltip { z-index:21; box-sizing:border-box; width:max-content; max-width:min(340px,calc(100vw - 16px)); max-height:calc(100vh - 16px); overflow:auto; background:#0d1424; border:1px solid #65779a; color:#f0f3ff; border-radius:10px; padding:9px 12px; box-shadow:0 5px 18px #0009; font-size:.82rem; line-height:1.45; overflow-wrap:anywhere; white-space:normal }
+.chart-tooltip { z-index:60; box-sizing:border-box; width:max-content; max-width:min(340px,calc(100vw - 16px)); max-height:calc(100vh - 16px); overflow:auto; background:#0d1424; border:1px solid #65779a; color:#f0f3ff; border-radius:10px; padding:9px 12px; box-shadow:0 5px 18px #0009; font-size:.82rem; line-height:1.45; overflow-wrap:anywhere; white-space:normal }
 .chart-tooltip[hidden],.chart-guide[hidden] { display:none }
 .chart-tooltip dl { display:grid; grid-template-columns:minmax(0,auto) minmax(0,auto); gap:4px 12px; margin:6px 0 0 }
 .chart-tooltip dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; font-weight:700 }
@@ -350,7 +351,14 @@ summary { cursor:pointer; color:var(--link); font-weight:700 }
     .history-bookmark[aria-current=true] { min-width:77px }
 }
 
-.research-header { border-bottom:1px solid var(--line); background:#161b2a }
+/* 상단 메뉴 고정: --header-h는 머리글 실제 높이(머리글 바로 뒤 스크립트가 잰다). 화면 기준으로 붙는 목차·탭과 이동 위치는 이 값만큼 내린다. */
+:root { --header-h:58px }
+html { scroll-padding-top:var(--header-h) }
+.research-header { position:sticky; top:0; z-index:50; border-bottom:1px solid var(--line); background:#161b2a }
+@media print { .research-header { position:static } }
+/* 가로 스크롤 틀 없이 화면에 바로 붙는 표 머리글 */
+:is(.krm-table,.sector-heat,.flow-mini,.kr-cross-card table) > thead { top:var(--header-h) }
+.research-table-wrap table > thead { top:0 }
 .research-header-inner { max-width:1190px; margin:auto; padding:10px clamp(16px,4vw,48px); display:flex; align-items:center; gap:clamp(12px,3vw,32px); flex-wrap:wrap }
 .research-brand { color:var(--text); font-weight:800; font-size:.94rem; letter-spacing:.08em; white-space:nowrap; text-decoration:none; border-radius:4px }
 .research-brand:hover { color:var(--link) }
@@ -984,7 +992,7 @@ main:has(#market-view:not([hidden])) { max-width:1440px; padding-block:22px 48px
 .ind-figure { margin:16px 0 } .ind-figure-frame { overflow-x:auto } .ind-figure svg { display:block; width:100%; min-width:560px; max-width:860px; margin-inline:auto }
 
 .ind-book { display:grid; grid-template-columns:200px minmax(0,1fr); gap:34px; align-items:start }
-.ind-toc { position:sticky; top:14px; display:grid; gap:2px; max-height:calc(100vh - 28px); overflow:auto }
+.ind-toc { position:sticky; top:calc(var(--header-h) + 14px); display:grid; gap:2px; max-height:calc(100vh - 28px - var(--header-h)); overflow:auto }
 .ind-toc a { padding:7px 10px; color:var(--muted); font-size:.87rem; line-height:1.4; text-decoration:none; border-left:3px solid #33425e }
 .ind-toc a[aria-current=true] { color:var(--text); font-weight:700; background:#2b2650; border-color:var(--violet) }
 .ind-pages > section { padding:26px 0 14px; border-top:1px solid var(--line); scroll-margin-top:8px } .ind-pages > section:first-of-type { border-top:0; padding-top:4px }
@@ -1018,7 +1026,7 @@ main:has(#market-view:not([hidden])) { max-width:1440px; padding-block:22px 48px
 .ind-answers dt { margin-top:10px; font-weight:700 } .ind-answers dd { margin:2px 0 0; color:#cdd5e6 }
 @media (max-width:900px) {
     .ind-book { grid-template-columns:minmax(0,1fr); gap:12px }
-    .ind-toc { z-index:5; top:0; display:flex; gap:0; padding:4px 0; background:var(--bg) } .ind-toc a { flex:none; padding:6px 10px; border-left:0; border-bottom:3px solid #33425e }
+    .ind-toc { z-index:5; top:var(--header-h); display:flex; gap:0; padding:4px 0; background:var(--bg) } .ind-toc a { flex:none; padding:6px 10px; border-left:0; border-bottom:3px solid #33425e }
     .ind-pages > section { scroll-margin-top:52px }
     .ind-verdict,.ind-charts { grid-template-columns:minmax(0,1fr) }
     .ind-axes { grid-template-columns:repeat(3,minmax(0,1fr)) } .ind-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
@@ -1227,7 +1235,7 @@ main:has(#market-view:not([hidden])) { max-width:1440px; padding-block:22px 48px
 .st-gauge-dir { font-size:.78rem; color:#c9d3e6; font-weight:600 }
 .st-gauge-why { font-size:.82rem; line-height:1.45; color:#aeb8cc }
 .st-section { margin-top:34px }
-.st-toc { position:sticky; top:0; z-index:5; padding:6px 0; background:var(--bg,#0f1729); border-bottom:1px solid #22304b }
+.st-toc { position:sticky; top:var(--header-h); z-index:5; padding:6px 0; background:var(--bg,#0f1729); border-bottom:1px solid #22304b }
 .st-lead { margin:0 0 10px; font-size:1.02rem; font-weight:600 }
 .st-badge { display:inline-block; margin-inline:6px 0; padding:0 7px; font-size:.76rem; font-weight:700; line-height:1.6; border:1px solid currentColor; border-radius:4px; white-space:nowrap; vertical-align:1px }
 .st-badge.st-muted,.st-muted { color:#98a3b9 }
@@ -1267,7 +1275,7 @@ main:has(#market-view:not([hidden])) { max-width:1440px; padding-block:22px 48px
 .ind-table td.st-stage.st-unknown { color:#7c879c }
 .ind-table td.st-stuck { box-shadow:inset 0 -3px 0 #f5d060 }
 .st-earn-note { min-height:1.5em; font-size:.9rem }
-.st-tabs { position:sticky; top:38px; z-index:4; display:flex; flex-wrap:wrap; gap:2px; margin:6px 0 14px; background:var(--bg,#0f1729); border-bottom:1px solid var(--line) }
+.st-tabs { position:sticky; top:calc(var(--header-h) + 38px); z-index:4; display:flex; flex-wrap:wrap; gap:2px; margin:6px 0 14px; background:var(--bg,#0f1729); border-bottom:1px solid var(--line) }
 .st-tabs button { padding:9px 14px; color:var(--muted); font:inherit; font-size:.95rem; font-weight:700; background:none; border:0; border-bottom:3px solid transparent; margin-bottom:-1px; cursor:pointer }
 .st-tabs button small { margin-right:6px; font-size:.75rem; color:#7c879c }
 .st-tabs button[aria-selected=true] { color:var(--text); border-color:var(--violet) }
@@ -1296,7 +1304,7 @@ main:has(#market-view:not([hidden])) { max-width:1440px; padding-block:22px 48px
   .st-gauges { grid-template-columns:repeat(2,minmax(0,1fr)) } .st-gauge { border-right:0; border-bottom:1px solid #2a3751 } .st-gauge:nth-child(odd) { border-right:1px solid #2a3751 }
   .st-two,.st-missed,.st-conditions,.st-final-grid { grid-template-columns:minmax(0,1fr) }
   .st-qa,.st-detail-list { grid-template-columns:minmax(0,1fr) } .st-detail-list { margin-left:0 } .st-qa dd { margin-bottom:6px }
-  .st-tabs { top:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none } .st-tabs button { flex:none; padding:8px 10px }
+  .st-tabs { top:var(--header-h); flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none } .st-tabs button { flex:none; padding:8px 10px }
   .st-toc { position:static }
   .st-number { font-size:1.35rem }
 }
@@ -1879,13 +1887,7 @@ button.pf-kpi { cursor:pointer } button.pf-kpi:hover,button.pf-kpi[aria-pressed=
 .theme-toggle .icon-moon { display:none }
 html[data-theme=light] .theme-toggle .icon-sun { display:none }
 html[data-theme=light] .theme-toggle .icon-moon { display:block }
-.theme-float { position:fixed; z-index:10; top:12px; right:16px; margin:0; background:var(--panel); box-shadow:0 2px 10px rgba(0,0,0,.3) }
-.theme-float[hidden] { display:none }
-/* 본문이 화면 폭을 채우면 위쪽 고정 목차·탭을 가리지 않게 그 아래에 둔다. */
-@media(max-width:1300px) { .theme-float { top:92px; right:10px } }
-@media print { .theme-float { display:none } }
 @media(max-width:620px) {
-    .theme-toggle.theme-float { position:fixed; top:92px; right:8px }
     .research-header-inner { padding-right:calc(clamp(16px,4vw,48px) + 44px) }
     .theme-toggle { position:absolute; top:8px; right:clamp(16px,4vw,48px); width:34px; height:34px }
 }
@@ -2075,12 +2077,6 @@ document.addEventListener("DOMContentLoaded",()=>{
     const btn=document.getElementById("theme-toggle");
     if(btn){
         btn.addEventListener("click",toggle);
-        // 머리글 버튼이 화면 밖으로 나가면 우측 상단에 같은 버튼을 띄운다. 본문 흐름 밖(fixed)이라 배치·스크롤에 영향이 없다.
-        if(window.IntersectionObserver){
-            const float=btn.cloneNode(true); float.removeAttribute("id"); float.classList.add("theme-float"); float.hidden=true;
-            float.addEventListener("click",toggle); document.body.append(float);
-            new IntersectionObserver(list=>{ float.hidden=list[list.length-1].isIntersecting; }).observe(btn);
-        }
         apply(light()?"light":"dark");
     }
     if(light()) fixTree(document.body,true);
@@ -2088,6 +2084,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 })();
 </script>
 <header class="research-header"><div class="research-header-inner"><a id="research-home" class="research-brand" href="" aria-label="STOCK REPORTS 홈">STOCK REPORTS</a><nav id="research-categories" class="research-categories" aria-label="리서치 분류"></nav><button id="theme-toggle" class="theme-toggle" type="button" aria-label="라이트 모드로 전환" title="라이트 모드로 전환" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button></div></header>
+<script>(()=>{ const head=document.querySelector(".research-header"), set=()=>document.documentElement.style.setProperty("--header-h",head.offsetHeight+"px"); set(); document.addEventListener("DOMContentLoaded",set); if(window.ResizeObserver) new ResizeObserver(set).observe(head,{box:"border-box"}); })();</script>
 <main id="dashboard" class="dashboard view-home">
 <section id="landing" class="landing" aria-labelledby="landing-title" hidden>
 <header class="home-head"><h1 id="landing-title">오늘의 시장</h1><time id="home-date"></time></header>
@@ -10106,7 +10103,7 @@ function renderIndustryBasics(body,data) {
     const links=[...toc.children], sections=report.sections.map(section=>byId(`ind-${section.id}`));
     const mark=()=>{
         if(!layout.isConnected) return window.removeEventListener("scroll",mark);
-        const at=Math.max(0,sections.findLastIndex(section=>section.getBoundingClientRect().top<160));
+        const at=Math.max(0,sections.findLastIndex(section=>section.getBoundingClientRect().top<160+document.querySelector(".research-header").offsetHeight));
         links.forEach((link,index)=>link.setAttribute("aria-current",String(index===at)));
     };
     window.addEventListener("scroll",mark,{passive:true});

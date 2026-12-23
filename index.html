@@ -1879,7 +1879,13 @@ button.pf-kpi { cursor:pointer } button.pf-kpi:hover,button.pf-kpi[aria-pressed=
 .theme-toggle .icon-moon { display:none }
 html[data-theme=light] .theme-toggle .icon-sun { display:none }
 html[data-theme=light] .theme-toggle .icon-moon { display:block }
+.theme-float { position:fixed; z-index:10; top:12px; right:16px; margin:0; background:var(--panel); box-shadow:0 2px 10px rgba(0,0,0,.3) }
+.theme-float[hidden] { display:none }
+/* 본문이 화면 폭을 채우면 위쪽 고정 목차·탭을 가리지 않게 그 아래에 둔다. */
+@media(max-width:1300px) { .theme-float { top:92px; right:10px } }
+@media print { .theme-float { display:none } }
 @media(max-width:620px) {
+    .theme-toggle.theme-float { position:fixed; top:92px; right:8px }
     .research-header-inner { padding-right:calc(clamp(16px,4vw,48px) + 44px) }
     .theme-toggle { position:absolute; top:8px; right:clamp(16px,4vw,48px); width:34px; height:34px }
 }
@@ -2048,8 +2054,7 @@ function apply(theme){
     if(theme==="light"){ if(!sheet) buildSheet(); sheet.disabled=false; sheet.media=""; }
     else if(sheet){ sheet.disabled=true; sheet.media="not all"; }
     observe(theme==="light");
-    const btn=document.getElementById("theme-toggle");
-    if(btn){ const next=theme==="light"?"다크":"라이트"; btn.setAttribute("aria-label",next+" 모드로 전환"); btn.title=next+" 모드로 전환"; btn.setAttribute("aria-pressed",String(theme==="light")); }
+    for(const btn of document.querySelectorAll(".theme-toggle")){ const next=theme==="light"?"다크":"라이트"; btn.setAttribute("aria-label",next+" 모드로 전환"); btn.title=next+" 모드로 전환"; btn.setAttribute("aria-pressed",String(theme==="light")); }
 }
 function toggle(){
     const theme=light()?"dark":"light";
@@ -2068,7 +2073,16 @@ window.stockTheme={toggle,apply,mapColor};
 if(light()) apply("light");
 document.addEventListener("DOMContentLoaded",()=>{
     const btn=document.getElementById("theme-toggle");
-    if(btn){ btn.addEventListener("click",toggle); apply(light()?"light":"dark"); }
+    if(btn){
+        btn.addEventListener("click",toggle);
+        // 머리글 버튼이 화면 밖으로 나가면 우측 상단에 같은 버튼을 띄운다. 본문 흐름 밖(fixed)이라 배치·스크롤에 영향이 없다.
+        if(window.IntersectionObserver){
+            const float=btn.cloneNode(true); float.removeAttribute("id"); float.classList.add("theme-float"); float.hidden=true;
+            float.addEventListener("click",toggle); document.body.append(float);
+            new IntersectionObserver(list=>{ float.hidden=list[list.length-1].isIntersecting; }).observe(btn);
+        }
+        apply(light()?"light":"dark");
+    }
     if(light()) fixTree(document.body,true);
 });
 })();

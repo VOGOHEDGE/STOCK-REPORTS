@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "run": {
-  "at": "2026-12-23T03:18:36Z"
+  "at": "2026-12-24T03:14:05Z"
  },
  "sources": {
   "sec": {
    "status": "ok",
-   "lastSuccessAt": "2026-12-23T03:18:36Z"
+   "lastSuccessAt": "2026-12-24T03:14:05Z"
   },
   "dart": {
    "status": "unconfigured"
@@ -237,8 +237,8 @@
    },
    "status": "updated",
    "label": "공시 자료 확인",
-   "checkedAt": "2026-12-23T03:18:36Z",
-   "lastSuccessAt": "2026-12-23T03:18:36Z"
+   "checkedAt": "2026-12-24T03:14:05Z",
+   "lastSuccessAt": "2026-12-24T03:14:05Z"
   },
   "FLNC": {
    "market": "US",
@@ -317,8 +317,8 @@
    },
    "status": "updated",
    "label": "공시 자료 확인",
-   "checkedAt": "2026-12-23T03:18:36Z",
-   "lastSuccessAt": "2026-12-23T03:18:36Z"
+   "checkedAt": "2026-12-24T03:14:05Z",
+   "lastSuccessAt": "2026-12-24T03:14:05Z"
   },
   "NVDA": {
    "market": "US",
@@ -548,8 +548,8 @@
    },
    "status": "updated",
    "label": "공시 자료 확인",
-   "checkedAt": "2026-12-23T03:18:36Z",
-   "lastSuccessAt": "2026-12-23T03:18:36Z"
+   "checkedAt": "2026-12-24T03:14:05Z",
+   "lastSuccessAt": "2026-12-24T03:14:05Z"
   },
   "TSLA": {
    "market": "US",
@@ -634,8 +634,8 @@
    },
    "status": "updated",
    "label": "공시 자료 확인",
-   "checkedAt": "2026-12-23T03:18:36Z",
-   "lastSuccessAt": "2026-12-23T03:18:36Z"
+   "checkedAt": "2026-12-24T03:14:05Z",
+   "lastSuccessAt": "2026-12-24T03:14:05Z"
   },
   "ULTA": {
    "market": "US",
@@ -847,8 +847,8 @@
    },
    "status": "updated",
    "label": "공시 자료 확인",
-   "checkedAt": "2026-12-23T03:18:36Z",
-   "lastSuccessAt": "2026-12-23T03:18:36Z"
+   "checkedAt": "2026-12-24T03:14:05Z",
+   "lastSuccessAt": "2026-12-24T03:14:05Z"
   }
  },
  "notice": "공시 확정 실적·주주환원 원값. 컨센서스·자체 전망 아님."

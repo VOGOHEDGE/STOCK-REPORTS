@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-24T23:30:49Z",
+  "checkedAt": "2026-12-25T00:00:44Z",
   "lastNewRelease": {
     "id": "cpi:2026-11",
     "releasedAt": "2026-12-10T08:30:00-05:00",
@@ -18,46 +18,46 @@
   },
   "sources": {
     "calendar": {
-      "lastAttemptAt": "2026-12-24T23:30:49Z",
+      "lastAttemptAt": "2026-12-25T00:00:44Z",
       "status": "no-new",
       "label": "새 발표 없음",
       "message": "연준 일정표 확인",
-      "lastSuccessAt": "2026-12-24T23:30:49Z"
+      "lastSuccessAt": "2026-12-25T00:00:44Z"
     },
     "cpi": {
-      "lastAttemptAt": "2026-12-24T23:30:49Z",
+      "lastAttemptAt": "2026-12-25T00:00:44Z",
       "status": "no-new",
       "label": "새 발표 없음",
       "message": "새 발표 없음",
-      "lastSuccessAt": "2026-12-24T23:30:49Z"
+      "lastSuccessAt": "2026-12-25T00:00:44Z"
     },
     "ism": {
-      "lastAttemptAt": "2026-12-24T23:30:49Z",
+      "lastAttemptAt": "2026-12-25T00:00:44Z",
       "status": "no-new",
       "label": "새 발표 없음",
       "message": "새 발표 없음",
-      "lastSuccessAt": "2026-12-24T23:30:49Z"
+      "lastSuccessAt": "2026-12-25T00:00:44Z"
     },
     "fomc": {
-      "lastAttemptAt": "2026-12-24T23:30:49Z",
+      "lastAttemptAt": "2026-12-25T00:00:44Z",
       "status": "no-new",
       "label": "새 발표 없음",
       "message": "새 발표 없음",
-      "lastSuccessAt": "2026-12-24T23:30:49Z"
+      "lastSuccessAt": "2026-12-25T00:00:44Z"
     },
     "speeches": {
-      "lastAttemptAt": "2026-12-24T23:30:49Z",
+      "lastAttemptAt": "2026-12-25T00:00:44Z",
       "status": "no-new",
       "label": "새 발표 없음",
       "message": "새 연설 없음",
-      "lastSuccessAt": "2026-12-24T23:30:49Z"
+      "lastSuccessAt": "2026-12-25T00:00:44Z"
     },
     "prices": {
-      "lastAttemptAt": "2026-12-24T23:30:49Z",
-      "status": "updated",
-      "label": "새 발표 반영",
-      "message": "확정 종가 반영",
-      "lastSuccessAt": "2026-12-24T23:30:49Z"
+      "lastAttemptAt": "2026-12-25T00:00:44Z",
+      "status": "no-new",
+      "label": "새 발표 없음",
+      "message": "새 확정 종가 없음(휴장 또는 장 마감 전)",
+      "lastSuccessAt": "2026-12-25T00:00:44Z"
     }
   },
   "current": {
@@ -810,7 +810,7 @@
       "period": "2026-12",
       "meeting": null,
       "text": "ISM 신규 주문 50 위 유지",
-      "evaluatedAt": "2026-12-24T23:30:49Z",
+      "evaluatedAt": "2026-12-25T00:00:44Z",
       "status": "pending",
       "label": "발표 대기",
       "detail": null,
@@ -823,7 +823,7 @@
       "period": "2026-12",
       "meeting": null,
       "text": "ISM 투입가격이 직전 70.2보다 하락",
-      "evaluatedAt": "2026-12-24T23:30:49Z",
+      "evaluatedAt": "2026-12-25T00:00:44Z",
       "status": "pending",
       "label": "발표 대기",
       "detail": null,
@@ -836,7 +836,7 @@
       "period": "2026-12",
       "meeting": null,
       "text": "전체 고객 재고와 컴퓨터·전자 업종 고객 재고 코멘트 확인",
-      "evaluatedAt": "2026-12-24T23:30:49Z",
+      "evaluatedAt": "2026-12-25T00:00:44Z",
       "status": "pending",
       "label": "발표 대기",
       "detail": null,
@@ -849,7 +849,7 @@
       "period": "2026-12",
       "meeting": null,
       "text": "근원 CPI 전월비 +0.2% 이하 유지",
-      "evaluatedAt": "2026-12-24T23:30:49Z",
+      "evaluatedAt": "2026-12-25T00:00:44Z",
       "status": "pending",
       "label": "발표 대기",
       "detail": null,
@@ -862,7 +862,7 @@
       "period": "2026-12",
       "meeting": null,
       "text": "주거비 전월비가 직전 +0.4%보다 둔화",
-      "evaluatedAt": "2026-12-24T23:30:49Z",
+      "evaluatedAt": "2026-12-25T00:00:44Z",
       "status": "pending",
       "label": "발표 대기",
       "detail": null,
@@ -875,7 +875,7 @@
       "period": "2026-12",
       "meeting": null,
       "text": "근원 CPI 전월비 +0.3% 이상이면 둔화 판단 재검토",
-      "evaluatedAt": "2026-12-24T23:30:49Z",
+      "evaluatedAt": "2026-12-25T00:00:44Z",
       "status": "pending",
       "label": "발표 대기",
       "detail": null,
@@ -888,7 +888,7 @@
       "period": null,
       "meeting": "2027-01-27",
       "text": "FOMC 금리 결정에서 추가 인상 없음",
-      "evaluatedAt": "2026-12-24T23:30:49Z",
+      "evaluatedAt": "2026-12-25T00:00:44Z",
       "status": "pending",
       "label": "발표 대기",
       "detail": null,
@@ -901,7 +901,7 @@
       "period": null,
       "meeting": "2027-01-27",
       "text": "성명·기자회견에서 물가 둔화가 여러 품목으로 퍼졌다고 평가하는지 확인",
-      "evaluatedAt": "2026-12-24T23:30:49Z",
+      "evaluatedAt": "2026-12-25T00:00:44Z",
       "status": "pending",
       "label": "발표 대기",
       "detail": null,
@@ -960,7 +960,7 @@
     }
   ],
   "run": {
-    "at": "2026-12-24T23:30:49Z",
+    "at": "2026-12-25T00:00:44Z",
     "mode": "full",
     "due": [
       "cpi",

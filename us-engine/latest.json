@@ -278,7 +278,7 @@
    "indicators": [
     {
      "id": "fsi",
-     "asOf": "2026-12-22",
+     "asOf": "2026-12-23",
      "environment": "긍정",
      "direction": "개선"
     },
@@ -531,7 +531,7 @@
    "used": [
     {
      "id": "fsi",
-     "asOf": "2026-12-22",
+     "asOf": "2026-12-23",
      "environment": "긍정",
      "direction": "개선"
     },
@@ -918,7 +918,7 @@
    "used": [
     {
      "id": "fsi",
-     "asOf": "2026-12-22",
+     "asOf": "2026-12-23",
      "environment": "긍정",
      "direction": "개선"
     },
@@ -1017,7 +1017,7 @@
     "id": "fsi",
     "label": "OFR 금융 스트레스 지수",
     "area": "금융시장 위험",
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "role": "대표",
     "basis": "2026-12-19 판단 유지 → 개선",
     "source": "저장 판단 비교"
@@ -1097,8 +1097,8 @@
    "id": "fsi",
    "label": "OFR 금융 스트레스 지수",
    "area": "금융시장 위험",
-   "text": "-2.15(0=평균) · 20거래일 −1.00",
-   "asOf": "2026-12-22"
+   "text": "-2.25(0=평균) · 20거래일 −1.46",
+   "asOf": "2026-12-23"
   },
   {
    "id": "vix",
@@ -1613,10 +1613,10 @@
     "url": "https://www.financialresearch.gov/financial-stress-index/"
    },
    "current": {
-    "date": "2026-12-22",
-    "value": -0.145
+    "date": "2026-12-23",
+    "value": -0.149
    },
-   "asOf": "2026-12-22",
+   "asOf": "2026-12-23",
    "level": {
     "text": "비교 가능한 과거 자료 부족(보관 3개 미만)",
     "n": 1
@@ -1626,7 +1626,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 4,
+   "ageDays": 3,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -3490,15 +3490,15 @@
     "url": "https://www.financialresearch.gov/financial-stress-index/"
    },
    "current": {
-    "date": "2026-12-22",
-    "value": -2.145
+    "date": "2026-12-23",
+    "value": -2.255
    },
-   "asOf": "2026-12-22",
+   "asOf": "2026-12-23",
    "level": {
-    "n": 74,
+    "n": 75,
     "from": "2026-09-10",
-    "to": "2026-12-22",
-    "percentile": 29,
+    "to": "2026-12-23",
+    "percentile": 15,
     "high": {
      "date": "2026-11-20",
      "value": -0.449
@@ -3507,47 +3507,47 @@
      "date": "2026-09-22",
      "value": -2.773
     },
-    "mean": -1.8361,
-    "text": "보관 74개(2026-09-10~2026-12-22) 중 하위 29% 위치 · 고점 -0.449(2026-11-20) · 저점 -2.773(2026-09-22)"
+    "mean": -1.8417,
+    "text": "보관 75개(2026-09-10~2026-12-23) 중 하위 15% 위치 · 고점 -0.449(2026-11-20) · 저점 -2.773(2026-09-22)"
    },
    "changes": [
     {
      "window": "1주",
-     "baseDate": "2026-12-15",
-     "baseValue": -1.317,
-     "change": -0.828,
+     "baseDate": "2026-12-16",
+     "baseValue": -1.294,
+     "change": -0.961,
      "unit": "pt"
     },
     {
      "window": "1개월",
-     "baseDate": "2026-11-20",
-     "baseValue": -0.449,
-     "change": -1.696,
+     "baseDate": "2026-11-23",
+     "baseValue": -1.082,
+     "change": -1.173,
      "unit": "pt"
     },
     {
      "window": "3개월",
-     "baseDate": "2026-09-22",
-     "baseValue": -2.773,
-     "change": 0.628,
+     "baseDate": "2026-09-23",
+     "baseValue": -2.663,
+     "change": 0.408,
      "unit": "pt"
     }
    ],
    "changeNote": "일간 지표 · 1주·1개월·3개월 변화(달력일 기준, 기준일 앞 7일 안의 관측치)",
    "move": "하락",
    "pace": "가속",
-   "speedText": "1주 하루 평균 −0.118 vs 1개월 −0.057pt",
-   "ageDays": 4,
+   "speedText": "1주 하루 평균 −0.137 vs 1개월 −0.039pt",
+   "ageDays": 3,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
-   "basis": "-2.15(0=평균) · 20거래일 −1.00 — 0 초과 또는 20거래일 +1 이상 비우호, 0 이하이면서 변화 +0.5 미만 우호",
+   "basis": "-2.25(0=평균) · 20거래일 −1.46 — 0 초과 또는 20거래일 +1 이상 비우호, 0 이하이면서 변화 +0.5 미만 우호",
    "effective": "우호",
    "environment": "긍정",
    "environmentReason": "승인 점검표 판정",
-   "directionBasis": "1개월 −1.70pt",
+   "directionBasis": "1개월 −1.17pt",
    "speed": "개선 가속",
-   "speedReason": "1주 하루 평균 −0.118 vs 1개월 −0.057pt",
+   "speedReason": "1주 하루 평균 −0.137 vs 1개월 −0.039pt",
    "direction": "개선",
    "directionReason": "승인 임계값 OFR 20거래일 +0.5(우호 상한)를 1개월 변화에 준용",
    "shortDirection": "개선",
@@ -10641,7 +10641,7 @@
     },
     {
      "id": "fsi",
-     "asOf": "2026-12-22"
+     "asOf": "2026-12-23"
     },
     {
      "id": "ust10y",
@@ -10722,12 +10722,12 @@
   },
   "note": "같은 규칙 버전의 저장 판단끼리만 비교"
  },
- "judgedAt": "2026-12-25T15:09:11Z",
+ "judgedAt": "2026-12-25T19:00:05Z",
  "inputs": {
   "credit": {
    "file": "us-credit/data.json",
-   "sha256": "f44b8029d6fc730c",
-   "collectedAt": "2026-12-25T03:03:41Z"
+   "sha256": "4410309ab4c56156",
+   "collectedAt": "2026-12-25T18:59:44Z"
   },
   "macro": {
    "file": "us-macro/data.json",

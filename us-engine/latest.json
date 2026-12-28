@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "ruleVersion": "2026-12-14.3",
  "asOf": "2026-12-28",
- "latestData": "2026-12-24",
+ "latestData": "2026-12-28",
  "phase": {
   "state": "상승 둔화",
   "reasons": [
@@ -108,9 +108,9 @@
      "label": "금리선물 다음 회의 인상 확률(FedWatch)",
      "environment": "부정",
      "direction": "유지",
-     "directionBasis": "2026-12-22 85 → 85",
+     "directionBasis": "2026-12-24 85 → 85",
      "basis": "2027-01-27 회의 인상 85.0%·인하 0%(기준 50%)",
-     "asOf": "2026-12-24"
+     "asOf": "2026-12-28"
     },
     {
      "id": "ust10y",
@@ -132,7 +132,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-24",
+     "asOf": "2026-12-28",
      "environment": "부정",
      "direction": "유지"
     },
@@ -356,7 +356,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-24",
+     "asOf": "2026-12-28",
      "environment": "부정",
      "direction": "유지"
     },
@@ -647,7 +647,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-24",
+     "asOf": "2026-12-28",
      "environment": "부정",
      "direction": "유지"
     }
@@ -1160,7 +1160,7 @@
    "label": "금리선물 다음 회의 인상 확률(FedWatch)",
    "area": "통화정책",
    "text": "2027-01-27 회의 인상 85.0%·인하 0%(기준 50%)",
-   "asOf": "2026-12-24"
+   "asOf": "2026-12-28"
   },
   {
    "id": "ust10y",
@@ -1694,23 +1694,23 @@
    "unit": "%",
    "area": "통화정책",
    "source": {
-    "label": "12.24 FedWatch 1월 인상·동결 확률(BlockBeats 인용, KuCoin) · 12.24 주간 마감 FedWatch 확률(MarketIntelLabs) · 12.22 FedWatch 1월 인상 확률(Yahoo Finance)",
-    "url": "https://www.kucoin.com/news/flash/fed-s-january-rate-hike-probability-at-85-after-pce-data-release"
+    "label": "12.28 FedWatch 1월 인상 확률(TradingKey, HK MoneyClub) · 12.28 보도 FedWatch 1월 인상·동결 확률(닛케이 인용, 서울경제) · 12.24 FedWatch 1월 인상·동결 확률(BlockBeats 인용, KuCoin)",
+    "url": "https://www.hkmoneyclub.com/en/2026/12/28/what-signals-will-fed-minutes-send-as-markets-bet-on-consecutive-rate-hikes-in-1q-2027/"
    },
    "current": {
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "value": 85.0
    },
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-28",
    "level": {
-    "text": "직전 확인값 2026-12-22 85.0% (발표 주기가 일정하지 않아 변화율로 계산하지 않음)"
+    "text": "직전 확인값 2026-12-24 85.0% (발표 주기가 일정하지 않아 변화율로 계산하지 않음)"
    },
    "changes": [],
    "changeNote": "하루 값(스냅숏) · 기간 변화를 만들지 않음",
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 4,
+   "ageDays": 0,
    "status": "정상",
    "impact": "비우호",
    "impactBasis": "규칙",
@@ -1718,7 +1718,7 @@
    "effective": "비우호",
    "environment": "부정",
    "environmentReason": "승인 점검표 판정",
-   "directionBasis": "2026-12-22 85 → 85",
+   "directionBasis": "2026-12-24 85 → 85",
    "speed": "미확인",
    "speedReason": "방향이 개선·악화가 아님",
    "direction": "유지",
@@ -9887,7 +9887,7 @@
   },
   "policy": {
    "state": "변화 없음",
-   "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-22 85% → 2026-12-24 85%(수기 확인값)",
+   "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-24 85% → 2026-12-28 85%(수기 확인값)",
    "supplement": "보조: 미 국채 2년 1개월 +22bp(판정 미사용)"
   },
   "conditions": [
@@ -9919,13 +9919,13 @@
     "id": "hikeEasing",
     "text": "물가 둔화에 따른 금리 인상 기대 약화",
     "met": false,
-    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-22 85% → 2026-12-24 85%(수기 확인값)"
+    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-24 85% → 2026-12-28 85%(수기 확인값)"
    },
    {
     "id": "hikeRising",
     "text": "물가 재가속에 따른 금리 인상 기대 강화",
     "met": false,
-    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-22 85% → 2026-12-24 85%(수기 확인값)"
+    "basis": "FedWatch 2027-01-27 회의 인상 확률 2026-12-24 85% → 2026-12-28 85%(수기 확인값)"
    }
   ],
   "candidate": {
@@ -10571,7 +10571,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-24"
+     "asOf": "2026-12-28"
     },
     {
      "id": "ust10y",
@@ -10598,7 +10598,7 @@
     },
     {
      "id": "fedwatch",
-     "asOf": "2026-12-24"
+     "asOf": "2026-12-28"
     },
     {
      "id": "ust10y",
@@ -10721,22 +10721,22 @@
   },
   "note": "같은 규칙 버전의 저장 판단끼리만 비교"
  },
- "judgedAt": "2026-12-27T23:20:32Z",
+ "judgedAt": "2026-12-28T07:04:27Z",
  "inputs": {
   "credit": {
    "file": "us-credit/data.json",
-   "sha256": "7b5c758ab5aa882a",
-   "collectedAt": "2026-12-27T02:32:35Z"
+   "sha256": "301620d54e9d5cc9",
+   "collectedAt": "2026-12-28T02:50:35Z"
   },
   "macro": {
    "file": "us-macro/data.json",
-   "sha256": "cc26d8bccc0d0963",
-   "collectedAt": "2026-12-27T07:00:51Z"
+   "sha256": "f4a0b88947a4c498",
+   "collectedAt": "2026-12-28T07:00:38Z"
   },
   "equity": {
    "file": "us-equity/data.json",
-   "sha256": "2d3e0e0e461642f7",
-   "collectedAt": "2026-12-27T23:20:14Z"
+   "sha256": "b239f04f2435fce9",
+   "collectedAt": "2026-12-28T07:04:11Z"
   }
  }
 }

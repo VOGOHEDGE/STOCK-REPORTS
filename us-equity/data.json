@@ -16,28 +16,28 @@
     }
   ],
   "method": "자동 수집 · Yahoo Finance 차트 응답의 정규장 종가와 그 종가로 계산한 50일·200일 이동평균(지수 시계열은 저장하지 않음)",
-  "updatedAt": "2026-12-27T23:20:14Z",
+  "updatedAt": "2026-12-28T07:04:11Z",
   "market": {
     "fedwatch": {
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "meeting": "2027-01-27",
       "hikeProb": 85.0,
       "holdProb": 15.0,
       "cutProb": 0.0,
-      "prevAsOf": "2026-12-22",
+      "prevAsOf": "2026-12-24",
       "prevHikeProb": 85.0,
       "sources": [
         {
+          "label": "12.28 FedWatch 1월 인상 확률(TradingKey, HK MoneyClub)",
+          "url": "https://www.hkmoneyclub.com/en/2026/12/28/what-signals-will-fed-minutes-send-as-markets-bet-on-consecutive-rate-hikes-in-1q-2027/"
+        },
+        {
+          "label": "12.28 보도 FedWatch 1월 인상·동결 확률(닛케이 인용, 서울경제)",
+          "url": "https://m.sedaily.com/article/20131695"
+        },
+        {
           "label": "12.24 FedWatch 1월 인상·동결 확률(BlockBeats 인용, KuCoin)",
           "url": "https://www.kucoin.com/news/flash/fed-s-january-rate-hike-probability-at-85-after-pce-data-release"
-        },
-        {
-          "label": "12.24 주간 마감 FedWatch 확률(MarketIntelLabs)",
-          "url": "https://marketintellabs.com/research/wall-street-week-in-review-sticky-inflation-and-rising-january-hike-odds-set-up-a"
-        },
-        {
-          "label": "12.22 FedWatch 1월 인상 확률(Yahoo Finance)",
-          "url": "https://finance.yahoo.com/economy/policy/articles/wall-street-betting-january-fed-142826297.html"
         }
       ]
     },

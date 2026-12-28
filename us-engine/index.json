@@ -476,7 +476,7 @@
    },
    "causes": {
     "policy": "악화",
-    "liquidity": "악화",
+    "liquidity": "미해소",
     "credit": "악화"
    },
    "coverage": 86,

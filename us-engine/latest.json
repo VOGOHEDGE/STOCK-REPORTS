@@ -4,29 +4,30 @@
  "asOf": "2026-12-30",
  "latestData": "2026-12-29",
  "phase": {
-  "state": "상승 둔화",
+  "state": "반등 초기",
   "reasons": [
    "매크로 환경 비우호",
    "매크로 방향 악화",
-   "주가 추세 상승(모멘텀 상승 둔화)",
-   "참고 이평 50일선 위·200일선 위"
+   "주가 추세 반등(모멘텀 상승 둔화)",
+   "참고 이평 50일선 아래·200일선 아래",
+   "단기 기술적 반등"
   ],
-  "rebound": null,
+  "rebound": "단기 기술적 반등",
   "previous": "상승 둔화",
   "momentum": {
    "label": "상승 둔화",
    "source": "nasdaq",
-   "week": 0.29,
-   "month": 3.98,
-   "asOf": "2026-12-28",
-   "speedText": "1주 하루 평균 +0.041 vs 1개월 +0.133%",
+   "week": 0.77,
+   "month": 3.34,
+   "asOf": "2026-12-29",
+   "speedText": "1주 하루 평균 +0.110 vs 1개월 +0.111%",
    "note": "S&P 500 기록이 1개월치 미만이라 나스닥 종합으로 대리(자동 · 이용 조건 확인 필요)"
   },
   "movingAverages": {
-   "above50": true,
-   "above200": true,
-   "maDay": "2026-12-28",
-   "asOf": "2026-12-28"
+   "above50": false,
+   "above200": false,
+   "maDay": "2026-12-29",
+   "asOf": "2026-12-29"
   },
   "stressSources": [
    "신용 및 기업 자금조달 환경 부정"
@@ -37,13 +38,13 @@
   "environmentReason": "신용 및 기업 자금조달 환경 부정",
   "direction": "악화",
   "directionReason": "엇갈림(개선 물가·경기·고용·금융시장 위험 / 악화 통화정책·신용 및 기업 자금조달) · 악화 중인 원인 통화정책 및 긴축·신용 및 기업 자금조달 부담",
-  "trend": "상승",
-  "trendReason": "1개월 상승 · 50·200일선 위",
+  "trend": "반등",
+  "trendReason": "1개월 상승 · 50·200일선 중 아래 있음",
   "divergences": [
    {
     "id": "macro-down-price-up",
     "label": "매크로 악화·주가 상승",
-    "text": "매크로 환경 비우호·방향 악화인데 주가 추세 상승 · 매크로 확인 없는 가격 반등"
+    "text": "매크로 환경 비우호·방향 악화인데 주가 추세 반등 · 매크로 확인 없는 가격 반등"
    }
   ],
   "stressSources": [
@@ -279,7 +280,7 @@
     },
     {
      "id": "vix",
-     "asOf": "2026-12-28",
+     "asOf": "2026-12-29",
      "environment": "긍정",
      "direction": "미확인"
     }
@@ -532,7 +533,7 @@
     },
     {
      "id": "vix",
-     "asOf": "2026-12-28",
+     "asOf": "2026-12-29",
      "environment": "긍정",
      "direction": "미확인"
     }
@@ -542,34 +543,34 @@
    }
   },
   "주식시장 추세 및 밸류에이션": {
-   "state": "우호",
+   "state": "비우호",
    "conflicted": false,
    "groups": [
     "가격 추세",
     "밸류에이션"
    ],
-   "environment": "긍정",
+   "environment": "부정",
    "environmentConflict": false,
    "direction": "개선",
    "directionConflict": false,
    "speed": "개선 둔화",
-   "leading": false,
+   "leading": true,
    "used": [
     {
      "id": "sp500",
-     "asOf": "2026-12-28",
-     "environment": "긍정",
+     "asOf": "2026-12-29",
+     "environment": "부정",
      "direction": "미확인"
     },
     {
      "id": "nasdaq",
-     "asOf": "2026-12-28",
+     "asOf": "2026-12-29",
      "environment": "미확인",
      "direction": "개선"
     },
     {
      "id": "sox",
-     "asOf": "2026-12-28",
+     "asOf": "2026-12-29",
      "environment": "미확인",
      "direction": "개선"
     },
@@ -581,7 +582,7 @@
     }
    ],
    "groupStates": {
-    "가격 추세": "우호",
+    "가격 추세": "비우호",
     "밸류에이션": "판단 유보"
    }
   }
@@ -919,7 +920,7 @@
     },
     {
      "id": "vix",
-     "asOf": "2026-12-28",
+     "asOf": "2026-12-29",
      "environment": "긍정",
      "direction": "미확인"
     }
@@ -927,7 +928,7 @@
   },
   "가격 추세": {
    "area": "주식시장 추세 및 밸류에이션",
-   "state": "우호",
+   "state": "비우호",
    "conflicted": false,
    "representatives": [
     "sp500"
@@ -937,29 +938,29 @@
     "sox"
    ],
    "note": "S&P 500 이평 위치가 대표 · 나스닥·SOX는 모멘텀 보조(이용 조건 확인 필요)",
-   "environment": "긍정",
+   "environment": "부정",
    "environmentConflict": false,
    "direction": "개선",
    "directionConflict": false,
    "directionProxy": true,
    "speed": "개선 둔화",
-   "leading": false,
+   "leading": true,
    "used": [
     {
      "id": "sp500",
-     "asOf": "2026-12-28",
-     "environment": "긍정",
+     "asOf": "2026-12-29",
+     "environment": "부정",
      "direction": "미확인"
     },
     {
      "id": "nasdaq",
-     "asOf": "2026-12-28",
+     "asOf": "2026-12-29",
      "environment": "미확인",
      "direction": "개선"
     },
     {
      "id": "sox",
-     "asOf": "2026-12-28",
+     "asOf": "2026-12-29",
      "environment": "미확인",
      "direction": "개선"
     }
@@ -995,7 +996,9 @@
  },
  "leading": {
   "indicators": [],
-  "areas": []
+  "areas": [
+   "주식시장 추세 및 밸류에이션"
+  ]
  },
  "turns": {
   "improved": [],
@@ -1031,7 +1034,7 @@
     "id": "sox",
     "label": "필라델피아 반도체(SOX)",
     "area": "주식시장 추세 및 밸류에이션",
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-29",
     "role": "보조",
     "basis": "짧은 구간 악화 · 방향 구간은 개선",
     "source": "구간 비교"
@@ -1057,15 +1060,8 @@
    "id": "vix",
    "label": "VIX",
    "area": "금융시장 위험",
-   "text": "VIX 15.43(기준 20·25)",
-   "asOf": "2026-12-28"
-  },
-  {
-   "id": "sp500",
-   "label": "S&P 500 이평 위치",
-   "area": "주식시장 추세 및 밸류에이션",
-   "text": "2026-12-28 기준 50일선 위·200일선 위",
-   "asOf": "2026-12-28"
+   "text": "VIX 15.55(기준 20·25)",
+   "asOf": "2026-12-29"
   },
   {
    "id": "ism-inventory",
@@ -1102,15 +1098,16 @@
    "area": "신용 및 기업 자금조달",
    "text": "1.08%p · 3개월 +21bp",
    "asOf": "2026-11-01"
+  },
+  {
+   "id": "sp500",
+   "label": "S&P 500 이평 위치",
+   "area": "주식시장 추세 및 밸류에이션",
+   "text": "2026-12-29 기준 50일선 아래·200일선 아래",
+   "asOf": "2026-12-29"
   }
  ],
  "conflicts": [
-  {
-   "kind": "교차 검증",
-   "id": "liquidity-stress-equity",
-   "title": "유동성 × 금융 스트레스 × 주식시장",
-   "text": "주가 추세는 우호인데 유동성 비우호·위험 우호"
-  },
   {
    "kind": "같은 그룹 안 상충",
    "id": "소비자물가",
@@ -1139,7 +1136,7 @@
    "kind": "매크로·주가 괴리",
    "id": "macro-down-price-up",
    "title": "매크로 악화·주가 상승",
-   "text": "매크로 환경 비우호·방향 악화인데 주가 추세 상승 · 매크로 확인 없는 가격 반등"
+   "text": "매크로 환경 비우호·방향 악화인데 주가 추세 반등 · 매크로 확인 없는 가격 반등"
   }
  ],
  "conditions": {
@@ -1190,7 +1187,7 @@
   "trend": [
    {
     "text": "주가 추세 상승(50·200일선 위 · 1개월 상승)",
-    "met": true,
+    "met": false,
     "flags": [
      "priceUp"
     ]
@@ -1226,18 +1223,17 @@
   ],
   "invalidation": [
    {
-    "text": "가격 모멘텀 1개월 하락 전환(하락 쪽 오판)",
+    "text": "가격 모멘텀 1개월 하락 전환",
     "met": false,
     "flags": [
      "momDown"
     ]
    },
    {
-    "text": "재가속과 매크로 방향 개선(상승 쪽 오판)",
-    "met": false,
+    "text": "매크로 방향 악화",
+    "met": true,
     "flags": [
-     "momAccelUp",
-     "macroImproving"
+     "macroWorsening"
     ]
    }
   ]
@@ -1248,12 +1244,12 @@
   "momAccelDown": false,
   "momAccelUp": false,
   "momImproving": true,
-  "priceUp": true,
+  "priceUp": false,
   "priceRebounding": true,
-  "above50": true,
-  "above200": true,
-  "below50": false,
-  "below200": false,
+  "above50": false,
+  "above200": false,
+  "below50": true,
+  "below200": true,
   "macroGood": false,
   "macroBad": true,
   "macroNotBad": false,
@@ -1336,8 +1332,8 @@
   {
    "id": "liquidity-stress-equity",
    "title": "유동성 × 금융 스트레스 × 주식시장",
-   "status": "상충",
-   "text": "주가 추세는 우호인데 유동성 비우호·위험 우호",
+   "status": "부분 확인",
+   "text": "유동성 비우호 · 위험 우호 · 가격 비우호",
    "indicators": [
     "dollar",
     "fsi",
@@ -3505,10 +3501,10 @@
     "url": "https://finance.yahoo.com/quote/%5EVIX/history/"
    },
    "current": {
-    "date": "2026-12-28",
-    "value": 15.43
+    "date": "2026-12-29",
+    "value": 15.55
    },
-   "asOf": "2026-12-28",
+   "asOf": "2026-12-29",
    "level": {
     "text": "비교 가능한 과거 자료 부족(보관 3개 미만)",
     "n": 1
@@ -3518,11 +3514,11 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 2,
+   "ageDays": 1,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
-   "basis": "VIX 15.43(기준 20·25) — 20 미만 우호, 25 초과 비우호",
+   "basis": "VIX 15.55(기준 20·25) — 20 미만 우호, 25 초과 비우호",
    "effective": "우호",
    "environment": "긍정",
    "environmentReason": "승인 점검표 판정",
@@ -3549,15 +3545,15 @@
     "url": "https://finance.yahoo.com/quote/%5EGSPC/history/"
    },
    "current": {
-    "date": "2026-12-28",
-    "value": 7418.97
+    "date": "2026-12-29",
+    "value": 7393.4
    },
-   "asOf": "2026-12-28",
+   "asOf": "2026-12-29",
    "level": {
-    "n": 8,
+    "n": 9,
     "from": "2026-12-10",
-    "to": "2026-12-28",
-    "percentile": 81,
+    "to": "2026-12-29",
+    "percentile": 72,
     "high": {
      "date": "2026-12-24",
      "value": 7430.93
@@ -3566,15 +3562,15 @@
      "date": "2026-12-10",
      "value": 7046.57
     },
-    "mean": 7305.0087,
-    "text": "보관 8개(2026-12-10~2026-12-28) 중 하위 81% 위치 · 고점 7430.93(2026-12-24) · 저점 7046.57(2026-12-10)"
+    "mean": 7314.83,
+    "text": "보관 9개(2026-12-10~2026-12-29) 중 하위 72% 위치 · 고점 7430.93(2026-12-24) · 저점 7046.57(2026-12-10)"
    },
    "changes": [
     {
      "window": "1주",
-     "baseDate": "2026-12-21",
-     "baseValue": 7349.16,
-     "change": 0.95,
+     "baseDate": "2026-12-22",
+     "baseValue": 7318.07,
+     "change": 1.03,
      "unit": "%"
     },
     {
@@ -3592,13 +3588,13 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 2,
+   "ageDays": 1,
    "status": "정상",
-   "impact": "우호",
+   "impact": "비우호",
    "impactBasis": "규칙",
-   "basis": "2026-12-28 기준 50일선 위·200일선 위 — 50일·200일선 모두 위 우호, 모두 아래 비우호, 그 밖 혼재",
-   "effective": "우호",
-   "environment": "긍정",
+   "basis": "2026-12-29 기준 50일선 아래·200일선 아래 — 50일·200일선 모두 위 우호, 모두 아래 비우호, 그 밖 혼재",
+   "effective": "비우호",
+   "environment": "부정",
    "environmentReason": "승인 점검표 판정",
    "directionBasis": null,
    "speed": "미확인",
@@ -3623,15 +3619,15 @@
     "url": "https://finance.yahoo.com/quote/%5EIXIC/history/"
    },
    "current": {
-    "date": "2026-12-28",
-    "value": 25090.63
+    "date": "2026-12-29",
+    "value": 24936.33
    },
-   "asOf": "2026-12-28",
+   "asOf": "2026-12-29",
    "level": {
     "n": 60,
-    "from": "2026-10-02",
-    "to": "2026-12-28",
-    "percentile": 51,
+    "from": "2026-10-05",
+    "to": "2026-12-29",
+    "percentile": 46,
     "high": {
      "date": "2026-10-06",
      "value": 27599.79
@@ -3640,22 +3636,22 @@
      "date": "2026-11-20",
      "value": 22617.73
     },
-    "mean": 25224.5002,
-    "text": "보관 60개(2026-10-02~2026-12-28) 중 하위 51% 위치 · 고점 27599.8(2026-10-06) · 저점 22617.7(2026-11-20)"
+    "mean": 25186.9247,
+    "text": "보관 60개(2026-10-05~2026-12-29) 중 하위 46% 위치 · 고점 27599.8(2026-10-06) · 저점 22617.7(2026-11-20)"
    },
    "changes": [
     {
      "window": "1주",
-     "baseDate": "2026-12-21",
-     "baseValue": 25017.28,
-     "change": 0.29,
+     "baseDate": "2026-12-22",
+     "baseValue": 24745.98,
+     "change": 0.77,
      "unit": "%"
     },
     {
      "window": "1개월",
      "baseDate": "2026-11-27",
      "baseValue": 24129.5,
-     "change": 3.98,
+     "change": 3.34,
      "unit": "%"
     },
     {
@@ -3667,8 +3663,8 @@
    "changeNote": "일간 지표 · 1주·1개월·3개월 변화(달력일 기준, 기준일 앞 7일 안의 관측치)",
    "move": "상승",
    "pace": "둔화",
-   "speedText": "1주 하루 평균 +0.041 vs 1개월 +0.133%",
-   "ageDays": 2,
+   "speedText": "1주 하루 평균 +0.110 vs 1개월 +0.111%",
+   "ageDays": 1,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -3676,9 +3672,9 @@
    "effective": "미확인",
    "environment": "미확인",
    "environmentReason": "수준 기준 없음(보조 지표)",
-   "directionBasis": "1개월 +3.98%",
+   "directionBasis": "1개월 +3.34%",
    "speed": "개선 둔화",
-   "speedReason": "1주 하루 평균 +0.041 vs 1개월 +0.133%",
+   "speedReason": "1주 하루 평균 +0.110 vs 1개월 +0.111%",
    "direction": "개선",
    "directionReason": "표시 정밀도 기준(별도 임계값 없음)",
    "shortDirection": "개선",
@@ -3700,15 +3696,15 @@
     "url": "https://finance.yahoo.com/quote/%5ESOX/history/"
    },
    "current": {
-    "date": "2026-12-28",
-    "value": 9825.07
+    "date": "2026-12-29",
+    "value": 9634.8
    },
-   "asOf": "2026-12-28",
+   "asOf": "2026-12-29",
    "level": {
     "n": 60,
-    "from": "2026-10-02",
-    "to": "2026-12-28",
-    "percentile": 41,
+    "from": "2026-10-05",
+    "to": "2026-12-29",
+    "percentile": 34,
     "high": {
      "date": "2026-10-06",
      "value": 13217.82
@@ -3717,22 +3713,22 @@
      "date": "2026-11-20",
      "value": 8408.59
     },
-    "mean": 10379.4257,
-    "text": "보관 60개(2026-10-02~2026-12-28) 중 하위 41% 위치 · 고점 13217.8(2026-10-06) · 저점 8408.59(2026-11-20)"
+    "mean": 10321.0612,
+    "text": "보관 60개(2026-10-05~2026-12-29) 중 하위 34% 위치 · 고점 13217.8(2026-10-06) · 저점 8408.59(2026-11-20)"
    },
    "changes": [
     {
      "window": "1주",
-     "baseDate": "2026-12-21",
-     "baseValue": 10125.62,
-     "change": -2.97,
+     "baseDate": "2026-12-22",
+     "baseValue": 9662.64,
+     "change": -0.29,
      "unit": "%"
     },
     {
      "window": "1개월",
      "baseDate": "2026-11-27",
      "baseValue": 9186.71,
-     "change": 6.95,
+     "change": 4.88,
      "unit": "%"
     },
     {
@@ -3744,8 +3740,8 @@
    "changeNote": "일간 지표 · 1주·1개월·3개월 변화(달력일 기준, 기준일 앞 7일 안의 관측치)",
    "move": "상승",
    "pace": "방향 전환",
-   "speedText": "1주 하루 평균 −0.424 vs 1개월 +0.232%",
-   "ageDays": 2,
+   "speedText": "1주 하루 평균 −0.041 vs 1개월 +0.163%",
+   "ageDays": 1,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "방향",
@@ -3753,9 +3749,9 @@
    "effective": "미확인",
    "environment": "미확인",
    "environmentReason": "수준 기준 없음(보조 지표)",
-   "directionBasis": "1개월 +6.95%",
+   "directionBasis": "1개월 +4.88%",
    "speed": "개선 둔화",
-   "speedReason": "1주 하루 평균 −0.424 vs 1개월 +0.232%",
+   "speedReason": "1주 하루 평균 −0.041 vs 1개월 +0.163%",
    "direction": "개선",
    "directionReason": "표시 정밀도 기준(별도 임계값 없음)",
    "shortDirection": "악화",
@@ -10489,18 +10485,18 @@
   {
    "key": "phase",
    "title": "현재 시장 국면",
-   "text": "상승 둔화 · 매크로 환경 비우호 · 매크로 방향 악화 · 주가 추세 상승(나스닥(대리) 1주 +0.3%·1개월 +4.0%, 상승 둔화) · 괴리: 매크로 악화·주가 상승",
+   "text": "반등 초기(단기 기술적 반등) · 매크로 환경 비우호 · 매크로 방향 악화 · 주가 추세 반등(나스닥(대리) 1주 +0.8%·1개월 +3.3%, 상승 둔화) · 괴리: 매크로 악화·주가 상승",
    "refs": [
     {
      "id": "nasdaq",
-     "asOf": "2026-12-28"
+     "asOf": "2026-12-29"
     }
    ]
   },
   {
    "key": "causes",
    "title": "주요 원인",
-   "text": "부담 요인: 통화정책 및 긴축(인상 · 4.00~4.25%·2027-01-27 회의 인상 85.0%·인하 0%(기준 50%)); 유동성 부족(50거래일 평균 대비 +1.66%); 신용 및 기업 자금조달 부담(1.08%p · 3개월 +21bp) · 완충 요인: 경기·금융시장 위험·주식시장 추세 및 밸류에이션 영역 긍정 · 원인 미확인: 밸류에이션 부담",
+   "text": "부담 요인: 통화정책 및 긴축(인상 · 4.00~4.25%·2027-01-27 회의 인상 85.0%·인하 0%(기준 50%)); 유동성 부족(50거래일 평균 대비 +1.66%); 신용 및 기업 자금조달 부담(1.08%p · 3개월 +21bp) · 완충 요인: 경기·금융시장 위험 영역 긍정 · 원인 미확인: 밸류에이션 부담",
    "refs": [
     {
      "id": "fomc",
@@ -10583,13 +10579,13 @@
   {
    "key": "trend",
    "title": "추세 전환 확인 조건",
-   "text": "미충족 4개: 매크로 환경 비우호 아님; 매크로 방향 개선; 악화 중인 하락 원인 없음; 직전 국면이 반등 초기·바닥 탐색·하락 둔화(반등 뒤 확인) · 충족: 주가 추세 상승(50·200일선 위 · 1개월 상승)",
+   "text": "미충족 5개: 주가 추세 상승(50·200일선 위 · 1개월 상승); 매크로 환경 비우호 아님; 매크로 방향 개선; 악화 중인 하락 원인 없음; 직전 국면이 반등 초기·바닥 탐색·하락 둔화(반등 뒤 확인)",
    "refs": []
   },
   {
    "key": "invalidation",
    "title": "현재 판단의 반증 조건",
-   "text": "가격 모멘텀 1개월 하락 전환(하락 쪽 오판); 재가속과 매크로 방향 개선(상승 쪽 오판) · 현재 미발생",
+   "text": "가격 모멘텀 1개월 하락 전환; 매크로 방향 악화 · 현재 발생: 매크로 방향 악화",
    "refs": []
   },
   {
@@ -10629,15 +10625,14 @@
    "date": "2026-12-23",
    "phase": {
     "before": "반등 초기",
-    "after": "상승 둔화"
+    "after": "반등 초기"
    },
    "areasChanged": [
-    "주가 추세 반등 → 상승",
     "매크로 환경 우호 → 비우호",
     "신용 및 기업 자금조달 중립 → 부정",
-    "주식시장 추세 및 밸류에이션 중립 → 긍정"
+    "주식시장 추세 및 밸류에이션 중립 → 부정"
    ],
-   "text": "국면 반등 초기 → 상승 둔화 · 주가 추세 반등 → 상승 · 매크로 환경 우호 → 비우호 · 신용 및 기업 자금조달 중립 → 부정 · 주식시장 추세 및 밸류에이션 중립 → 긍정"
+   "text": "국면 유지(반등 초기) · 매크로 환경 우호 → 비우호 · 신용 및 기업 자금조달 중립 → 부정 · 주식시장 추세 및 밸류에이션 중립 → 부정"
   },
   "month": {
    "window": "전월",
@@ -10646,7 +10641,7 @@
   },
   "note": "같은 규칙 버전의 저장 판단끼리만 비교"
  },
- "judgedAt": "2026-12-29T21:14:45Z",
+ "judgedAt": "2026-12-29T23:31:17Z",
  "inputs": {
   "credit": {
    "file": "us-credit/data.json",
@@ -10655,13 +10650,13 @@
   },
   "macro": {
    "file": "us-macro/data.json",
-   "sha256": "3308b18f53c5512e",
-   "collectedAt": "2026-12-29T07:00:52Z"
+   "sha256": "d7dac0063ef74c6c",
+   "collectedAt": "2026-12-29T23:30:46Z"
   },
   "equity": {
    "file": "us-equity/data.json",
-   "sha256": "1b2d918fb83007b6",
-   "collectedAt": "2026-12-28T23:30:56Z"
+   "sha256": "f15719bcd76f67ed",
+   "collectedAt": "2026-12-29T23:30:55Z"
   }
  }
 }

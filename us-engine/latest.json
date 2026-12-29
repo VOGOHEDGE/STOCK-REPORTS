@@ -273,7 +273,7 @@
    "indicators": [
     {
      "id": "fsi",
-     "asOf": "2026-12-24",
+     "asOf": "2026-12-25",
      "environment": "긍정",
      "direction": "개선"
     },
@@ -526,7 +526,7 @@
    "used": [
     {
      "id": "fsi",
-     "asOf": "2026-12-24",
+     "asOf": "2026-12-25",
      "environment": "긍정",
      "direction": "개선"
     },
@@ -913,7 +913,7 @@
    "used": [
     {
      "id": "fsi",
-     "asOf": "2026-12-24",
+     "asOf": "2026-12-25",
      "environment": "긍정",
      "direction": "개선"
     },
@@ -1051,8 +1051,8 @@
    "id": "fsi",
    "label": "OFR 금융 스트레스 지수",
    "area": "금융시장 위험",
-   "text": "-2.32(0=평균) · 20거래일 −1.19",
-   "asOf": "2026-12-24"
+   "text": "-2.39(0=평균) · 20거래일 −0.96",
+   "asOf": "2026-12-25"
   },
   {
    "id": "vix",
@@ -1553,10 +1553,10 @@
     "url": "https://www.financialresearch.gov/financial-stress-index/"
    },
    "current": {
-    "date": "2026-12-24",
-    "value": -0.147
+    "date": "2026-12-25",
+    "value": -0.146
    },
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-25",
    "level": {
     "text": "비교 가능한 과거 자료 부족(보관 3개 미만)",
     "n": 1
@@ -1566,7 +1566,7 @@
    "move": "미확인",
    "pace": "미확인",
    "speedText": "",
-   "ageDays": 6,
+   "ageDays": 5,
    "status": "정상",
    "impact": "중립",
    "impactBasis": "방향",
@@ -3428,15 +3428,15 @@
     "url": "https://www.financialresearch.gov/financial-stress-index/"
    },
    "current": {
-    "date": "2026-12-24",
-    "value": -2.32
+    "date": "2026-12-25",
+    "value": -2.39
    },
-   "asOf": "2026-12-24",
+   "asOf": "2026-12-25",
    "level": {
-    "n": 76,
+    "n": 77,
     "from": "2026-09-10",
-    "to": "2026-12-24",
-    "percentile": 14,
+    "to": "2026-12-25",
+    "percentile": 12,
     "high": {
      "date": "2026-11-20",
      "value": -0.449
@@ -3445,47 +3445,47 @@
      "date": "2026-09-22",
      "value": -2.773
     },
-    "mean": -1.848,
-    "text": "보관 76개(2026-09-10~2026-12-24) 중 하위 14% 위치 · 고점 -0.449(2026-11-20) · 저점 -2.773(2026-09-22)"
+    "mean": -1.855,
+    "text": "보관 77개(2026-09-10~2026-12-25) 중 하위 12% 위치 · 고점 -0.449(2026-11-20) · 저점 -2.773(2026-09-22)"
    },
    "changes": [
     {
      "window": "1주",
-     "baseDate": "2026-12-17",
-     "baseValue": -1.755,
-     "change": -0.565,
+     "baseDate": "2026-12-18",
+     "baseValue": -2.015,
+     "change": -0.375,
      "unit": "pt"
     },
     {
      "window": "1개월",
-     "baseDate": "2026-11-24",
-     "baseValue": -1.141,
-     "change": -1.179,
+     "baseDate": "2026-11-25",
+     "baseValue": -0.796,
+     "change": -1.594,
      "unit": "pt"
     },
     {
      "window": "3개월",
-     "baseDate": "2026-09-24",
-     "baseValue": -2.398,
-     "change": 0.078,
+     "baseDate": "2026-09-25",
+     "baseValue": -2.63,
+     "change": 0.24,
      "unit": "pt"
     }
    ],
    "changeNote": "일간 지표 · 1주·1개월·3개월 변화(달력일 기준, 기준일 앞 7일 안의 관측치)",
    "move": "하락",
    "pace": "가속",
-   "speedText": "1주 하루 평균 −0.081 vs 1개월 −0.039pt",
-   "ageDays": 6,
+   "speedText": "1주 하루 평균 −0.054 vs 1개월 −0.053pt",
+   "ageDays": 5,
    "status": "정상",
    "impact": "우호",
    "impactBasis": "규칙",
-   "basis": "-2.32(0=평균) · 20거래일 −1.19 — 0 초과 또는 20거래일 +1 이상 비우호, 0 이하이면서 변화 +0.5 미만 우호",
+   "basis": "-2.39(0=평균) · 20거래일 −0.96 — 0 초과 또는 20거래일 +1 이상 비우호, 0 이하이면서 변화 +0.5 미만 우호",
    "effective": "우호",
    "environment": "긍정",
    "environmentReason": "승인 점검표 판정",
-   "directionBasis": "1개월 −1.18pt",
+   "directionBasis": "1개월 −1.59pt",
    "speed": "개선 가속",
-   "speedReason": "1주 하루 평균 −0.081 vs 1개월 −0.039pt",
+   "speedReason": "1주 하루 평균 −0.054 vs 1개월 −0.053pt",
    "direction": "개선",
    "directionReason": "승인 임계값 OFR 20거래일 +0.5(우호 상한)를 1개월 변화에 준용",
    "shortDirection": "개선",
@@ -10642,12 +10642,12 @@
   },
   "note": "같은 규칙 버전의 저장 판단끼리만 비교"
  },
- "judgedAt": "2026-12-29T15:56:58Z",
+ "judgedAt": "2026-12-29T20:28:21Z",
  "inputs": {
   "credit": {
    "file": "us-credit/data.json",
-   "sha256": "877e4d5e3289892a",
-   "collectedAt": "2026-12-29T04:38:15Z"
+   "sha256": "900154eb90ac6472",
+   "collectedAt": "2026-12-29T20:28:00Z"
   },
   "macro": {
    "file": "us-macro/data.json",

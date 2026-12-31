@@ -547,13 +547,13 @@
   },
   {
    "date": "2027-01-01",
-   "phase": "반등 초기",
-   "rebound": "단기 기술적 반등",
+   "phase": "하락 심화",
+   "rebound": null,
    "environment": "비우호",
    "direction": "악화",
-   "trend": "반등",
-   "momentum": "상승 둔화",
-   "priceDate": "2026-12-30",
+   "trend": "하락",
+   "momentum": "하락 가속",
+   "priceDate": "2026-12-31",
    "areas": {
     "유동성": "부정",
     "통화정책": "부정",

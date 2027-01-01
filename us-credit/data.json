@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "run": {
-  "at": "2027-01-01T03:46:18Z",
+  "at": "2027-01-01T20:29:13Z",
   "succeeded": 8,
   "failed": 8
  },
@@ -14,7 +14,7 @@
    "unit": "%",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-31T20:13:14Z",
    "lastSuccessAt": "2026-12-31T20:55:59Z",
    "asOf": "2026-12-31",
@@ -342,7 +342,7 @@
    "unit": "%",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-31T20:13:14Z",
    "lastSuccessAt": "2026-12-31T20:55:59Z",
    "asOf": "2026-12-31",
@@ -670,9 +670,9 @@
    "unit": "%p",
    "license": "연준 공개 연구자료",
    "status": "no-new",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-12T12:19:17Z",
-   "lastSuccessAt": "2027-01-01T03:46:18Z",
+   "lastSuccessAt": "2027-01-01T20:29:13Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -809,9 +809,9 @@
    "unit": "%p",
    "license": "연준 공개 연구자료",
    "status": "no-new",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-12T12:19:17Z",
-   "lastSuccessAt": "2027-01-01T03:46:18Z",
+   "lastSuccessAt": "2027-01-01T20:29:13Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -948,7 +948,7 @@
    "unit": "달러/배럴",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-16T21:23:20Z",
    "lastSuccessAt": "2026-12-18T18:56:32Z",
    "asOf": "2026-12-15",
@@ -1244,7 +1244,7 @@
    "unit": "달러/배럴",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-16T21:23:20Z",
    "lastSuccessAt": "2026-12-18T18:56:32Z",
    "asOf": "2026-12-15",
@@ -1540,9 +1540,9 @@
    "unit": "천 명",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-11T07:10:06Z",
-   "lastSuccessAt": "2027-01-01T03:46:18Z",
+   "lastSuccessAt": "2027-01-01T20:29:13Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -1679,9 +1679,9 @@
    "unit": "%",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-11T07:10:06Z",
-   "lastSuccessAt": "2027-01-01T03:46:18Z",
+   "lastSuccessAt": "2027-01-01T20:29:13Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -1818,7 +1818,7 @@
    "unit": "건",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-12T12:19:17Z",
    "lastSuccessAt": "2026-12-16T21:23:20Z",
    "asOf": "2026-12-05",
@@ -2074,7 +2074,7 @@
    "unit": "%",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-31T20:13:14Z",
    "lastSuccessAt": "2026-12-31T20:55:59Z",
    "asOf": "2026-12-31",
@@ -2395,17 +2395,17 @@
    "error": "HTTPError: HTTP Error 404: Not Found"
   },
   "fsi": {
-   "label": "새 관측치 없음",
+   "label": "새 관측치 반영",
    "source": "미 재무부 금융조사국(OFR) Financial Stress Index",
    "sourceUrl": "https://www.financialresearch.gov/financial-stress-index/",
    "frequency": "일간",
    "unit": "지수(0=평균)",
    "license": "미국 정부 저작물",
-   "status": "no-new",
-   "checkedAt": "2027-01-01T03:46:18Z",
-   "collectedAt": "2026-12-31T20:13:14Z",
-   "lastSuccessAt": "2027-01-01T03:46:18Z",
-   "asOf": "2026-12-29",
+   "status": "updated",
+   "checkedAt": "2027-01-01T20:29:13Z",
+   "collectedAt": "2027-01-01T20:29:13Z",
+   "lastSuccessAt": "2027-01-01T20:29:13Z",
+   "asOf": "2026-12-30",
    "points": [
     [
      "2026-09-10",
@@ -2722,6 +2722,10 @@
     [
      "2026-12-29",
      -2.377
+    ],
+    [
+     "2026-12-30",
+     -2.146
     ]
    ],
    "error": null
@@ -2734,9 +2738,9 @@
    "unit": "지수(2006.1=100)",
    "license": "연준 공개 통계",
    "status": "no-new",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-28T23:50:24Z",
-   "lastSuccessAt": "2027-01-01T03:46:18Z",
+   "lastSuccessAt": "2027-01-01T20:29:13Z",
    "asOf": "2026-12-24",
    "points": [
     [
@@ -3066,9 +3070,9 @@
    "unit": "지수(2009.11=100)",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-15T16:45:52Z",
-   "lastSuccessAt": "2027-01-01T03:46:18Z",
+   "lastSuccessAt": "2027-01-01T20:29:13Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -3380,9 +3384,9 @@
    "unit": "지수(2010.8=100)",
    "license": "미국 정부 저작물",
    "status": "no-new",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-15T16:45:52Z",
-   "lastSuccessAt": "2027-01-01T03:46:18Z",
+   "lastSuccessAt": "2027-01-01T20:29:13Z",
    "asOf": "2026-11-01",
    "points": [
     [
@@ -3694,7 +3698,7 @@
    "unit": "달러/갤런",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-16T21:23:20Z",
    "lastSuccessAt": "2026-12-18T18:56:32Z",
    "asOf": "2026-12-15",
@@ -6930,7 +6934,7 @@
    "unit": "달러/갤런",
    "license": "미국 정부 저작물",
    "status": "delayed",
-   "checkedAt": "2027-01-01T03:46:18Z",
+   "checkedAt": "2027-01-01T20:29:13Z",
    "collectedAt": "2026-12-16T21:23:20Z",
    "lastSuccessAt": "2026-12-18T18:56:32Z",
    "asOf": "2026-12-15",
@@ -10171,12 +10175,12 @@
   "source": "연준 FOMC 성명 · us-macro/data.json"
  },
  "fsiParts": {
-  "date": "2026-12-29",
-  "Credit": -0.778,
-  "Equity valuation": -0.38,
-  "Safe assets": -0.308,
-  "Funding": -0.152,
-  "Volatility": -0.759
+  "date": "2026-12-30",
+  "Credit": -0.781,
+  "Equity valuation": -0.375,
+  "Safe assets": -0.306,
+  "Funding": -0.147,
+  "Volatility": -0.537
  },
  "cpiDetail": {
   "asOf": "2026-11",
@@ -15333,8 +15337,8 @@
    }
   ],
   "status": "updated",
-  "checkedAt": "2027-01-01T03:46:18Z",
-  "lastSuccessAt": "2027-01-01T03:46:18Z",
+  "checkedAt": "2027-01-01T20:29:13Z",
+  "lastSuccessAt": "2027-01-01T20:29:13Z",
   "error": null
  },
  "ismHistory": {
@@ -15708,8 +15712,8 @@
    }
   },
   "status": "updated",
-  "checkedAt": "2027-01-01T03:46:18Z",
-  "lastSuccessAt": "2027-01-01T03:46:18Z",
+  "checkedAt": "2027-01-01T20:29:13Z",
+  "lastSuccessAt": "2027-01-01T20:29:13Z",
   "error": null
  },
  "industrialProduction": {
@@ -15733,8 +15737,8 @@
    }
   },
   "status": "updated",
-  "checkedAt": "2027-01-01T03:46:18Z",
-  "lastSuccessAt": "2027-01-01T03:46:18Z",
+  "checkedAt": "2027-01-01T20:29:13Z",
+  "lastSuccessAt": "2027-01-01T20:29:13Z",
   "error": null
  },
  "mortgage": {
